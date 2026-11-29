@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "@testcontainers/mariadb": "12.2.1",
-    "@testcontainers/mssqlserver": "12.2.1",
+    "@testcontainers/mssqlserver": "12.2.2",
     "@testcontainers/mysql": "12.2.1",
     "@testcontainers/oraclefree": "12.2.1",
     "@testcontainers/postgresql": "12.2.1",
