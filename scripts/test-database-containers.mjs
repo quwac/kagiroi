@@ -120,7 +120,9 @@ async function withContainer(name, start, run) {
 }
 
 function startPostgresContainer() {
-  return new PostgreSqlContainer("postgres:17-alpine")
+  return new PostgreSqlContainer(
+    "postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+  )
     .withDatabase(TEST_DATABASE)
     .withUsername(TEST_USER)
     .withPassword(TEST_PASSWORD)
@@ -144,7 +146,7 @@ async function testPostgresHyperdrive() {
 
 function startMySqlContainer() {
   return new MySqlContainer(
-    "mysql:8.4.13@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+    "mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00",
   )
     .withDatabase(TEST_DATABASE)
     .withUsername(TEST_USER)
@@ -169,7 +171,9 @@ async function testMySqlHyperdrive() {
 }
 
 function startMariaDbContainer() {
-  return new MariaDbContainer("mariadb:11.4")
+  return new MariaDbContainer(
+    "mariadb:11.4.13@sha256:a8992b5e5404d11e03c54a31d0c1bdea3fd116d283aa6d1a627551f29045309b",
+  )
     .withDatabase(TEST_DATABASE)
     .withUsername(TEST_USER)
     .withUserPassword(TEST_PASSWORD)
