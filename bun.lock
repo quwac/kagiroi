@@ -7,7 +7,7 @@
       "devDependencies": {
         "@testcontainers/mariadb": "12.2.1",
         "@testcontainers/mssqlserver": "12.2.2",
-        "@testcontainers/mysql": "12.2.1",
+        "@testcontainers/mysql": "12.2.2",
         "@testcontainers/oraclefree": "12.2.1",
         "@testcontainers/postgresql": "12.2.2",
         "knip": "6.48.0",
@@ -358,7 +358,7 @@
 
     "@testcontainers/mssqlserver": ["@testcontainers/mssqlserver@12.2.2", "", { "dependencies": { "testcontainers": "^12.2.2" } }, "sha512-sdLT3TKng8inhyN3nNz5qwM1Bhgfz9UvZwdrIEYxwr+NKCfeiEwVn2pE9Ny2Ob4IyQDhyBazg5OM72BzbV+fkA=="],
 
-    "@testcontainers/mysql": ["@testcontainers/mysql@12.2.1", "", { "dependencies": { "testcontainers": "^12.2.1" } }, "sha512-iNPquIpCf6MufZ1gVxIgKH1bXSkFkyagk7GGPq66oOzfq7Kt/b3gvPVfXWMZQfpxVPpzlEosAjDlUdZjxPwm4A=="],
+    "@testcontainers/mysql": ["@testcontainers/mysql@12.2.2", "", { "dependencies": { "testcontainers": "^12.2.2" } }, "sha512-+W40Vg34Gfp3/SPRQwcpfFZL8M2z5ogw+Y6AJUg0ELawwdz7TD4DH8cWcEdbWS1sjdWgcvDAY30oaSDIiXFWww=="],
 
     "@testcontainers/oraclefree": ["@testcontainers/oraclefree@12.2.1", "", { "dependencies": { "testcontainers": "^12.2.1" } }, "sha512-a4X3IHTB8/LpjmUdt/f3QvMOvjlyr460Z4Cquh478NyorSYwY+Gv2vwgDv+aBWNon6aCzBHL3mohw5QJjKKN7Q=="],
 
@@ -740,6 +740,8 @@
 
     "@testcontainers/mssqlserver/testcontainers": ["testcontainers@12.2.2", "", { "dependencies": { "@balena/dockerignore": "^1.0.2", "@types/dockerode": "^4.0.2", "archiver": "^7.0.1", "async-lock": "^1.5.0", "byline": "^5.0.0", "debug": "^4.4.3", "docker-compose": "^1.5.0", "dockerode": "^5.0.1", "get-port": "^5.1.1", "proper-lockfile": "^4.1.2", "properties-reader": "^3.0.1", "ssh2": "^1.17.0", "tar-fs": "^3.1.3", "tmp": "^0.2.7", "undici": "^8.12.4" } }, "sha512-ndmRB+wQnCd7YkelXoUtLVUFUQ3CrbIPmldSWzY8p1pXy09lBC/Hm99RYRCL2brHve/xNWCJX35173peMj5LUg=="],
 
+    "@testcontainers/mysql/testcontainers": ["testcontainers@12.2.2", "", { "dependencies": { "@balena/dockerignore": "^1.0.2", "@types/dockerode": "^4.0.2", "archiver": "^7.0.1", "async-lock": "^1.5.0", "byline": "^5.0.0", "debug": "^4.4.3", "docker-compose": "^1.5.0", "dockerode": "^5.0.1", "get-port": "^5.1.1", "proper-lockfile": "^4.1.2", "properties-reader": "^3.0.1", "ssh2": "^1.17.0", "tar-fs": "^3.1.3", "tmp": "^0.2.7", "undici": "^8.12.4" } }, "sha512-ndmRB+wQnCd7YkelXoUtLVUFUQ3CrbIPmldSWzY8p1pXy09lBC/Hm99RYRCL2brHve/xNWCJX35173peMj5LUg=="],
+
     "@testcontainers/postgresql/testcontainers": ["testcontainers@12.2.2", "", { "dependencies": { "@balena/dockerignore": "^1.0.2", "@types/dockerode": "^4.0.2", "archiver": "^7.0.1", "async-lock": "^1.5.0", "byline": "^5.0.0", "debug": "^4.4.3", "docker-compose": "^1.5.0", "dockerode": "^5.0.1", "get-port": "^5.1.1", "proper-lockfile": "^4.1.2", "properties-reader": "^3.0.1", "ssh2": "^1.17.0", "tar-fs": "^3.1.3", "tmp": "^0.2.7", "undici": "^8.12.4" } }, "sha512-ndmRB+wQnCd7YkelXoUtLVUFUQ3CrbIPmldSWzY8p1pXy09lBC/Hm99RYRCL2brHve/xNWCJX35173peMj5LUg=="],
 
     "@types/docker-modem/@types/node": ["@types/node@26.6.5", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg=="],
@@ -769,6 +771,10 @@
     "@testcontainers/mssqlserver/testcontainers/async-lock": ["async-lock@1.5.0", "", {}, "sha512-JgULma1mWaHlyJ67lvicyel5Cq+k55bXafE0gyvJBdHkH0vdE/IGGDF1glNyRInisNS6pZL2oho96S6Hw68kfQ=="],
 
     "@testcontainers/mssqlserver/testcontainers/undici": ["undici@8.13.1", "", {}, "sha512-Kt7EaPjh0s93lJH/PmW3d5rhkcpUa6fS3jqZ7+YGxNd9L7Xy/i827xe4C2uhhq+pJebM4tQOl5AgHmW11G5Skg=="],
+
+    "@testcontainers/mysql/testcontainers/async-lock": ["async-lock@1.5.0", "", {}, "sha512-JgULma1mWaHlyJ67lvicyel5Cq+k55bXafE0gyvJBdHkH0vdE/IGGDF1glNyRInisNS6pZL2oho96S6Hw68kfQ=="],
+
+    "@testcontainers/mysql/testcontainers/undici": ["undici@8.13.1", "", {}, "sha512-Kt7EaPjh0s93lJH/PmW3d5rhkcpUa6fS3jqZ7+YGxNd9L7Xy/i827xe4C2uhhq+pJebM4tQOl5AgHmW11G5Skg=="],
 
     "@testcontainers/postgresql/testcontainers/async-lock": ["async-lock@1.5.0", "", {}, "sha512-JgULma1mWaHlyJ67lvicyel5Cq+k55bXafE0gyvJBdHkH0vdE/IGGDF1glNyRInisNS6pZL2oho96S6Hw68kfQ=="],
 
