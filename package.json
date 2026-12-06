@@ -8,7 +8,7 @@
     "oxlint": "oxlint"
   },
   "devDependencies": {
-    "@testcontainers/mariadb": "12.2.1",
+    "@testcontainers/mariadb": "12.2.2",
     "@testcontainers/mssqlserver": "12.2.2",
     "@testcontainers/mysql": "12.2.1",
     "@testcontainers/oraclefree": "12.2.1",
