@@ -8,14 +8,14 @@
     "oxlint": "oxlint"
   },
   "devDependencies": {
-    "@testcontainers/mariadb": "12.2.1",
+    "@testcontainers/mariadb": "12.2.2",
     "@testcontainers/mssqlserver": "12.2.2",
     "@testcontainers/mysql": "12.2.1",
     "@testcontainers/oraclefree": "12.2.1",
     "@testcontainers/postgresql": "12.2.2",
     "knip": "6.48.0",
     "oxfmt": "0.79.0",
-    "oxlint": "1.95.0",
+    "oxlint": "1.96.0",
     "wrangler": "4.170.0"
   },
   "overrides": {
