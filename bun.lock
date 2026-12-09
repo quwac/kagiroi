@@ -7,7 +7,7 @@
       "devDependencies": {
         "@testcontainers/mariadb": "12.2.2",
         "@testcontainers/mssqlserver": "12.2.2",
-        "@testcontainers/mysql": "12.2.1",
+        "@testcontainers/mysql": "12.2.2",
         "@testcontainers/oraclefree": "12.2.1",
         "@testcontainers/postgresql": "12.2.2",
         "knip": "6.48.0",
@@ -358,7 +358,7 @@
 
     "@testcontainers/mssqlserver": ["@testcontainers/mssqlserver@12.2.2", "", { "dependencies": { "testcontainers": "^12.2.2" } }, "sha512-sdLT3TKng8inhyN3nNz5qwM1Bhgfz9UvZwdrIEYxwr+NKCfeiEwVn2pE9Ny2Ob4IyQDhyBazg5OM72BzbV+fkA=="],
 
-    "@testcontainers/mysql": ["@testcontainers/mysql@12.2.1", "", { "dependencies": { "testcontainers": "^12.2.1" } }, "sha512-iNPquIpCf6MufZ1gVxIgKH1bXSkFkyagk7GGPq66oOzfq7Kt/b3gvPVfXWMZQfpxVPpzlEosAjDlUdZjxPwm4A=="],
+    "@testcontainers/mysql": ["@testcontainers/mysql@12.2.2", "", { "dependencies": { "testcontainers": "^12.2.2" } }, "sha512-+W40Vg34Gfp3/SPRQwcpfFZL8M2z5ogw+Y6AJUg0ELawwdz7TD4DH8cWcEdbWS1sjdWgcvDAY30oaSDIiXFWww=="],
 
     "@testcontainers/oraclefree": ["@testcontainers/oraclefree@12.2.1", "", { "dependencies": { "testcontainers": "^12.2.1" } }, "sha512-a4X3IHTB8/LpjmUdt/f3QvMOvjlyr460Z4Cquh478NyorSYwY+Gv2vwgDv+aBWNon6aCzBHL3mohw5QJjKKN7Q=="],
 
@@ -738,8 +738,6 @@
 
     "@img/sharp-wasm32/@emnapi/runtime": ["@emnapi/runtime@1.11.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="],
 
-    "@testcontainers/mysql/testcontainers": ["testcontainers@12.2.1", "", { "dependencies": { "@balena/dockerignore": "^1.0.2", "@types/dockerode": "^4.0.1", "archiver": "^7.0.1", "async-lock": "^1.4.1", "byline": "^5.0.0", "debug": "^4.4.3", "docker-compose": "^1.5.0", "dockerode": "^5.0.1", "get-port": "^5.1.1", "proper-lockfile": "^4.1.2", "properties-reader": "^3.0.1", "ssh-remote-port-forward": "^1.0.4", "tar-fs": "^3.1.3", "tmp": "^0.2.7", "undici": "^8.11.2" } }, "sha512-JfbCyOvLdzatwgqUI3AvYCwRW0P5mCkKQVBPO8U5qSH1efC2kHvnfWmi9VHloy1rAFG2MEqWZObRH4bq0gU1kQ=="],
-
     "@testcontainers/oraclefree/testcontainers": ["testcontainers@12.2.1", "", { "dependencies": { "@balena/dockerignore": "^1.0.2", "@types/dockerode": "^4.0.1", "archiver": "^7.0.1", "async-lock": "^1.4.1", "byline": "^5.0.0", "debug": "^4.4.3", "docker-compose": "^1.5.0", "dockerode": "^5.0.1", "get-port": "^5.1.1", "proper-lockfile": "^4.1.2", "properties-reader": "^3.0.1", "ssh-remote-port-forward": "^1.0.4", "tar-fs": "^3.1.3", "tmp": "^0.2.7", "undici": "^8.11.2" } }, "sha512-JfbCyOvLdzatwgqUI3AvYCwRW0P5mCkKQVBPO8U5qSH1efC2kHvnfWmi9VHloy1rAFG2MEqWZObRH4bq0gU1kQ=="],
 
     "@types/docker-modem/@types/node": ["@types/node@26.6.5", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg=="],
@@ -765,10 +763,6 @@
     "ssh-remote-port-forward/@types/ssh2": ["@types/ssh2@0.5.52", "", { "dependencies": { "@types/node": "*", "@types/ssh2-streams": "*" } }, "sha512-lbLLlXxdCZOSJMCInKH2+9V/77ET2J6NPQHpFI0kda61Dd1KglJs+fPQBchizmzYSOJBgdTajhPqBO1xxLywvg=="],
 
     "testcontainers/undici": ["undici@8.13.1", "", {}, "sha512-Kt7EaPjh0s93lJH/PmW3d5rhkcpUa6fS3jqZ7+YGxNd9L7Xy/i827xe4C2uhhq+pJebM4tQOl5AgHmW11G5Skg=="],
-
-    "@testcontainers/mysql/testcontainers/async-lock": ["async-lock@1.4.1", "", {}, "sha512-Az2ZTpuytrtqENulXwO3GGv1Bztugx6TT37NIo7imr/Qo0gsYiGtSdBa2B6fsXhTpVZDNfu1Qn3pk531e3q+nQ=="],
-
-    "@testcontainers/mysql/testcontainers/undici": ["undici@8.12.2", "", {}, "sha512-XtuDWVdqTLr3NAxm2ly9/hU6kUsJOgGh1RASzMBbsw6aWCOaQzHdW+QQDfdERjfJ2V5vL5pRPa4RetO9UfivDg=="],
 
     "@testcontainers/oraclefree/testcontainers/async-lock": ["async-lock@1.4.1", "", {}, "sha512-Az2ZTpuytrtqENulXwO3GGv1Bztugx6TT37NIo7imr/Qo0gsYiGtSdBa2B6fsXhTpVZDNfu1Qn3pk531e3q+nQ=="],
 
