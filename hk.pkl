@@ -30,6 +30,11 @@ steps {
     check = new Command { argv = List("bun", "run", "--bun", "oxfmt", "--check", "{{files}}") }
     fix = new Command { argv = List("bun", "run", "--bun", "oxfmt", "--write", "{{files}}") }
   }
+  ["npm-manifests"] {
+    glob = List("**/*.gradle.kts", "gradle.properties", "gradle/**", "kotlin-js-store/**", "scripts/*npm-manifests.mjs", "mise.toml", "package.json", "bun.lock", ".oxfmtrc.json")
+    check = "mise run deps:npm:check"
+    exclusive = true
+  }
   ["rumdl"] {
     glob = "**/*.md"
     check = new Command { argv = List("rumdl", "check", "--config", ".rumdl.toml", "--", "{{files}}") }

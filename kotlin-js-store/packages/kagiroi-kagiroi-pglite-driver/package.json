@@ -1,0 +1,12 @@
+{
+  "name": "kagiroi-kagiroi-pglite-driver",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-pglite-driver.js",
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.8"
+  },
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}

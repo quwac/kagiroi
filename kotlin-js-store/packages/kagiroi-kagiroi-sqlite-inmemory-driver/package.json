@@ -1,0 +1,12 @@
+{
+  "name": "kagiroi-kagiroi-sqlite-inmemory-driver",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-sqlite-inmemory-driver.js",
+  "dependencies": {
+    "@sqlite.org/sqlite-wasm": "3.53.4-build2"
+  },
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}
