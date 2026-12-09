@@ -4449,6 +4449,11 @@
             <sha256 value="8d8de0fa5dd4025c36ab151512638b34111846eac21942c1be19201ffe3ebcf9" origin="https://plugins.gradle.org/m2/org/jetbrains/kotlin/plugin/serialization/org.jetbrains.kotlin.plugin.serialization.gradle.plugin/2.4.21/org.jetbrains.kotlin.plugin.serialization.gradle.plugin-2.4.21.pom.sha1"/>
          </artifact>
       </component>
+      <component group="org.jetbrains.kotlin.plugin.serialization" name="org.jetbrains.kotlin.plugin.serialization.gradle.plugin" version="2.5.0">
+         <artifact name="org.jetbrains.kotlin.plugin.serialization.gradle.plugin-2.5.0.pom">
+            <sha256 value="2fb4961597a0df10fefec4a01a300c0de8311261e53fc01f4a8c8ac760218076" origin="https://plugins.gradle.org/m2/org/jetbrains/kotlin/plugin/serialization/org.jetbrains.kotlin.plugin.serialization.gradle.plugin/2.5.0/org.jetbrains.kotlin.plugin.serialization.gradle.plugin-2.5.0.pom"/>
+         </artifact>
+      </component>
       <component group="org.jetbrains.kotlinx" name="atomicfu" version="0.23.1">
          <artifact name="atomicfu-0.23.1-sources.jar">
             <sha256 value="b0c3466c1834d2f0346f0968a2f213942fa825a6f6d5c482c4e1c069c444dddb" origin="https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/atomicfu/0.23.1/atomicfu-0.23.1-sources.jar"/>
