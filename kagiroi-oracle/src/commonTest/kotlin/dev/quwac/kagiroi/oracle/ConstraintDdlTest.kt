@@ -13,16 +13,16 @@ class ConstraintDdlTest {
     @Test
     fun rendersNamedCompositePrimaryUniqueForeignCheckAndOracleDeleteActions() {
         assertEquals(
-            "CREATE TABLE \"constraint_child\" (\"organization_id\" NUMBER(19,0) NOT NULL, " +
-                "\"user_id\" NUMBER(19,0) NOT NULL, \"optional_parent_id\" NUMBER(19,0), " +
-                "\"quantity\" NUMBER(10,0) NOT NULL, " +
-                "CONSTRAINT \"pk_constraint_child\" PRIMARY KEY (\"organization_id\", \"user_id\"), " +
-                "CONSTRAINT \"uq_constraint_child\" UNIQUE (\"organization_id\", \"user_id\"), " +
-                "CONSTRAINT \"fk_constraint_parent\" FOREIGN KEY (\"organization_id\", \"user_id\") " +
-                "REFERENCES \"constraint_parent\" (\"organization_id\", \"user_id\") ON DELETE CASCADE, " +
-                "CONSTRAINT \"fk_constraint_optional_parent\" FOREIGN KEY (\"optional_parent_id\") " +
-                "REFERENCES \"constraint_parent\" (\"organization_id\") ON DELETE SET NULL, " +
-                "CONSTRAINT \"quantity_positive\" CHECK (\"quantity\" > 0))",
+            """CREATE TABLE "constraint_child" ("organization_id" NUMBER(19,0) NOT NULL, """ +
+                """"user_id" NUMBER(19,0) NOT NULL, "optional_parent_id" NUMBER(19,0), """ +
+                """"quantity" NUMBER(10,0) NOT NULL, """ +
+                """CONSTRAINT "pk_constraint_child" PRIMARY KEY ("organization_id", "user_id"), """ +
+                """CONSTRAINT "uq_constraint_child" UNIQUE ("organization_id", "user_id"), """ +
+                """CONSTRAINT "fk_constraint_parent" FOREIGN KEY ("organization_id", "user_id") """ +
+                """REFERENCES "constraint_parent" ("organization_id", "user_id") ON DELETE CASCADE, """ +
+                """CONSTRAINT "fk_constraint_optional_parent" FOREIGN KEY ("optional_parent_id") """ +
+                """REFERENCES "constraint_parent" ("organization_id") ON DELETE SET NULL, """ +
+                """CONSTRAINT "quantity_positive" CHECK ("quantity" > 0))""",
             OracleDialect.render(createTable(OracleConstraintChild)).sql,
         )
     }

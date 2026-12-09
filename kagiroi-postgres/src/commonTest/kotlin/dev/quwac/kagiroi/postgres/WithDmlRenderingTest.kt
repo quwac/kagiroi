@@ -53,7 +53,7 @@ class WithDmlRenderingTest {
             },
         ).sql
 
-        assertTrue(sql.startsWith("WITH RECURSIVE \"numbers\"(\"n\") AS (SELECT"))
+        assertTrue(sql.startsWith("""WITH RECURSIVE "numbers"("n") AS (SELECT"""))
         assertTrue(sql.contains(") DELETE FROM \"with_dml_users\""))
     }
 }

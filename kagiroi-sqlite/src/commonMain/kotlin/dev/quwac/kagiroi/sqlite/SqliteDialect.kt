@@ -72,7 +72,7 @@ enum class SqliteStorageClass {
 object SqliteDialect : SqlDdlDialect, SqlReplaceDialect, SqlInsertConflictDialect, SqlReturningDialect {
     private val ddlRenderer = SqliteDdlRenderer(SqliteTypeRegistry())
 
-    override fun quoteIdentifier(identifier: String): String = "\"${identifier.replace("\"", "\"\"")}\""
+    override fun quoteIdentifier(identifier: String): String = """"${identifier.replace("\"", "\"\"")}""""
 
     override fun parameterMarker(position: Int): String = "?"
 

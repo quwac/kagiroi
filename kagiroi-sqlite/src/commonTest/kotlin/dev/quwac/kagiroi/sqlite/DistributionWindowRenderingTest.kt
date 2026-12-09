@@ -20,8 +20,8 @@ class DistributionWindowRenderingTest {
             ).from(SqliteDistributionRows),
         ).sql
 
-        assertContains(rendered, "PERCENT_RANK() OVER (ORDER BY \"sqlite_distribution_rows\".\"score\" ASC)")
-        assertContains(rendered, "CUME_DIST() OVER (ORDER BY \"sqlite_distribution_rows\".\"score\" ASC)")
+        assertContains(rendered, """PERCENT_RANK() OVER (ORDER BY "sqlite_distribution_rows"."score" ASC)""")
+        assertContains(rendered, """CUME_DIST() OVER (ORDER BY "sqlite_distribution_rows"."score" ASC)""")
     }
 }
 

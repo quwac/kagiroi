@@ -65,7 +65,7 @@ class OracleVpdTest {
         val sql = OracleDialect.render(
             schema(Rows(disabled = true, packaged = true)).createSecurityObjects().single(),
         ).sql
-        assertTrue(sql.contains("'\"TENANT_SECURITY\".\"TENANT_PREDICATE\"'"))
+        assertTrue(sql.contains("""'"TENANT_SECURITY"."TENANT_PREDICATE"'"""))
         assertTrue(sql.contains("enable => FALSE"))
         val table = object : Table("t") {
             val id = int("id")

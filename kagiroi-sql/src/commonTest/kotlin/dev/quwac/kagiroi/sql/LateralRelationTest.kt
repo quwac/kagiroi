@@ -26,12 +26,12 @@ class LateralRelationTest {
         assertEquals(false, latestId.isNullable)
         assertEquals(false, latestAmount.isNullable)
         assertEquals(
-            "SELECT \"lateral_users\".\"id\", \"latest\".\"id\", \"latest\".\"amount\" FROM " +
-                "\"lateral_users\" CROSS JOIN LATERAL (SELECT \"lateral_orders\".\"id\", " +
-                "\"lateral_orders\".\"amount\" FROM \"lateral_orders\" WHERE " +
-                "(\"lateral_orders\".\"user_id\" = \"lateral_users\".\"id\" AND " +
-                "\"lateral_orders\".\"amount\" > ?) ORDER BY \"lateral_orders\".\"created_at\" DESC " +
-                "LIMIT ?) AS \"latest\" WHERE \"lateral_users\".\"active\" = ?",
+            """SELECT "lateral_users"."id", "latest"."id", "latest"."amount" FROM """ +
+                """"lateral_users" CROSS JOIN LATERAL (SELECT "lateral_orders"."id", """ +
+                """"lateral_orders"."amount" FROM "lateral_orders" WHERE """ +
+                """("lateral_orders"."user_id" = "lateral_users"."id" AND """ +
+                """"lateral_orders"."amount" > ?) ORDER BY "lateral_orders"."created_at" DESC """ +
+                """LIMIT ?) AS "latest" WHERE "lateral_users"."active" = ?""",
             rendered.sql,
         )
         assertEquals(listOf<Any>(100L, 1, true), rendered.parameters.map { it.value })
@@ -50,11 +50,11 @@ class LateralRelationTest {
             .leftJoinLateral(latest)
 
         assertEquals(
-            "SELECT \"lateral_users\".\"id\", \"latest\".\"id\" FROM \"lateral_users\" " +
-                "LEFT JOIN LATERAL (SELECT \"lateral_orders\".\"id\", \"lateral_orders\".\"amount\" " +
-                "FROM \"lateral_orders\" WHERE (\"lateral_orders\".\"user_id\" = " +
-                "\"lateral_users\".\"id\" AND \"lateral_orders\".\"amount\" > ?) ORDER BY " +
-                "\"lateral_orders\".\"created_at\" DESC LIMIT ?) AS \"latest\" ON TRUE",
+            """SELECT "lateral_users"."id", "latest"."id" FROM "lateral_users" """ +
+                """LEFT JOIN LATERAL (SELECT "lateral_orders"."id", "lateral_orders"."amount" """ +
+                """FROM "lateral_orders" WHERE ("lateral_orders"."user_id" = """ +
+                """"lateral_users"."id" AND "lateral_orders"."amount" > ?) ORDER BY """ +
+                """"lateral_orders"."created_at" DESC LIMIT ?) AS "latest" ON TRUE""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(valid).sql,
         )
         val failure = assertFailsWith<IllegalArgumentException> {
@@ -119,8 +119,8 @@ class LateralRelationTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertEquals(listOf(user, organization), latest.outerDependencies)
-        assertTrue(rendered.sql.contains("\"lateral_orders\".\"user_id\" = \"user\".\"id\""))
-        assertTrue(rendered.sql.contains("\"lateral_orders\".\"organization_id\" = \"organization\".\"id\""))
+        assertTrue(rendered.sql.contains(""""lateral_orders"."user_id" = "user"."id""""))
+        assertTrue(rendered.sql.contains(""""lateral_orders"."organization_id" = "organization"."id""""))
     }
 
     @Test
@@ -153,10 +153,10 @@ class LateralRelationTest {
         }
 
         assertEquals(
-            "WITH \"active_orders\" AS (SELECT \"lateral_orders\".\"user_id\" FROM \"lateral_orders\") " +
-                "SELECT \"lateral_users\".\"id\", \"latest\".\"user_id\" FROM \"lateral_users\" " +
-                "CROSS JOIN LATERAL (SELECT \"active_orders\".\"user_id\" FROM \"active_orders\" " +
-                "WHERE \"active_orders\".\"user_id\" = \"lateral_users\".\"id\") AS \"latest\"",
+            """WITH "active_orders" AS (SELECT "lateral_orders"."user_id" FROM "lateral_orders") """ +
+                """SELECT "lateral_users"."id", "latest"."user_id" FROM "lateral_users" """ +
+                """CROSS JOIN LATERAL (SELECT "active_orders"."user_id" FROM "active_orders" """ +
+                """WHERE "active_orders"."user_id" = "lateral_users"."id") AS "latest"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query).sql,
         )
     }

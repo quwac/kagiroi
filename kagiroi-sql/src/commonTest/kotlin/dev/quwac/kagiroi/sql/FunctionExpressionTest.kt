@@ -74,9 +74,9 @@ class FunctionExpressionTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertEquals(
-            "SELECT \"function_users\".\"id\", LOWER(\"function_users\".\"email\") AS \"normalized_email\", " +
-                "COALESCE(\"function_users\".\"nickname\", ?) AS \"display_name\" FROM \"function_users\" " +
-                "WHERE LOWER(\"function_users\".\"email\") = ? ORDER BY LOWER(\"function_users\".\"name\") ASC",
+            """SELECT "function_users"."id", LOWER("function_users"."email") AS "normalized_email", """ +
+                """COALESCE("function_users"."nickname", ?) AS "display_name" FROM "function_users" """ +
+                """WHERE LOWER("function_users"."email") = ? ORDER BY LOWER("function_users"."name") ASC""",
             rendered.sql,
         )
         assertEquals(listOf("anonymous", "ada@example.com"), rendered.parameters.map { it.value })
@@ -97,13 +97,13 @@ class FunctionExpressionTest {
         )
 
         assertEquals(
-            "SELECT COUNT(*) AS \"row_count\", " +
-                "COUNT(\"function_users\".\"nickname\") AS \"non_null_names\", " +
-                "SUM(\"function_users\".\"amount\") AS \"total_amount\", " +
-                "AVG(\"function_users\".\"amount\") AS \"average_amount\", " +
-                "MIN(\"function_users\".\"amount\") AS \"smallest_amount\", " +
-                "MAX(\"function_users\".\"amount\") AS \"largest_amount\" " +
-                "FROM \"function_users\"",
+            """SELECT COUNT(*) AS "row_count", """ +
+                """COUNT("function_users"."nickname") AS "non_null_names", """ +
+                """SUM("function_users"."amount") AS "total_amount", """ +
+                """AVG("function_users"."amount") AS "average_amount", """ +
+                """MIN("function_users"."amount") AS "smallest_amount", """ +
+                """MAX("function_users"."amount") AS "largest_amount" """ +
+                """FROM "function_users"""",
             rendered.sql,
         )
     }
@@ -161,14 +161,14 @@ class FunctionExpressionTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertEquals(
-            "SELECT CONCAT(\"function_users\".\"first_name\", ?, \"function_users\".\"last_name\") AS " +
-                "\"display_name\" FROM \"function_users\" WHERE \"function_users\".\"name\" NOT LIKE ? " +
-                "GROUP BY CONCAT(\"function_users\".\"first_name\", ?, \"function_users\".\"last_name\")",
+            """SELECT CONCAT("function_users"."first_name", ?, "function_users"."last_name") AS """ +
+                """"display_name" FROM "function_users" WHERE "function_users"."name" NOT LIKE ? """ +
+                """GROUP BY CONCAT("function_users"."first_name", ?, "function_users"."last_name")""",
             rendered.sql,
         )
         assertEquals(listOf(" ", "%bot%", " "), rendered.parameters.map { it.value })
         assertEquals(
-            "SELECT MAX(LENGTH(\"function_users\".\"name\")) AS \"longest_name\" FROM \"function_users\"",
+            """SELECT MAX(LENGTH("function_users"."name")) AS "longest_name" FROM "function_users"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(
                 select(max(length(FunctionUsers.name)).alias("longest_name")).from(FunctionUsers),
             ).sql,

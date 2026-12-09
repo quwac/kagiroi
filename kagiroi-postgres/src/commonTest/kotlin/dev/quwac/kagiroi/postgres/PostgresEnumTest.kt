@@ -37,11 +37,11 @@ class PostgresEnumTest {
         assertTrue(projection.contains("\"formatVersion\":1"))
         assertTrue(
             projection.contains(
-                "\"enumTypes\":[{\"schemaName\":\"app\",\"name\":\"punch_kind\",\"labels\":[\"ClockIn\",\"ClockOut\"]}]",
+                """"enumTypes":[{"schemaName":"app","name":"punch_kind","labels":["ClockIn","ClockOut"]}]""",
             ),
         )
         assertEquals(
-            "CREATE TABLE \"punches\" (\"kind\" \"app\".\"punch_kind\" NOT NULL)",
+            """CREATE TABLE "punches" ("kind" "app"."punch_kind" NOT NULL)""",
             PostgresDialect.render(createTable(table)).sql,
         )
     }
@@ -50,15 +50,15 @@ class PostgresEnumTest {
     fun rendersNativeEnumDdlAndValidatesLabelsAndSharedDefinitions() {
         val definition = PostgresTypes.enum("it's\"type", listOf("can't", "終"), "app").definition
         assertEquals(
-            "CREATE TYPE \"app\".\"it's\"\"type\" AS ENUM ('can''t', '終')",
+            """CREATE TYPE "app"."it's""type" AS ENUM ('can''t', '終')""",
             PostgresDialect.render(CreatePostgresEnum(definition)).sql,
         )
         assertEquals(
-            "ALTER TYPE \"app\".\"it's\"\"type\" ADD VALUE 'New'",
+            """ALTER TYPE "app"."it's""type" ADD VALUE 'New'""",
             PostgresDialect.render(AddPostgresEnumValue(definition, "New")).sql,
         )
         assertEquals(
-            "DROP TYPE IF EXISTS \"app\".\"it's\"\"type\"",
+            """DROP TYPE IF EXISTS "app"."it's""type"""",
             PostgresDialect.render(DropPostgresEnum(definition, true)).sql,
         )
         assertFailsWith<IllegalArgumentException> { PostgresTypes.enum("empty", emptyList()) }

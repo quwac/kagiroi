@@ -25,10 +25,10 @@ class WithinGroupAggregateTest {
         )
 
         assertEquals(
-            "SELECT PERCENTILE_CONT(?) WITHIN GROUP (ORDER BY \"analytical_rows\".\"score\" ASC) AS \"continuous\", " +
-                "PERCENTILE_DISC(?) WITHIN GROUP (ORDER BY \"analytical_rows\".\"score\" ASC) AS \"discrete\", " +
-                "MODE() WITHIN GROUP (ORDER BY \"analytical_rows\".\"score\" DESC) AS \"mode\" " +
-                "FROM \"analytical_rows\"",
+            """SELECT PERCENTILE_CONT(?) WITHIN GROUP (ORDER BY "analytical_rows"."score" ASC) AS "continuous", """ +
+                """PERCENTILE_DISC(?) WITHIN GROUP (ORDER BY "analytical_rows"."score" ASC) AS "discrete", """ +
+                """MODE() WITHIN GROUP (ORDER BY "analytical_rows"."score" DESC) AS "mode" """ +
+                """FROM "analytical_rows"""",
             rendered.sql,
         )
         assertEquals(listOf(0.5, 0.5), rendered.parameters.map { it.value })
@@ -55,9 +55,9 @@ class WithinGroupAggregateTest {
         )
 
         assertEquals(
-            "SELECT RANK(?) WITHIN GROUP (ORDER BY \"analytical_rows\".\"score\" ASC) AS \"hypothetical_rank\", " +
-                "CUME_DIST(?) WITHIN GROUP (ORDER BY \"analytical_rows\".\"score\" ASC) " +
-                "AS \"hypothetical_cume_dist\" FROM \"analytical_rows\"",
+            """SELECT RANK(?) WITHIN GROUP (ORDER BY "analytical_rows"."score" ASC) AS "hypothetical_rank", """ +
+                """CUME_DIST(?) WITHIN GROUP (ORDER BY "analytical_rows"."score" ASC) """ +
+                """AS "hypothetical_cume_dist" FROM "analytical_rows"""",
             rendered.sql,
         )
         assertEquals(listOf(25, 25), rendered.parameters.map { it.value })
@@ -89,9 +89,9 @@ class WithinGroupAggregateTest {
         val summaryMedian = summary[median]
 
         assertEquals(
-            "SELECT \"analytical_summary\".\"median\" FROM (SELECT \"analytical_rows\".\"group\", " +
-                "PERCENTILE_DISC(?) WITHIN GROUP (ORDER BY \"analytical_rows\".\"score\" ASC) AS \"median\" " +
-                "FROM \"analytical_rows\" GROUP BY \"analytical_rows\".\"group\") AS \"analytical_summary\"",
+            """SELECT "analytical_summary"."median" FROM (SELECT "analytical_rows"."group", """ +
+                """PERCENTILE_DISC(?) WITHIN GROUP (ORDER BY "analytical_rows"."score" ASC) AS "median" """ +
+                """FROM "analytical_rows" GROUP BY "analytical_rows"."group") AS "analytical_summary"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(select(summaryMedian).from(summary)).sql,
         )
         assertFailsWith<IllegalArgumentException> {

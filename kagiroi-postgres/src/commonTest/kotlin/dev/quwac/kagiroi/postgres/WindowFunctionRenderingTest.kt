@@ -46,24 +46,24 @@ class WindowFunctionRenderingTest {
 
         assertContains(
             rendered.sql,
-            "LAG(\"window_rows\".\"amount\", 1, $1) OVER (ORDER BY \"window_rows\".\"id\" ASC)",
+            """LAG("window_rows"."amount", 1, $1) OVER (ORDER BY "window_rows"."id" ASC)""",
         )
-        assertContains(rendered.sql, "LEAD(\"window_rows\".\"amount\", 2) OVER (ORDER BY \"window_rows\".\"id\" ASC)")
+        assertContains(rendered.sql, """LEAD("window_rows"."amount", 2) OVER (ORDER BY "window_rows"."id" ASC)""")
         assertContains(
             rendered.sql,
-            "FIRST_VALUE(\"window_rows\".\"amount\") OVER (ORDER BY \"window_rows\".\"id\" ASC)",
-        )
-        assertContains(
-            rendered.sql,
-            "LAST_VALUE(\"window_rows\".\"amount\") OVER (ORDER BY \"window_rows\".\"id\" ASC ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)",
+            """FIRST_VALUE("window_rows"."amount") OVER (ORDER BY "window_rows"."id" ASC)""",
         )
         assertContains(
             rendered.sql,
-            "SUM(\"window_rows\".\"amount\") OVER (ORDER BY \"window_rows\".\"id\" ASC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+            """LAST_VALUE("window_rows"."amount") OVER (ORDER BY "window_rows"."id" ASC ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)""",
         )
         assertContains(
             rendered.sql,
-            "LAST_VALUE(\"window_rows\".\"amount\") OVER (ORDER BY \"window_rows\".\"id\" ASC RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)",
+            """SUM("window_rows"."amount") OVER (ORDER BY "window_rows"."id" ASC RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)""",
+        )
+        assertContains(
+            rendered.sql,
+            """LAST_VALUE("window_rows"."amount") OVER (ORDER BY "window_rows"."id" ASC RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)""",
         )
     }
 
@@ -87,12 +87,12 @@ class WindowFunctionRenderingTest {
         )
 
         assertContains(rendered.sql, "NTILE(4) OVER \"ranking\"")
-        assertContains(rendered.sql, "NTH_VALUE(\"window_rows\".\"amount\", 3) OVER \"grouped\"")
+        assertContains(rendered.sql, """NTH_VALUE("window_rows"."amount", 3) OVER "grouped"""")
         assertContains(
             rendered.sql,
-            "WINDOW \"ranking\" AS (PARTITION BY \"window_rows\".\"amount\" ORDER BY " +
-                "\"window_rows\".\"id\" ASC), \"grouped\" AS (PARTITION BY \"window_rows\".\"amount\" ORDER BY " +
-                "\"window_rows\".\"id\" ASC GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE TIES)",
+            """WINDOW "ranking" AS (PARTITION BY "window_rows"."amount" ORDER BY """ +
+                """"window_rows"."id" ASC), "grouped" AS (PARTITION BY "window_rows"."amount" ORDER BY """ +
+                """"window_rows"."id" ASC GROUPS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW EXCLUDE TIES)""",
         )
     }
 }

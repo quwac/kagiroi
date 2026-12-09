@@ -21,9 +21,9 @@ class JoinQueryTest {
             .innerJoin(JoinOrganizations, on = JoinUsers.organizationId eq JoinOrganizations.id)
 
         assertEquals(
-            "SELECT \"join_users\".\"id\", \"join_organizations\".\"name\" FROM \"join_users\" " +
-                "INNER JOIN \"join_organizations\" ON \"join_users\".\"organization_id\" = " +
-                "\"join_organizations\".\"id\"",
+            """SELECT "join_users"."id", "join_organizations"."name" FROM "join_users" """ +
+                """INNER JOIN "join_organizations" ON "join_users"."organization_id" = """ +
+                """"join_organizations"."id"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query).sql,
         )
     }
@@ -41,9 +41,9 @@ class JoinQueryTest {
 
         assertEquals(false, organizationName.isNullable)
         assertEquals(
-            "SELECT \"join_users\".\"id\", \"join_organizations\".\"name\", \"join_orders\".\"id\" " +
-                "FROM \"join_users\" CROSS JOIN \"join_organizations\" CROSS JOIN \"join_orders\" " +
-                "WHERE \"join_organizations\".\"active\" = ?",
+            """SELECT "join_users"."id", "join_organizations"."name", "join_orders"."id" """ +
+                """FROM "join_users" CROSS JOIN "join_organizations" CROSS JOIN "join_orders" """ +
+                """WHERE "join_organizations"."active" = ?""",
             rendered.sql,
         )
         assertEquals(listOf(true), rendered.parameters.map { it.value })
@@ -60,9 +60,9 @@ class JoinQueryTest {
             .innerJoin(JoinProducts, on = coworker[JoinUsers.id] eq JoinProducts.id)
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"coworker\".\"name\", \"join_products\".\"id\" " +
-                "FROM \"join_users\" AS \"employee\" CROSS JOIN \"join_users\" AS \"coworker\" " +
-                "INNER JOIN \"join_products\" ON \"coworker\".\"id\" = \"join_products\".\"id\"",
+            """SELECT "employee"."id", "coworker"."name", "join_products"."id" """ +
+                """FROM "join_users" AS "employee" CROSS JOIN "join_users" AS "coworker" """ +
+                """INNER JOIN "join_products" ON "coworker"."id" = "join_products"."id"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query).sql,
         )
     }
@@ -86,11 +86,11 @@ class JoinQueryTest {
         assertEquals(true, normalizedOrganizationName.isNullable)
         assertEquals(false, displayName.isNullable)
         assertEquals(
-            "SELECT \"join_users\".\"id\", LOWER(\"join_organizations\".\"name\"), " +
-                "COALESCE(\"join_organizations\".\"name\", \"join_users\".\"name\") FROM \"join_users\" " +
-                "LEFT JOIN \"join_organizations\" ON \"join_users\".\"organization_id\" = " +
-                "\"join_organizations\".\"id\" WHERE \"join_organizations\".\"active\" = ? " +
-                "ORDER BY \"join_organizations\".\"name\" ASC",
+            """SELECT "join_users"."id", LOWER("join_organizations"."name"), """ +
+                """COALESCE("join_organizations"."name", "join_users"."name") FROM "join_users" """ +
+                """LEFT JOIN "join_organizations" ON "join_users"."organization_id" = """ +
+                """"join_organizations"."id" WHERE "join_organizations"."active" = ? """ +
+                """ORDER BY "join_organizations"."name" ASC""",
             rendered.sql,
         )
         assertEquals(listOf(true), rendered.parameters.map { it.value })
@@ -108,15 +108,15 @@ class JoinQueryTest {
             .fullOuterJoin(JoinOrganizations, on = JoinUsers.organizationId eq JoinOrganizations.id)
 
         assertEquals(
-            "SELECT \"join_users\".\"id\", \"join_organizations\".\"name\" FROM \"join_users\" " +
-                "RIGHT JOIN \"join_organizations\" ON \"join_users\".\"organization_id\" = " +
-                "\"join_organizations\".\"id\"",
+            """SELECT "join_users"."id", "join_organizations"."name" FROM "join_users" """ +
+                """RIGHT JOIN "join_organizations" ON "join_users"."organization_id" = """ +
+                """"join_organizations"."id"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(rightQuery).sql,
         )
         assertEquals(
-            "SELECT \"join_users\".\"id\", \"join_organizations\".\"name\" FROM \"join_users\" " +
-                "FULL OUTER JOIN \"join_organizations\" ON \"join_users\".\"organization_id\" = " +
-                "\"join_organizations\".\"id\"",
+            """SELECT "join_users"."id", "join_organizations"."name" FROM "join_users" """ +
+                """FULL OUTER JOIN "join_organizations" ON "join_users"."organization_id" = """ +
+                """"join_organizations"."id"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(fullQuery).sql,
         )
     }
@@ -134,11 +134,11 @@ class JoinQueryTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertEquals(
-            "SELECT \"join_orders\".\"id\", \"join_users\".\"name\", \"join_organizations\".\"name\" " +
-                "FROM \"join_orders\" INNER JOIN \"join_users\" ON \"join_orders\".\"user_id\" = " +
-                "\"join_users\".\"id\" LEFT JOIN \"join_organizations\" ON " +
-                "(\"join_users\".\"organization_id\" = \"join_organizations\".\"id\" AND " +
-                "\"join_organizations\".\"region\" = ?)",
+            """SELECT "join_orders"."id", "join_users"."name", "join_organizations"."name" """ +
+                """FROM "join_orders" INNER JOIN "join_users" ON "join_orders"."user_id" = """ +
+                """"join_users"."id" LEFT JOIN "join_organizations" ON """ +
+                """("join_users"."organization_id" = "join_organizations"."id" AND """ +
+                """"join_organizations"."region" = ?)""",
             rendered.sql,
         )
         assertEquals(listOf("JP"), rendered.parameters.map { it.value })
@@ -158,8 +158,8 @@ class JoinQueryTest {
         val row = sqlRow(listOf(employeeName, managerName), listOf("Ada", null))
 
         assertEquals(
-            "SELECT \"employee\".\"name\", \"manager\".\"name\" FROM \"join_users\" AS \"employee\" " +
-                "LEFT JOIN \"join_users\" AS \"manager\" ON \"employee\".\"manager_id\" = \"manager\".\"id\"",
+            """SELECT "employee"."name", "manager"."name" FROM "join_users" AS "employee" """ +
+                """LEFT JOIN "join_users" AS "manager" ON "employee"."manager_id" = "manager"."id"""",
             rendered.sql,
         )
         assertEquals("Ada", row[employee[JoinUsers.name]])

@@ -37,14 +37,14 @@ class PostgresQueryExtensionsTest {
         )
 
         assertEquals(
-            "SELECT DISTINCT ON (\"postgres_query_users\".\"name\") \"postgres_query_users\".\"id\", " +
-                "\"postgres_query_users\".\"name\" FROM \"postgres_query_users\" " +
-                "ORDER BY \"postgres_query_users\".\"name\" ASC, \"postgres_query_users\".\"id\" ASC",
+            """SELECT DISTINCT ON ("postgres_query_users"."name") "postgres_query_users"."id", """ +
+                """"postgres_query_users"."name" FROM "postgres_query_users" """ +
+                """ORDER BY "postgres_query_users"."name" ASC, "postgres_query_users"."id" ASC""",
             distinct.sql,
         )
         assertEquals(
-            "SELECT \"postgres_query_users\".\"id\" FROM \"postgres_query_users\" " +
-                "WHERE \"postgres_query_users\".\"name\" ILIKE $1",
+            """SELECT "postgres_query_users"."id" FROM "postgres_query_users" """ +
+                """WHERE "postgres_query_users"."name" ILIKE $1""",
             insensitiveMatch.sql,
         )
         assertEquals(listOf("ada%"), insensitiveMatch.parameters.map { it.value })
@@ -69,16 +69,16 @@ class PostgresQueryExtensionsTest {
         )
 
         assertEquals(
-            "SELECT \"postgres_query_users\".\"id\" FROM \"postgres_query_users\" WHERE " +
-                "(\"postgres_query_users\".\"nickname\" IS NOT DISTINCT FROM $1 AND " +
-                "\"postgres_query_users\".\"name\" IS DISTINCT FROM \"postgres_query_users\".\"nickname\")",
+            """SELECT "postgres_query_users"."id" FROM "postgres_query_users" WHERE """ +
+                """("postgres_query_users"."nickname" IS NOT DISTINCT FROM $1 AND """ +
+                """"postgres_query_users"."name" IS DISTINCT FROM "postgres_query_users"."nickname")""",
             comparison.sql,
         )
         assertEquals(listOf("Ada"), comparison.parameters.map { it.value })
         assertEquals(
-            "UPDATE \"postgres_query_users\" SET \"name\" = \"postgres_query_names\".\"name\" " +
-                "FROM \"postgres_query_names\" WHERE \"postgres_query_users\".\"id\" = " +
-                "\"postgres_query_names\".\"user_id\"",
+            """UPDATE "postgres_query_users" SET "name" = "postgres_query_names"."name" """ +
+                """FROM "postgres_query_names" WHERE "postgres_query_users"."id" = """ +
+                """"postgres_query_names"."user_id"""",
             update.sql,
         )
     }
@@ -95,9 +95,9 @@ class PostgresQueryExtensionsTest {
         )
 
         assertEquals(
-            "SELECT \"postgres_query_users\".\"id\", ROW_NUMBER() OVER (ORDER BY " +
-                "\"postgres_query_users\".\"nickname\" ASC NULLS LAST) FROM \"postgres_query_users\" " +
-                "ORDER BY \"postgres_query_users\".\"nickname\" DESC NULLS FIRST",
+            """SELECT "postgres_query_users"."id", ROW_NUMBER() OVER (ORDER BY """ +
+                """"postgres_query_users"."nickname" ASC NULLS LAST) FROM "postgres_query_users" """ +
+                """ORDER BY "postgres_query_users"."nickname" DESC NULLS FIRST""",
             rendered.sql,
         )
     }

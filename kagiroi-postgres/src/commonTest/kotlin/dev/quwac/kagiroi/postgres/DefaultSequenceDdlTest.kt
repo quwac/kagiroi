@@ -20,8 +20,8 @@ class DefaultSequenceDdlTest {
     @Test
     fun rendersLiteralDefaultsSetDefaultForeignKeysAndSequences() {
         assertEquals(
-            "CREATE TABLE \"default_child\" (\"parent_id\" BIGINT DEFAULT 0 NOT NULL, " +
-                "FOREIGN KEY (\"parent_id\") REFERENCES \"default_parent\" (\"id\") " +
+            """CREATE TABLE "default_child" ("parent_id" BIGINT DEFAULT 0 NOT NULL, """ +
+                """FOREIGN KEY ("parent_id") REFERENCES "default_parent" ("id") """ +
                 "ON DELETE SET DEFAULT ON UPDATE SET DEFAULT)",
             PostgresDialect.render(createTable(PostgresDefaultChild)).sql,
         )
@@ -38,7 +38,7 @@ class DefaultSequenceDdlTest {
             ).sql,
         )
         assertEquals(
-            "CREATE TABLE \"sequence_default_rows\" (\"id\" BIGINT DEFAULT (nextval('\"default_numbers\"'::regclass) + 10) NOT NULL)",
+            """CREATE TABLE "sequence_default_rows" ("id" BIGINT DEFAULT (nextval('"default_numbers"'::regclass) + 10) NOT NULL)""",
             PostgresDialect.render(createTable(PostgresSequenceDefaultRows)).sql,
         )
         assertEquals(
@@ -46,11 +46,11 @@ class DefaultSequenceDdlTest {
             PostgresDialect.renderNextValue(PostgresNumbers).sql,
         )
         assertEquals(
-            "CREATE TABLE \"current_instant_rows\" (\"created_at\" TIMESTAMP WITH TIME ZONE DEFAULT (CURRENT_TIMESTAMP) NOT NULL)",
+            """CREATE TABLE "current_instant_rows" ("created_at" TIMESTAMP WITH TIME ZONE DEFAULT (CURRENT_TIMESTAMP) NOT NULL)""",
             PostgresDialect.render(createTable(PostgresCurrentInstantRows)).sql,
         )
         assertEquals(
-            "CREATE TABLE \"function_default_rows\" (\"normalized\" TEXT DEFAULT LOWER('DEFAULT') NOT NULL)",
+            """CREATE TABLE "function_default_rows" ("normalized" TEXT DEFAULT LOWER('DEFAULT') NOT NULL)""",
             PostgresDialect.render(createTable(PostgresFunctionDefaultRows)).sql,
         )
     }

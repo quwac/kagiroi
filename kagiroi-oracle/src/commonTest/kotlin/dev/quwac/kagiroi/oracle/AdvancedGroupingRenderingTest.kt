@@ -24,10 +24,10 @@ class AdvancedGroupingRenderingTest {
         val total = sum(OracleAdvancedGroupingRows.amount)
 
         assertEquals(
-            "SELECT \"advanced_grouping\".\"country\", \"advanced_grouping\".\"city\", " +
-                "SUM(\"advanced_grouping\".\"amount\"), GROUPING(\"advanced_grouping\".\"country\") " +
-                "FROM \"advanced_grouping\" GROUP BY ROLLUP(\"advanced_grouping\".\"country\", " +
-                "(\"advanced_grouping\".\"city\", \"advanced_grouping\".\"product\"))",
+            """SELECT "advanced_grouping"."country", "advanced_grouping"."city", """ +
+                """SUM("advanced_grouping"."amount"), GROUPING("advanced_grouping"."country") """ +
+                """FROM "advanced_grouping" GROUP BY ROLLUP("advanced_grouping"."country", """ +
+                """("advanced_grouping"."city", "advanced_grouping"."product"))""",
             SqlRenderer(OracleDialect).render(
                 select(country, city, total, grouping(OracleAdvancedGroupingRows.country))
                     .from(OracleAdvancedGroupingRows)
@@ -40,19 +40,19 @@ class AdvancedGroupingRenderingTest {
             ).sql,
         )
         assertEquals(
-            "SELECT \"advanced_grouping\".\"country\", \"advanced_grouping\".\"city\", " +
-                "SUM(\"advanced_grouping\".\"amount\") FROM \"advanced_grouping\" " +
-                "GROUP BY CUBE(\"advanced_grouping\".\"country\", \"advanced_grouping\".\"city\")",
+            """SELECT "advanced_grouping"."country", "advanced_grouping"."city", """ +
+                """SUM("advanced_grouping"."amount") FROM "advanced_grouping" """ +
+                """GROUP BY CUBE("advanced_grouping"."country", "advanced_grouping"."city")""",
             SqlRenderer(OracleDialect).render(
                 select(country, city, total).from(OracleAdvancedGroupingRows)
                     .groupBy(cube(OracleAdvancedGroupingRows.country, OracleAdvancedGroupingRows.city)),
             ).sql,
         )
         assertEquals(
-            "SELECT \"advanced_grouping\".\"country\", \"advanced_grouping\".\"city\", " +
-                "SUM(\"advanced_grouping\".\"amount\") FROM \"advanced_grouping\" GROUP BY " +
-                "GROUPING SETS ((\"advanced_grouping\".\"country\", \"advanced_grouping\".\"city\"), " +
-                "(\"advanced_grouping\".\"country\"), ())",
+            """SELECT "advanced_grouping"."country", "advanced_grouping"."city", """ +
+                """SUM("advanced_grouping"."amount") FROM "advanced_grouping" GROUP BY """ +
+                """GROUPING SETS (("advanced_grouping"."country", "advanced_grouping"."city"), """ +
+                """("advanced_grouping"."country"), ())""",
             SqlRenderer(OracleDialect).render(
                 select(country, city, total).from(OracleAdvancedGroupingRows).groupBy(
                     groupingSets(

@@ -36,9 +36,9 @@ class CastDistinctCaseTest {
         assertEquals(false, idText.isNullable)
         assertEquals(true, optionalText.isNullable)
         assertEquals(
-            "SELECT CAST(\"cast_case_orders\".\"id\" AS TEXT) AS \"id_text\", " +
-                "CAST(\"cast_case_orders\".\"optional_id\" AS TEXT) FROM \"cast_case_orders\" " +
-                "WHERE CAST(\"cast_case_orders\".\"id\" AS TEXT) = ?",
+            """SELECT CAST("cast_case_orders"."id" AS TEXT) AS "id_text", """ +
+                """CAST("cast_case_orders"."optional_id" AS TEXT) FROM "cast_case_orders" """ +
+                """WHERE CAST("cast_case_orders"."id" AS TEXT) = ?""",
             rendered.sql,
         )
         assertEquals(listOf("42"), rendered.parameters.map { it.value })
@@ -64,12 +64,12 @@ class CastDistinctCaseTest {
         )
 
         assertEquals(
-            "SELECT CASE WHEN \"cast_case_orders\".\"amount\" >= ? THEN ? WHEN \"cast_case_orders\".\"amount\" >= ? " +
-                "THEN ? ELSE ? END AS \"category\", CASE WHEN \"cast_case_orders\".\"nickname\" IS NOT NULL " +
-                "THEN \"cast_case_orders\".\"nickname\" ELSE \"cast_case_orders\".\"name\" END AS \"display_name\" " +
-                "FROM \"cast_case_orders\" WHERE CASE WHEN \"cast_case_orders\".\"amount\" >= ? THEN ? WHEN " +
-                "\"cast_case_orders\".\"amount\" >= ? THEN ? ELSE ? END = ? ORDER BY CASE WHEN " +
-                "\"cast_case_orders\".\"amount\" >= ? THEN ? WHEN \"cast_case_orders\".\"amount\" >= ? THEN ? ELSE ? END DESC",
+            """SELECT CASE WHEN "cast_case_orders"."amount" >= ? THEN ? WHEN "cast_case_orders"."amount" >= ? """ +
+                """THEN ? ELSE ? END AS "category", CASE WHEN "cast_case_orders"."nickname" IS NOT NULL """ +
+                """THEN "cast_case_orders"."nickname" ELSE "cast_case_orders"."name" END AS "display_name" """ +
+                """FROM "cast_case_orders" WHERE CASE WHEN "cast_case_orders"."amount" >= ? THEN ? WHEN """ +
+                """"cast_case_orders"."amount" >= ? THEN ? ELSE ? END = ? ORDER BY CASE WHEN """ +
+                """"cast_case_orders"."amount" >= ? THEN ? WHEN "cast_case_orders"."amount" >= ? THEN ? ELSE ? END DESC""",
             rendered.sql,
         )
         assertEquals(
@@ -98,15 +98,15 @@ class CastDistinctCaseTest {
         val runningRendered = SqlRenderer(CastDialect).render(select(running).from(CastCaseOrders))
 
         assertEquals(
-            "SELECT SUM(CAST(CASE WHEN \"cast_case_orders\".\"active\" = ? THEN ? ELSE ? END AS BIGINT)) " +
-                "AS \"completed_total\" " +
-                "FROM \"cast_case_orders\"",
+            """SELECT SUM(CAST(CASE WHEN "cast_case_orders"."active" = ? THEN ? ELSE ? END AS BIGINT)) """ +
+                """AS "completed_total" """ +
+                """FROM "cast_case_orders"""",
             totalRendered.sql,
         )
         assertEquals(
-            "SELECT SUM(CAST(CASE WHEN \"cast_case_orders\".\"active\" = ? THEN ? ELSE ? END AS BIGINT)) OVER " +
-                "(PARTITION BY \"cast_case_orders\".\"organization_id\" ORDER BY \"cast_case_orders\".\"id\" ASC) " +
-                "AS \"running_completed\" FROM \"cast_case_orders\"",
+            """SELECT SUM(CAST(CASE WHEN "cast_case_orders"."active" = ? THEN ? ELSE ? END AS BIGINT)) OVER """ +
+                """(PARTITION BY "cast_case_orders"."organization_id" ORDER BY "cast_case_orders"."id" ASC) """ +
+                """AS "running_completed" FROM "cast_case_orders"""",
             runningRendered.sql,
         )
         assertEquals(listOf(true, 1L, 0L), totalRendered.parameters.map { it.value })
@@ -122,19 +122,19 @@ class CastDistinctCaseTest {
         val count = countDistinct(CastCaseOrders.organizationId).alias("organization_count")
 
         assertEquals(
-            "SELECT DISTINCT \"cast_case_orders\".\"organization_id\", \"cast_case_orders\".\"name\" " +
-                "FROM \"cast_case_orders\" ORDER BY \"cast_case_orders\".\"organization_id\" ASC",
+            """SELECT DISTINCT "cast_case_orders"."organization_id", "cast_case_orders"."name" """ +
+                """FROM "cast_case_orders" ORDER BY "cast_case_orders"."organization_id" ASC""",
             SqlRenderer(CastDialect).render(distinct).sql,
         )
         assertEquals(
-            "SELECT COUNT(DISTINCT \"cast_case_orders\".\"organization_id\") AS \"organization_count\" " +
-                "FROM \"cast_case_orders\"",
+            """SELECT COUNT(DISTINCT "cast_case_orders"."organization_id") AS "organization_count" """ +
+                """FROM "cast_case_orders"""",
             SqlRenderer(CastDialect).render(select(count).from(CastCaseOrders)).sql,
         )
         assertFailsWith<IllegalArgumentException> { distinct.distinct() }
         assertEquals(
-            "SELECT DISTINCT \"cast_case_orders\".\"organization_id\" FROM \"cast_case_orders\" UNION " +
-                "SELECT \"cast_case_orders\".\"organization_id\" FROM \"cast_case_orders\"",
+            """SELECT DISTINCT "cast_case_orders"."organization_id" FROM "cast_case_orders" UNION """ +
+                """SELECT "cast_case_orders"."organization_id" FROM "cast_case_orders"""",
             SqlRenderer(CastDialect).render(
                 select(CastCaseOrders.organizationId).distinct().from(CastCaseOrders)
                     .union(select(CastCaseOrders.organizationId).from(CastCaseOrders)),
@@ -147,7 +147,7 @@ class CastDistinctCaseTest {
         val nested = cast(cast(CastCaseOrders.id, stringType()), longType())
 
         assertEquals(
-            "SELECT CAST(CAST(\"cast_case_orders\".\"id\" AS TEXT) AS BIGINT) FROM \"cast_case_orders\"",
+            """SELECT CAST(CAST("cast_case_orders"."id" AS TEXT) AS BIGINT) FROM "cast_case_orders"""",
             SqlRenderer(CastDialect).render(select(nested).from(CastCaseOrders)).sql,
         )
     }
@@ -166,8 +166,8 @@ class CastDistinctCaseTest {
         }
 
         assertEquals(
-            "SELECT CASE WHEN \"cast_case_orders\".\"active\" = ? THEN CASE WHEN " +
-                "\"cast_case_orders\".\"amount\" >= ? THEN ? ELSE ? END ELSE ? END FROM \"cast_case_orders\"",
+            """SELECT CASE WHEN "cast_case_orders"."active" = ? THEN CASE WHEN """ +
+                """"cast_case_orders"."amount" >= ? THEN ? ELSE ? END ELSE ? END FROM "cast_case_orders"""",
             SqlRenderer(CastDialect).render(select(nested).from(CastCaseOrders)).sql,
         )
         assertEquals(
@@ -180,7 +180,7 @@ class CastDistinctCaseTest {
             ),
         )
         assertEquals(
-            "(CASE WHEN \"id\" = \"other_id\" THEN \"primary_name\" ELSE \"fallback_name\" END)",
+            """(CASE WHEN "id" = "other_id" THEN "primary_name" ELSE "fallback_name" END)""",
             renderGeneratedColumnExpression(
                 requireNotNull(CastCaseGenerated.category.generatedExpression),
                 CastDialect::quoteIdentifier,

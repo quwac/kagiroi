@@ -42,7 +42,7 @@ class SubqueryRenderingTest {
 
         assertTrue(rendered.sql.startsWith("WITH \"active_owners\" AS (SELECT"))
         assertTrue(rendered.sql.contains(", \"recent_owners\" AS (SELECT"))
-        assertTrue(rendered.sql.contains("FROM \"recent_owners\" WHERE \"recent_owners\".\"id\" > ?"))
+        assertTrue(rendered.sql.contains("""FROM "recent_owners" WHERE "recent_owners"."id" > ?"""))
         assertEquals(listOf<Any>(true, 0L, 1L), rendered.parameters.map { it.value })
     }
 
