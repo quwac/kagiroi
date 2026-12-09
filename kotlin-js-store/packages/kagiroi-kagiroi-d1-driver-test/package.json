@@ -1,0 +1,16 @@
+{
+  "name": "kagiroi-kagiroi-d1-driver-test",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-d1-driver-test.js",
+  "dependencies": {
+    "miniflare": "5.20261012.0-beta"
+  },
+  "devDependencies": {
+    "kotlin-web-helpers": "3.5.4",
+    "mocha": "11.8.0",
+    "source-map-support": "0.5.21"
+  },
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}

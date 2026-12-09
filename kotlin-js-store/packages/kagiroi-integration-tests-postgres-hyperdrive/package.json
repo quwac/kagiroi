@@ -1,0 +1,16 @@
+{
+  "name": "kagiroi-integration-tests-postgres-hyperdrive",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-integration-tests-postgres-hyperdrive.mjs",
+  "dependencies": {
+    "@js-joda/core": "3.2.0",
+    "@js-joda/timezone": "2.22.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "source-map-support": "0.5.21"
+  },
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}

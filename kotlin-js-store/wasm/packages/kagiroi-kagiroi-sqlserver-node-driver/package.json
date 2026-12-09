@@ -1,0 +1,12 @@
+{
+  "name": "kagiroi-kagiroi-sqlserver-node-driver",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-sqlserver-node-driver.mjs",
+  "dependencies": {
+    "mssql": "12.7.1"
+  },
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}

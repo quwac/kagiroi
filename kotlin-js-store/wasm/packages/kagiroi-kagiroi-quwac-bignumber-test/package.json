@@ -1,0 +1,10 @@
+{
+  "name": "kagiroi-kagiroi-quwac-bignumber-test",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-quwac-bignumber-test.mjs",
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}

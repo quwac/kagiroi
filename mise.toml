@@ -30,6 +30,17 @@ run = [
 description = "Install locked tooling and database test dependencies with Bun"
 run = "bun install --frozen-lockfile"
 
+[tasks."deps:npm:sync"]
+description = "Regenerate Kotlin JS/Wasm locks and synchronize Dependabot manifests"
+run = "node scripts/sync-npm-manifests.mjs --write"
+
+[tasks."deps:npm:check"]
+description = "Check Kotlin npm declarations, manifest snapshots, and locks without updating them"
+run = [
+    "node scripts/test-npm-manifests.mjs",
+    "node scripts/sync-npm-manifests.mjs --check",
+]
+
 [tasks."test:kotlin"]
 description = "Run Kotlin library tests without connection-target integration tests"
 depends = ["deps"]
