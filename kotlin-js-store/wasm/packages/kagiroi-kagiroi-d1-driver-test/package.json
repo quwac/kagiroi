@@ -3,7 +3,7 @@
   "version": "0.1.0-SNAPSHOT",
   "main": "kotlin/kagiroi-kagiroi-d1-driver-test.mjs",
   "dependencies": {
-    "miniflare": "5.20261012.0-beta"
+    "miniflare": "5.20261207.1"
   },
   "devDependencies": {},
   "peerDependencies": {},
