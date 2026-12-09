@@ -1,0 +1,14 @@
+{
+  "name": "kagiroi-kagiroi-pglite-driver-test",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-pglite-driver-test.mjs",
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.8",
+    "@js-joda/core": "3.2.0",
+    "@js-joda/timezone": "2.22.0"
+  },
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}

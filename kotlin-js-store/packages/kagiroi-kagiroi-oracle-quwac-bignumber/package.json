@@ -1,0 +1,10 @@
+{
+  "name": "kagiroi-kagiroi-oracle-quwac-bignumber",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-oracle-quwac-bignumber.js",
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}

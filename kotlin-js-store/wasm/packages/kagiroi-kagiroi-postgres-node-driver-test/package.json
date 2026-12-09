@@ -1,0 +1,14 @@
+{
+  "name": "kagiroi-kagiroi-postgres-node-driver-test",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-postgres-node-driver-test.mjs",
+  "dependencies": {
+    "@js-joda/core": "3.2.0",
+    "@js-joda/timezone": "2.22.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}
