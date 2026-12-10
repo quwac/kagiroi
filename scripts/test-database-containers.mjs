@@ -172,7 +172,7 @@ async function testMySqlHyperdrive() {
 
 function startMariaDbContainer() {
   return new MariaDbContainer(
-    "mariadb:11.4.13@sha256:a8992b5e5404d11e03c54a31d0c1bdea3fd116d283aa6d1a627551f29045309b",
+    "mariadb:11.4.14@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
   )
     .withDatabase(TEST_DATABASE)
     .withUsername(TEST_USER)
