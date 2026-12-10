@@ -1,0 +1,14 @@
+{
+  "name": "kagiroi-kagiroi-sqlite-quwac-bignumber-test",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-sqlite-quwac-bignumber-test.js",
+  "dependencies": {},
+  "devDependencies": {
+    "kotlin-web-helpers": "3.5.4",
+    "mocha": "11.8.0",
+    "source-map-support": "0.5.21"
+  },
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}

@@ -1,0 +1,10 @@
+{
+  "name": "kagiroi-kagiroi-d1-driver",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-d1-driver.js",
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}

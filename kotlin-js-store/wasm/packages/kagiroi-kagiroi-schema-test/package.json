@@ -1,0 +1,10 @@
+{
+  "name": "kagiroi-kagiroi-schema-test",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-schema-test.mjs",
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}

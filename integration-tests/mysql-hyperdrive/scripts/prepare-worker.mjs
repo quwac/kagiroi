@@ -153,9 +153,14 @@ async function prepareWasm(sourceDirectory, targetDirectory, moduleBase) {
     path.join(targetDirectory, "bridge.mjs"),
     `
 import wasm from "./${moduleBase}.wasm";
-import { importObject, setWasmExports } from "./${moduleBase}.import-object.mjs";
+import * as kotlinImports from "./${moduleBase}.import-object.mjs";
+const { importObject } = kotlinImports;
 const instance = new WebAssembly.Instance(wasm, importObject);
-setWasmExports({ memory: importObject.intrinsics.memory });
+const setWasmExports = Reflect.get(kotlinImports, "setWasmExports");
+if (setWasmExports !== undefined) {
+  if (typeof setWasmExports !== "function") throw new TypeError("Unexpected Kotlin Wasm export initializer");
+  setWasmExports({ memory: importObject.intrinsics.memory });
+}
 const { runHyperdriveMariaDbContract, runHyperdriveMariaDbSmoke, runHyperdriveMySqlContract, runHyperdriveMySqlSmoke, _start } = instance.exports;
 _start();
 export { runHyperdriveMariaDbContract, runHyperdriveMariaDbSmoke, runHyperdriveMySqlContract, runHyperdriveMySqlSmoke };

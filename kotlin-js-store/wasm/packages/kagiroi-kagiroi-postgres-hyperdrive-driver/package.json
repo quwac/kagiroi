@@ -1,0 +1,12 @@
+{
+  "name": "kagiroi-kagiroi-postgres-hyperdrive-driver",
+  "version": "0.1.0-SNAPSHOT",
+  "main": "kotlin/kagiroi-kagiroi-postgres-hyperdrive-driver.mjs",
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "bundledDependencies": []
+}
