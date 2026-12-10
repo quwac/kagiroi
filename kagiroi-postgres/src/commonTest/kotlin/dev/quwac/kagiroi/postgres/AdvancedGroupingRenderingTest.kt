@@ -24,10 +24,10 @@ class AdvancedGroupingRenderingTest {
         val total = sum(PostgresAdvancedGroupingRows.amount)
 
         assertEquals(
-            "SELECT \"advanced_grouping\".\"country\", \"advanced_grouping\".\"city\", " +
-                "SUM(\"advanced_grouping\".\"amount\"), GROUPING(\"advanced_grouping\".\"country\") " +
-                "FROM \"advanced_grouping\" GROUP BY ROLLUP(\"advanced_grouping\".\"country\", " +
-                "(\"advanced_grouping\".\"city\", \"advanced_grouping\".\"product\"))",
+            """SELECT "advanced_grouping"."country", "advanced_grouping"."city", """ +
+                """SUM("advanced_grouping"."amount"), GROUPING("advanced_grouping"."country") """ +
+                """FROM "advanced_grouping" GROUP BY ROLLUP("advanced_grouping"."country", """ +
+                """("advanced_grouping"."city", "advanced_grouping"."product"))""",
             SqlRenderer(PostgresDialect).render(
                 select(country, city, total, grouping(PostgresAdvancedGroupingRows.country))
                     .from(PostgresAdvancedGroupingRows)
@@ -40,19 +40,19 @@ class AdvancedGroupingRenderingTest {
             ).sql,
         )
         assertEquals(
-            "SELECT \"advanced_grouping\".\"country\", \"advanced_grouping\".\"city\", " +
-                "SUM(\"advanced_grouping\".\"amount\") FROM \"advanced_grouping\" " +
-                "GROUP BY CUBE(\"advanced_grouping\".\"country\", \"advanced_grouping\".\"city\")",
+            """SELECT "advanced_grouping"."country", "advanced_grouping"."city", """ +
+                """SUM("advanced_grouping"."amount") FROM "advanced_grouping" """ +
+                """GROUP BY CUBE("advanced_grouping"."country", "advanced_grouping"."city")""",
             SqlRenderer(PostgresDialect).render(
                 select(country, city, total).from(PostgresAdvancedGroupingRows)
                     .groupBy(cube(PostgresAdvancedGroupingRows.country, PostgresAdvancedGroupingRows.city)),
             ).sql,
         )
         assertEquals(
-            "SELECT \"advanced_grouping\".\"country\", \"advanced_grouping\".\"city\", " +
-                "SUM(\"advanced_grouping\".\"amount\") FROM \"advanced_grouping\" GROUP BY " +
-                "GROUPING SETS ((\"advanced_grouping\".\"country\", \"advanced_grouping\".\"city\"), " +
-                "(\"advanced_grouping\".\"country\"), ())",
+            """SELECT "advanced_grouping"."country", "advanced_grouping"."city", """ +
+                """SUM("advanced_grouping"."amount") FROM "advanced_grouping" GROUP BY """ +
+                """GROUPING SETS (("advanced_grouping"."country", "advanced_grouping"."city"), """ +
+                """("advanced_grouping"."country"), ())""",
             SqlRenderer(PostgresDialect).render(
                 select(country, city, total).from(PostgresAdvancedGroupingRows).groupBy(
                     groupingSets(

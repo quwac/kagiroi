@@ -30,10 +30,10 @@ class CommonTableExpressionTest {
         assertTrue(!typedCteId.isNullable)
         assertTrue(!typedCteEmail.isNullable)
         assertEquals(
-            "WITH \"active_users\" AS (SELECT \"cte_users\".\"id\", " +
-                "LOWER(\"cte_users\".\"email\") AS \"normalized_email\" FROM \"cte_users\") " +
-                "SELECT \"active_users\".\"id\", \"active_users\".\"normalized_email\" FROM " +
-                "\"active_users\" WHERE \"active_users\".\"normalized_email\" = ?",
+            """WITH "active_users" AS (SELECT "cte_users"."id", """ +
+                """LOWER("cte_users"."email") AS "normalized_email" FROM "cte_users") """ +
+                """SELECT "active_users"."id", "active_users"."normalized_email" FROM """ +
+                """"active_users" WHERE "active_users"."normalized_email" = ?""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query).sql,
         )
         val row = sqlRow(listOf(cteId, cteEmail), listOf<Any?>(7L, "ada@example.com"))
@@ -56,10 +56,10 @@ class CommonTableExpressionTest {
         }
 
         assertEquals(
-            "WITH \"active_users\" AS (SELECT \"cte_users\".\"id\" FROM \"cte_users\" " +
-                "WHERE \"cte_users\".\"active\" = ?) SELECT \"cte_orders\".\"id\", " +
-                "\"active_users\".\"id\" FROM \"cte_orders\" CROSS JOIN \"active_users\" " +
-                "WHERE \"active_users\".\"id\" > ?",
+            """WITH "active_users" AS (SELECT "cte_users"."id" FROM "cte_users" """ +
+                """WHERE "cte_users"."active" = ?) SELECT "cte_orders"."id", """ +
+                """"active_users"."id" FROM "cte_orders" CROSS JOIN "active_users" """ +
+                """WHERE "active_users"."id" > ?""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query).sql,
         )
     }
@@ -126,9 +126,9 @@ class CommonTableExpressionTest {
 
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
-        assertTrue(rendered.sql.contains("EXISTS (SELECT \"cte_payments\".\"id\""))
-        assertTrue(rendered.sql.contains("GROUP BY \"cte_orders\".\"organization_id\""))
-        assertTrue(rendered.sql.contains("HAVING SUM(\"cte_orders\".\"amount\") > ?"))
+        assertTrue(rendered.sql.contains("""EXISTS (SELECT "cte_payments"."id""""))
+        assertTrue(rendered.sql.contains("""GROUP BY "cte_orders"."organization_id""""))
+        assertTrue(rendered.sql.contains("""HAVING SUM("cte_orders"."amount") > ?"""))
         assertEquals(listOf<Any>(20L, 30L, 2), rendered.parameters.map { it.value })
     }
 

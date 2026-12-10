@@ -23,33 +23,33 @@ class SetOperationRenderingTest {
         val renderer = SqlRenderer(PostgresDialect)
 
         assertEquals(
-            "SELECT \"postgres_set_left\".\"id\" FROM \"postgres_set_left\" UNION SELECT \"postgres_set_right\".\"id\" FROM \"postgres_set_right\"",
+            """SELECT "postgres_set_left"."id" FROM "postgres_set_left" UNION SELECT "postgres_set_right"."id" FROM "postgres_set_right"""",
             renderer.render(left.union(right)).sql,
         )
         assertEquals(
-            "SELECT \"postgres_set_left\".\"id\" FROM \"postgres_set_left\" UNION ALL SELECT \"postgres_set_right\".\"id\" FROM \"postgres_set_right\"",
+            """SELECT "postgres_set_left"."id" FROM "postgres_set_left" UNION ALL SELECT "postgres_set_right"."id" FROM "postgres_set_right"""",
             renderer.render(left.unionAll(right)).sql,
         )
         assertEquals(
-            "SELECT \"postgres_set_left\".\"id\" FROM \"postgres_set_left\" INTERSECT SELECT \"postgres_set_right\".\"id\" FROM \"postgres_set_right\"",
+            """SELECT "postgres_set_left"."id" FROM "postgres_set_left" INTERSECT SELECT "postgres_set_right"."id" FROM "postgres_set_right"""",
             renderer.render(left.intersect(right)).sql,
         )
         assertEquals(
-            "SELECT \"postgres_set_left\".\"id\" FROM \"postgres_set_left\" INTERSECT ALL SELECT \"postgres_set_right\".\"id\" FROM \"postgres_set_right\"",
+            """SELECT "postgres_set_left"."id" FROM "postgres_set_left" INTERSECT ALL SELECT "postgres_set_right"."id" FROM "postgres_set_right"""",
             renderer.render(left.intersectAll(right)).sql,
         )
         assertEquals(
-            "SELECT \"postgres_set_left\".\"id\" FROM \"postgres_set_left\" EXCEPT SELECT \"postgres_set_right\".\"id\" FROM \"postgres_set_right\"",
+            """SELECT "postgres_set_left"."id" FROM "postgres_set_left" EXCEPT SELECT "postgres_set_right"."id" FROM "postgres_set_right"""",
             renderer.render(left.except(right)).sql,
         )
         assertEquals(
-            "SELECT \"postgres_set_left\".\"id\" FROM \"postgres_set_left\" EXCEPT ALL SELECT \"postgres_set_right\".\"id\" FROM \"postgres_set_right\"",
+            """SELECT "postgres_set_left"."id" FROM "postgres_set_left" EXCEPT ALL SELECT "postgres_set_right"."id" FROM "postgres_set_right"""",
             renderer.render(left.exceptAll(right)).sql,
         )
         assertEquals(
-            "SELECT \"postgres_set_left\".\"id\" FROM \"postgres_set_left\" UNION SELECT " +
-                "\"postgres_set_right\".\"id\" FROM \"postgres_set_right\" " +
-                "ORDER BY \"id\" ASC NULLS LAST",
+            """SELECT "postgres_set_left"."id" FROM "postgres_set_left" UNION SELECT """ +
+                """"postgres_set_right"."id" FROM "postgres_set_right" """ +
+                """ORDER BY "id" ASC NULLS LAST""",
             renderer.render(left.union(right).orderBy(PostgresSetLeft.id.asc().nullsLast())).sql,
         )
     }

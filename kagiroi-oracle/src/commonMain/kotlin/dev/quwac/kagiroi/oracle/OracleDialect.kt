@@ -61,7 +61,7 @@ object OracleDialect : SqlDdlDialect, SqlMergeDialect, SqlDmlReturningIntoDialec
      * Always quoting keeps a Kotlin table or column name exact. Oracle would uppercase
      * an unquoted identifier, so callers must use the same case when issuing external raw SQL.
      */
-    override fun quoteIdentifier(identifier: String): String = "\"${identifier.replace("\"", "\"\"")}\""
+    override fun quoteIdentifier(identifier: String): String = """"${identifier.replace("\"", "\"\"")}""""
 
     /** Ordered renderer parameters become deterministic Oracle bind names p1, p2, and so on. */
     override fun parameterMarker(position: Int): String = ":p$position"

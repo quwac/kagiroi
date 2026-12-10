@@ -42,26 +42,26 @@ class AdvancedGroupingQueryTest {
             )
 
         assertEquals(
-            "SELECT \"advanced_sales\".\"organization_id\", \"advanced_sales\".\"country\", " +
-                "\"advanced_sales\".\"city\", SUM(\"advanced_sales\".\"amount\") AS \"total\", " +
-                "GROUPING(\"advanced_sales\".\"country\") AS \"country_grouping\" FROM \"advanced_sales\" " +
-                "GROUP BY \"advanced_sales\".\"organization_id\", ROLLUP(\"advanced_sales\".\"country\", " +
-                "\"advanced_sales\".\"city\") HAVING SUM(\"advanced_sales\".\"amount\") > ? " +
-                "ORDER BY \"advanced_sales\".\"country\" DESC",
+            """SELECT "advanced_sales"."organization_id", "advanced_sales"."country", """ +
+                """"advanced_sales"."city", SUM("advanced_sales"."amount") AS "total", """ +
+                """GROUPING("advanced_sales"."country") AS "country_grouping" FROM "advanced_sales" """ +
+                """GROUP BY "advanced_sales"."organization_id", ROLLUP("advanced_sales"."country", """ +
+                """"advanced_sales"."city") HAVING SUM("advanced_sales"."amount") > ? """ +
+                """ORDER BY "advanced_sales"."country" DESC""",
             SqlRenderer(AdvancedGroupingDialect).render(rollup).sql,
         )
         assertEquals(
-            "SELECT \"advanced_sales\".\"country\", \"advanced_sales\".\"city\", " +
-                "SUM(\"advanced_sales\".\"amount\") AS \"total\" FROM \"advanced_sales\" " +
-                "GROUP BY CUBE(\"advanced_sales\".\"country\", \"advanced_sales\".\"city\")",
+            """SELECT "advanced_sales"."country", "advanced_sales"."city", """ +
+                """SUM("advanced_sales"."amount") AS "total" FROM "advanced_sales" """ +
+                """GROUP BY CUBE("advanced_sales"."country", "advanced_sales"."city")""",
             SqlRenderer(AdvancedGroupingDialect).render(cube).sql,
         )
         assertEquals(
-            "SELECT \"advanced_sales\".\"organization_id\", \"advanced_sales\".\"country\", " +
-                "\"advanced_sales\".\"city\", SUM(\"advanced_sales\".\"amount\") AS \"total\" " +
-                "FROM \"advanced_sales\" GROUP BY \"advanced_sales\".\"organization_id\", " +
-                "GROUPING SETS ((\"advanced_sales\".\"country\", (\"advanced_sales\".\"city\", " +
-                "\"advanced_sales\".\"product\")), (\"advanced_sales\".\"country\"), ())",
+            """SELECT "advanced_sales"."organization_id", "advanced_sales"."country", """ +
+                """"advanced_sales"."city", SUM("advanced_sales"."amount") AS "total" """ +
+                """FROM "advanced_sales" GROUP BY "advanced_sales"."organization_id", """ +
+                """GROUPING SETS (("advanced_sales"."country", ("advanced_sales"."city", """ +
+                """"advanced_sales"."product")), ("advanced_sales"."country"), ())""",
             SqlRenderer(AdvancedGroupingDialect).render(sets).sql,
         )
     }
@@ -109,16 +109,16 @@ class AdvancedGroupingQueryTest {
         val cteCountry: SqlExpression<String?> = cte[country]
 
         assertEquals(
-            "SELECT \"summary\".\"country\" FROM (SELECT \"advanced_sales\".\"country\", " +
-                "SUM(\"advanced_sales\".\"amount\") AS \"total\" FROM \"advanced_sales\" " +
-                "GROUP BY ROLLUP(\"advanced_sales\".\"country\")) AS \"summary\"",
+            """SELECT "summary"."country" FROM (SELECT "advanced_sales"."country", """ +
+                """SUM("advanced_sales"."amount") AS "total" FROM "advanced_sales" """ +
+                """GROUP BY ROLLUP("advanced_sales"."country")) AS "summary"""",
             SqlRenderer(AdvancedGroupingDialect).render(select(summaryCountry).from(summary)).sql,
         )
         assertEquals(
-            "WITH \"summary_cte\" AS (SELECT \"advanced_sales\".\"country\", " +
-                "SUM(\"advanced_sales\".\"amount\") AS \"total\" FROM \"advanced_sales\" " +
-                "GROUP BY ROLLUP(\"advanced_sales\".\"country\")) SELECT \"summary_cte\".\"country\" " +
-                "FROM \"summary_cte\"",
+            """WITH "summary_cte" AS (SELECT "advanced_sales"."country", """ +
+                """SUM("advanced_sales"."amount") AS "total" FROM "advanced_sales" """ +
+                """GROUP BY ROLLUP("advanced_sales"."country")) SELECT "summary_cte"."country" """ +
+                """FROM "summary_cte"""",
             SqlRenderer(AdvancedGroupingDialect).render(select(cteCountry).from(cte).with(cte)).sql,
         )
     }
@@ -156,8 +156,8 @@ class AdvancedGroupingQueryTest {
             .groupBy(rollup(normalized))
 
         assertEquals(
-            "SELECT LOWER(\"advanced_sales\".\"country\") AS \"normalized_country\", COUNT(*) " +
-                "FROM \"advanced_sales\" GROUP BY ROLLUP(LOWER(\"advanced_sales\".\"country\"))",
+            """SELECT LOWER("advanced_sales"."country") AS "normalized_country", COUNT(*) """ +
+                """FROM "advanced_sales" GROUP BY ROLLUP(LOWER("advanced_sales"."country"))""",
             SqlRenderer(AdvancedGroupingDialect).render(query).sql,
         )
     }
@@ -175,18 +175,18 @@ class AdvancedGroupingQueryTest {
             .orderBy(groupedAway.asc())
 
         assertEquals(
-            "SELECT \"advanced_sales\".\"country\", SUM(\"advanced_sales\".\"amount\") AS \"total\", " +
-                "RANK() OVER (ORDER BY SUM(\"advanced_sales\".\"amount\") DESC) AS \"group_rank\" " +
-                "FROM \"advanced_sales\" GROUP BY ROLLUP(\"advanced_sales\".\"country\") " +
-                "HAVING GROUPING(\"advanced_sales\".\"country\") = ? " +
-                "ORDER BY GROUPING(\"advanced_sales\".\"country\") ASC",
+            """SELECT "advanced_sales"."country", SUM("advanced_sales"."amount") AS "total", """ +
+                """RANK() OVER (ORDER BY SUM("advanced_sales"."amount") DESC) AS "group_rank" """ +
+                """FROM "advanced_sales" GROUP BY ROLLUP("advanced_sales"."country") """ +
+                """HAVING GROUPING("advanced_sales"."country") = ? """ +
+                """ORDER BY GROUPING("advanced_sales"."country") ASC""",
             SqlRenderer(AdvancedGroupingDialect).render(query).sql,
         )
     }
 }
 
 private object AdvancedGroupingDialect : SqlDialect {
-    override fun quoteIdentifier(identifier: String): String = "\"${identifier.replace("\"", "\"\"")}\""
+    override fun quoteIdentifier(identifier: String): String = """"${identifier.replace("\"", "\"\"")}""""
 
     override fun parameterMarker(position: Int): String = "?"
 

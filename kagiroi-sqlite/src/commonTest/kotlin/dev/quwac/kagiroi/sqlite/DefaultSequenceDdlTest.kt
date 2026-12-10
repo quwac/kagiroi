@@ -23,21 +23,21 @@ class DefaultSequenceDdlTest {
     @Test
     fun rendersLiteralDefaultsAndSetDefaultForeignKeys() {
         assertEquals(
-            "CREATE TABLE \"default_child\" (\"parent_id\" INTEGER DEFAULT 0 NOT NULL, " +
-                "FOREIGN KEY (\"parent_id\") REFERENCES \"default_parent\" (\"id\") " +
+            """CREATE TABLE "default_child" ("parent_id" INTEGER DEFAULT 0 NOT NULL, """ +
+                """FOREIGN KEY ("parent_id") REFERENCES "default_parent" ("id") """ +
                 "ON DELETE SET DEFAULT ON UPDATE SET DEFAULT)",
             SqliteDialect.render(createTable(SqliteDefaultChild)).sql,
         )
         assertEquals(
-            "CREATE TABLE \"computed_default_rows\" (\"id\" INTEGER DEFAULT (10 + 1) NOT NULL)",
+            """CREATE TABLE "computed_default_rows" ("id" INTEGER DEFAULT (10 + 1) NOT NULL)""",
             SqliteDialect.render(createTable(SqliteComputedDefaultRows)).sql,
         )
         assertEquals(
-            "CREATE TABLE \"current_instant_rows\" (\"created_at\" TEXT DEFAULT (STRFTIME('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL)",
+            """CREATE TABLE "current_instant_rows" ("created_at" TEXT DEFAULT (STRFTIME('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL)""",
             SqliteDialect.render(createTable(SqliteCurrentInstantRows)).sql,
         )
         assertEquals(
-            "CREATE TABLE \"function_default_rows\" (\"normalized\" TEXT DEFAULT (LOWER('DEFAULT')) NOT NULL)",
+            """CREATE TABLE "function_default_rows" ("normalized" TEXT DEFAULT (LOWER('DEFAULT')) NOT NULL)""",
             SqliteDialect.render(createTable(SqliteFunctionDefaultRows)).sql,
         )
     }

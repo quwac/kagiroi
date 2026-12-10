@@ -29,13 +29,13 @@ class PostgresDdlTest {
     @Test
     fun rendersCreateAndDropTableWithNativePostgresTypes() {
         assertEquals(
-            "CREATE TABLE IF NOT EXISTS \"app\".\"user\" (" +
-                "\"id\" UUID NOT NULL PRIMARY KEY, \"active\" BOOLEAN NOT NULL, " +
-                "\"payload\" BYTEA NOT NULL, \"duration_value\" TEXT NOT NULL, \"email\" TEXT UNIQUE)",
+            """CREATE TABLE IF NOT EXISTS "app"."user" (""" +
+                """"id" UUID NOT NULL PRIMARY KEY, "active" BOOLEAN NOT NULL, """ +
+                """"payload" BYTEA NOT NULL, "duration_value" TEXT NOT NULL, "email" TEXT UNIQUE)""",
             PostgresDialect.render(createTable(PostgresDdlUsers, ifNotExists = true)).sql,
         )
         assertEquals(
-            "DROP TABLE IF EXISTS \"app\".\"user\"",
+            """DROP TABLE IF EXISTS "app"."user"""",
             PostgresDialect.render(dropTable(PostgresDdlUsers, ifExists = true)).sql,
         )
     }
@@ -43,21 +43,21 @@ class PostgresDdlTest {
     @Test
     fun rendersAllGenericAlterOperations() {
         assertEquals(
-            "ALTER TABLE \"app\".\"user\" ADD COLUMN \"email\" TEXT UNIQUE",
+            """ALTER TABLE "app"."user" ADD COLUMN "email" TEXT UNIQUE""",
             PostgresDialect.render(alterTable(PostgresDdlUsers) { addColumn(PostgresDdlUsers.email) }).sql,
         )
         assertEquals(
-            "ALTER TABLE \"app\".\"user\" DROP COLUMN \"email\"",
+            """ALTER TABLE "app"."user" DROP COLUMN "email"""",
             PostgresDialect.render(alterTable(PostgresDdlUsers) { dropColumn(PostgresDdlUsers.email) }).sql,
         )
         assertEquals(
-            "ALTER TABLE \"app\".\"user\" RENAME COLUMN \"email\" TO \"contact\"",
+            """ALTER TABLE "app"."user" RENAME COLUMN "email" TO "contact"""",
             PostgresDialect.render(
                 alterTable(PostgresDdlUsers) { renameColumn(PostgresDdlUsers.email, "contact") },
             ).sql,
         )
         assertEquals(
-            "ALTER TABLE \"app\".\"user\" RENAME TO \"people\"",
+            """ALTER TABLE "app"."user" RENAME TO "people"""",
             PostgresDialect.render(alterTable(PostgresDdlUsers) { renameTable("people") }).sql,
         )
     }
@@ -71,8 +71,8 @@ class PostgresDdlTest {
 
         assertEquals(
             listOf(
-                "ALTER TABLE \"app\".\"user\" ALTER COLUMN \"email\" SET NOT NULL, " +
-                    "ALTER COLUMN \"active\" SET DEFAULT TRUE",
+                """ALTER TABLE "app"."user" ALTER COLUMN "email" SET NOT NULL, """ +
+                    """ALTER COLUMN "active" SET DEFAULT TRUE""",
             ),
             PostgresDialect.renderDdl(statement).statements.map { it.sql },
         )
@@ -87,8 +87,8 @@ class PostgresDdlTest {
 
         assertEquals(
             listOf(
-                "ALTER TABLE \"app\".\"user\" ALTER COLUMN \"email\" SET NOT NULL",
-                "ALTER TABLE \"app\".\"user\" RENAME TO \"people\"",
+                """ALTER TABLE "app"."user" ALTER COLUMN "email" SET NOT NULL""",
+                """ALTER TABLE "app"."user" RENAME TO "people"""",
             ),
             PostgresDialect.renderDdl(statement).statements.map { it.sql },
         )
@@ -115,19 +115,19 @@ class PostgresDdlTest {
 
         assertEquals(
             listOf(
-                "ALTER TABLE \"app\".\"user\" " +
-                    "ADD CONSTRAINT \"pk_user\" PRIMARY KEY (\"id\"), " +
-                    "ADD CONSTRAINT \"uq_user_email\" UNIQUE (\"email\"), " +
-                    "ADD CONSTRAINT \"fk_user_organization\" FOREIGN KEY (\"id\") " +
-                    "REFERENCES \"app\".\"organization\" (\"id\"), " +
-                    "ADD CONSTRAINT \"ck_user_active\" CHECK (\"active\" = TRUE), " +
-                    "ALTER COLUMN \"email\" TYPE CHARACTER VARYING(255), " +
-                    "ALTER COLUMN \"active\" SET DEFAULT TRUE, " +
-                    "ALTER COLUMN \"active\" DROP DEFAULT, " +
-                    "ALTER COLUMN \"email\" SET NOT NULL, " +
-                    "ALTER COLUMN \"email\" DROP NOT NULL, " +
-                    "DROP CONSTRAINT \"pk_user\", DROP CONSTRAINT \"uq_user_email\", " +
-                    "DROP CONSTRAINT \"fk_user_organization\", DROP CONSTRAINT \"ck_user_active\"",
+                """ALTER TABLE "app"."user" """ +
+                    """ADD CONSTRAINT "pk_user" PRIMARY KEY ("id"), """ +
+                    """ADD CONSTRAINT "uq_user_email" UNIQUE ("email"), """ +
+                    """ADD CONSTRAINT "fk_user_organization" FOREIGN KEY ("id") """ +
+                    """REFERENCES "app"."organization" ("id"), """ +
+                    """ADD CONSTRAINT "ck_user_active" CHECK ("active" = TRUE), """ +
+                    """ALTER COLUMN "email" TYPE CHARACTER VARYING(255), """ +
+                    """ALTER COLUMN "active" SET DEFAULT TRUE, """ +
+                    """ALTER COLUMN "active" DROP DEFAULT, """ +
+                    """ALTER COLUMN "email" SET NOT NULL, """ +
+                    """ALTER COLUMN "email" DROP NOT NULL, """ +
+                    """DROP CONSTRAINT "pk_user", DROP CONSTRAINT "uq_user_email", """ +
+                    """DROP CONSTRAINT "fk_user_organization", DROP CONSTRAINT "ck_user_active"""",
             ),
             PostgresDialect.renderDdl(statement).statements.map { it.sql },
         )
@@ -136,7 +136,7 @@ class PostgresDdlTest {
     @Test
     fun rendersIndexesWithPostgresSchemaRules() {
         assertEquals(
-            "CREATE UNIQUE INDEX \"users_email_idx\" ON \"app\".\"user\" (\"email\", \"active\")",
+            """CREATE UNIQUE INDEX "users_email_idx" ON "app"."user" ("email", "active")""",
             PostgresDialect.render(
                 createIndex("users_email_idx", PostgresDdlUsers, unique = true) {
                     on(PostgresDdlUsers.email, PostgresDdlUsers.active)
@@ -144,7 +144,7 @@ class PostgresDdlTest {
             ).sql,
         )
         assertEquals(
-            "DROP INDEX \"app\".\"users_email_idx\"",
+            """DROP INDEX "app"."users_email_idx"""",
             PostgresDialect.render(dropIndex("users_email_idx", PostgresDdlUsers)).sql,
         )
     }
@@ -152,8 +152,8 @@ class PostgresDdlTest {
     @Test
     fun rendersExpressionPartialCoveringAndOrderedIndexes() {
         assertEquals(
-            "CREATE UNIQUE INDEX \"users_email_lower_idx\" ON \"app\".\"user\" " +
-                "((LOWER(\"email\")) ASC, \"active\" DESC) INCLUDE (\"id\") WHERE \"active\" = TRUE",
+            """CREATE UNIQUE INDEX "users_email_lower_idx" ON "app"."user" """ +
+                """((LOWER("email")) ASC, "active" DESC) INCLUDE ("id") WHERE "active" = TRUE""",
             PostgresDialect.render(
                 createIndex("users_email_lower_idx", PostgresDdlUsers, unique = true) {
                     on(lower(PostgresDdlUsers.email).asc(), PostgresDdlUsers.active.desc())
@@ -168,16 +168,16 @@ class PostgresDdlTest {
     fun rendersIndexAndUniqueConstraintCommentsAsPostgresMetadataStatements() {
         assertEquals(
             listOf(
-                "CREATE TABLE \"commented_constraints\" (\"email\" TEXT NOT NULL, " +
-                    "CONSTRAINT \"uq_commented_constraints_email\" UNIQUE (\"email\"))",
-                "COMMENT ON CONSTRAINT \"uq_commented_constraints_email\" ON " +
-                    "\"commented_constraints\" IS 'Email must be unique'",
+                """CREATE TABLE "commented_constraints" ("email" TEXT NOT NULL, """ +
+                    """CONSTRAINT "uq_commented_constraints_email" UNIQUE ("email"))""",
+                """COMMENT ON CONSTRAINT "uq_commented_constraints_email" ON """ +
+                    """"commented_constraints" IS 'Email must be unique'""",
             ),
             PostgresDialect.renderDdl(createTable(PostgresCommentedConstraints)).statements.map { it.sql },
         )
         assertEquals(
             listOf(
-                "CREATE INDEX \"commented_email_idx\" ON \"commented_constraints\" (\"email\")",
+                """CREATE INDEX "commented_email_idx" ON "commented_constraints" ("email")""",
                 "COMMENT ON INDEX \"commented_email_idx\" IS 'Email lookup'",
             ),
             PostgresDialect.renderDdl(
@@ -193,7 +193,7 @@ class PostgresDdlTest {
         val dialect = PostgresDialect.configured(listOf(CustomPostgresTypes))
 
         assertEquals(
-            "CREATE TABLE \"custom_values\" (\"value\" DATE NOT NULL)",
+            """CREATE TABLE "custom_values" ("value" DATE NOT NULL)""",
             dialect.render(createTable(CustomValues)).sql,
         )
     }
@@ -201,9 +201,9 @@ class PostgresDdlTest {
     @Test
     fun rendersNativeParameterizedAndNamedPostgresTypes() {
         assertEquals(
-            "CREATE TABLE \"postgres_extended_values\" (" +
-                "\"code\" CHARACTER VARYING(40) NOT NULL, \"mask\" BIT(8) NOT NULL, " +
-                "\"tags\" TEXT[] NOT NULL, \"state\" \"app\".\"order_state\" NOT NULL)",
+            """CREATE TABLE "postgres_extended_values" (""" +
+                """"code" CHARACTER VARYING(40) NOT NULL, "mask" BIT(8) NOT NULL, """ +
+                """"tags" TEXT[] NOT NULL, "state" "app"."order_state" NOT NULL)""",
             PostgresDialect.render(createTable(PostgresExtendedValues)).sql,
         )
     }
@@ -211,7 +211,7 @@ class PostgresDdlTest {
     @Test
     fun keepsPostgresSerialInsideTheDialectTypeCatalog() {
         assertEquals(
-            "CREATE TABLE \"postgres_serial_values\" (\"id\" SERIAL NOT NULL PRIMARY KEY)",
+            """CREATE TABLE "postgres_serial_values" ("id" SERIAL NOT NULL PRIMARY KEY)""",
             PostgresDialect.render(createTable(PostgresSerialValues)).sql,
         )
     }
@@ -225,13 +225,14 @@ class PostgresDdlTest {
     fun rendersCreateCommentsAsOrderedPostgresMetadataStatements() {
         assertEquals(
             listOf(
-                "CREATE TABLE \"app\".\"commented_users\" (\"id\" UUID NOT NULL PRIMARY KEY, " +
-                    "\"email\" TEXT NOT NULL, \"display_name\" TEXT NOT NULL)",
-                "COMMENT ON TABLE \"app\".\"commented_users\" IS 'Application users'",
-                "COMMENT ON COLUMN \"app\".\"commented_users\".\"id\" IS 'User identifier'",
-                "COMMENT ON COLUMN \"app\".\"commented_users\".\"email\" IS " +
-                    "'Primary user''s email\nユーザーの主要メールアドレス'",
-                "COMMENT ON COLUMN \"app\".\"commented_users\".\"display_name\" IS " +
+                """CREATE TABLE "app"."commented_users" ("id" UUID NOT NULL PRIMARY KEY, """ +
+                    """"email" TEXT NOT NULL, "display_name" TEXT NOT NULL)""",
+                """COMMENT ON TABLE "app"."commented_users" IS 'Application users'""",
+                """COMMENT ON COLUMN "app"."commented_users"."id" IS 'User identifier'""",
+                """COMMENT ON COLUMN "app"."commented_users"."email" IS """ +
+                    """'Primary user''s email
+ユーザーの主要メールアドレス'""",
+                """COMMENT ON COLUMN "app"."commented_users"."display_name" IS """ +
                     "'''; DROP TABLE users; --'",
             ),
             PostgresDialect.renderDdl(createTable(PostgresCommentedUsers)).statements.map { it.sql },
@@ -241,15 +242,15 @@ class PostgresDdlTest {
     @Test
     fun rendersIdentityAndStoredGeneratedColumnsAndRejectsVirtualStorage() {
         assertEquals(
-            "CREATE TABLE \"generated_orders\" (" +
-                "\"id\" BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL PRIMARY KEY, " +
-                "\"price\" INTEGER NOT NULL, \"quantity\" INTEGER NOT NULL, " +
-                "\"total\" INTEGER GENERATED ALWAYS AS (\"price\" * \"quantity\") STORED NOT NULL)",
+            """CREATE TABLE "generated_orders" (""" +
+                """"id" BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL PRIMARY KEY, """ +
+                """"price" INTEGER NOT NULL, "quantity" INTEGER NOT NULL, """ +
+                """"total" INTEGER GENERATED ALWAYS AS ("price" * "quantity") STORED NOT NULL)""",
             PostgresDialect.render(createTable(PostgresGeneratedOrders)).sql,
         )
         assertEquals(
-            "ALTER TABLE \"generated_orders\" ADD COLUMN \"total\" INTEGER " +
-                "GENERATED ALWAYS AS (\"price\" * \"quantity\") STORED NOT NULL",
+            """ALTER TABLE "generated_orders" ADD COLUMN "total" INTEGER """ +
+                """GENERATED ALWAYS AS ("price" * "quantity") STORED NOT NULL""",
             PostgresDialect.render(
                 alterTable(PostgresGeneratedOrders) { addColumn(PostgresGeneratedOrders.total) },
             ).sql,
@@ -262,21 +263,21 @@ class PostgresDdlTest {
     @Test
     fun rendersIdentityStartAndIncrementOptionsWithoutChangingDefaultIdentitySql() {
         assertEquals(
-            "CREATE TABLE \"identity_default\" (\"id\" BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL PRIMARY KEY)",
+            """CREATE TABLE "identity_default" ("id" BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL PRIMARY KEY)""",
             PostgresDialect.render(createTable(postgresIdentityTable("identity_default"))).sql,
         )
         assertEquals(
-            "CREATE TABLE \"identity_start\" (\"id\" BIGINT GENERATED BY DEFAULT AS IDENTITY " +
+            """CREATE TABLE "identity_start" ("id" BIGINT GENERATED BY DEFAULT AS IDENTITY """ +
                 "(START WITH 1000) NOT NULL PRIMARY KEY)",
             PostgresDialect.render(createTable(postgresIdentityTable("identity_start", startWith = 1000L))).sql,
         )
         assertEquals(
-            "CREATE TABLE \"identity_increment\" (\"id\" BIGINT GENERATED BY DEFAULT AS IDENTITY " +
+            """CREATE TABLE "identity_increment" ("id" BIGINT GENERATED BY DEFAULT AS IDENTITY """ +
                 "(INCREMENT BY -10) NOT NULL PRIMARY KEY)",
             PostgresDialect.render(createTable(postgresIdentityTable("identity_increment", incrementBy = -10L))).sql,
         )
         assertEquals(
-            "CREATE TABLE \"identity_start_increment\" (\"id\" BIGINT GENERATED BY DEFAULT AS IDENTITY " +
+            """CREATE TABLE "identity_start_increment" ("id" BIGINT GENERATED BY DEFAULT AS IDENTITY """ +
                 "(START WITH 1000 INCREMENT BY 10) NOT NULL PRIMARY KEY)",
             PostgresDialect.render(
                 createTable(postgresIdentityTable("identity_start_increment", startWith = 1000L, incrementBy = 10L)),

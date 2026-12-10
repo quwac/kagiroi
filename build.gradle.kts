@@ -152,11 +152,11 @@ subprojects {
 }
 
 dependencies {
-    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.6")
+    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.7")
 }
 
 detekt {
-    toolVersion = "2.0.0-alpha.6"
+    toolVersion = "2.0.0-alpha.7"
     source.setFrom(
         files("build.gradle.kts", "settings.gradle.kts"),
         subprojects.filter { it.path != ":compile-tests" }.map {

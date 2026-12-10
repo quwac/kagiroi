@@ -48,9 +48,9 @@ class SelectQueryTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertEquals(
-            "SELECT \"users\".\"id\" FROM \"users\" " +
-                "WHERE (\"users\".\"age\" >= ? AND (\"users\".\"name\" != ? OR \"users\".\"age\" IS NULL)) " +
-                "ORDER BY \"users\".\"name\" DESC, \"users\".\"id\" ASC",
+            """SELECT "users"."id" FROM "users" """ +
+                """WHERE ("users"."age" >= ? AND ("users"."name" != ? OR "users"."age" IS NULL)) """ +
+                """ORDER BY "users"."name" DESC, "users"."id" ASC""",
             rendered.sql,
         )
         assertEquals(listOf(18, "blocked"), rendered.parameters.map { it.value })
@@ -93,8 +93,8 @@ class SelectQueryTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertEquals(
-            "SELECT \"users\".\"id\" FROM \"users\" " +
-                "WHERE (\"users\".\"name\" = ? AND \"users\".\"age\" < ?) LIMIT ? OFFSET ?",
+            """SELECT "users"."id" FROM "users" """ +
+                """WHERE ("users"."name" = ? AND "users"."age" < ?) LIMIT ? OFFSET ?""",
             rendered.sql,
         )
         assertEquals(listOf(unsafeValue, 65, 10, 5), rendered.parameters.map { it.value })
@@ -110,7 +110,7 @@ class SelectQueryTest {
         val questionMarks = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
         val numbered = SqlRenderer(NumberedDialect).render(query)
 
-        assertEquals("SELECT \"users\".\"name\" FROM \"users\" WHERE \"users\".\"name\" = ? LIMIT ?", questionMarks.sql)
+        assertEquals("""SELECT "users"."name" FROM "users" WHERE "users"."name" = ? LIMIT ?""", questionMarks.sql)
         assertEquals("SELECT `users`.`name` FROM `users` WHERE `users`.`name` = $1 LIMIT $2", numbered.sql)
         assertEquals(questionMarks.parameters.map { it.value }, numbered.parameters.map { it.value })
     }
@@ -139,7 +139,7 @@ class SelectQueryTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertTrue(displayName.isComputed)
-        assertEquals("SELECT \"users\".\"display_name\" FROM \"users\"", rendered.sql)
+        assertEquals("""SELECT "users"."display_name" FROM "users"""", rendered.sql)
     }
 
     @Test
@@ -158,8 +158,8 @@ class SelectQueryTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertEquals(
-            "SELECT \"accounts\".\"status\", \"accounts\".\"role\" FROM \"accounts\" " +
-                "WHERE (\"accounts\".\"status\" = ? AND \"accounts\".\"role\" = ?)",
+            """SELECT "accounts"."status", "accounts"."role" FROM "accounts" """ +
+                """WHERE ("accounts"."status" = ? AND "accounts"."role" = ?)""",
             rendered.sql,
         )
         assertEquals(listOf(100, "admin"), rendered.parameters.map { it.value })
@@ -177,7 +177,7 @@ class SelectQueryTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertEquals(
-            "SELECT \"mapped_accounts\".\"id\" FROM \"mapped_accounts\" WHERE \"mapped_accounts\".\"id\" = ?",
+            """SELECT "mapped_accounts"."id" FROM "mapped_accounts" WHERE "mapped_accounts"."id" = ?""",
             rendered.sql,
         )
         assertEquals(listOf("account-123"), rendered.parameters.map { it.value })

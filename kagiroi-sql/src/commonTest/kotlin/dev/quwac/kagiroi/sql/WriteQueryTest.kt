@@ -30,7 +30,7 @@ class WriteQueryTest {
 
         val rendered = renderer.render(query)
 
-        assertEquals("INSERT INTO \"users\" (\"id\", \"name\", \"age\") VALUES (?, ?, ?)", rendered.sql)
+        assertEquals("""INSERT INTO "users" ("id", "name", "age") VALUES (?, ?, ?)""", rendered.sql)
         assertEquals(listOf(7L, "Alice", 20), rendered.parameters.map { it.value })
         assertEquals(listOf(WriteUsers.id, WriteUsers.name, WriteUsers.age), rendered.parameters.map { it.column })
     }
@@ -45,10 +45,10 @@ class WriteQueryTest {
         }
 
         assertEquals(
-            "INSERT INTO \"identity_write_users\" (\"id\") VALUES (?)",
+            """INSERT INTO "identity_write_users" ("id") VALUES (?)""",
             renderer.render(insert).sql,
         )
-        assertEquals("UPDATE \"identity_write_users\" SET \"id\" = ?", renderer.render(update).sql)
+        assertEquals("""UPDATE "identity_write_users" SET "id" = ?""", renderer.render(update).sql)
     }
 
     @Test
@@ -66,7 +66,7 @@ class WriteQueryTest {
 
         val rendered = renderer.render(query)
 
-        assertEquals("INSERT INTO \"users\" (\"id\", \"name\", \"nickname\") VALUES (?, ?, ?)", rendered.sql)
+        assertEquals("""INSERT INTO "users" ("id", "name", "nickname") VALUES (?, ?, ?)""", rendered.sql)
         assertEquals(listOf(8L, "Bob", null), rendered.parameters.map { it.value })
         assertSame(WriteUsers.nickname, rendered.parameters.last().column)
     }
@@ -85,7 +85,7 @@ class WriteQueryTest {
 
         val rendered = renderer.render(query)
 
-        assertEquals("INSERT INTO \"users\" (\"id\", \"name\") VALUES (?, ?), (?, ?)", rendered.sql)
+        assertEquals("""INSERT INTO "users" ("id", "name") VALUES (?, ?), (?, ?)""", rendered.sql)
         assertEquals(listOf(1L, "Alice", 2L, "Bob"), rendered.parameters.map { it.value })
     }
 
@@ -105,7 +105,7 @@ class WriteQueryTest {
         val rendered = renderer.render(query)
 
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"name\", \"age\") VALUES (?, ?, ?), (?, ?, ?)",
+            """INSERT INTO "users" ("id", "name", "age") VALUES (?, ?, ?), (?, ?, ?)""",
             rendered.sql,
         )
         assertEquals(listOf(1L, "Alice", 20, 2L, "Bob", null), rendered.parameters.map { it.value })
@@ -162,8 +162,8 @@ class WriteQueryTest {
         val rendered = renderer.render(query)
 
         assertEquals(
-            "UPDATE \"users\" SET \"name\" = ?, \"age\" = ? " +
-                "WHERE (\"users\".\"id\" = ? AND (\"users\".\"age\" IS NOT NULL OR \"users\".\"nickname\" = ?))",
+            """UPDATE "users" SET "name" = ?, "age" = ? """ +
+                """WHERE ("users"."id" = ? AND ("users"."age" IS NOT NULL OR "users"."nickname" = ?))""",
             rendered.sql,
         )
         assertEquals(listOf("Alice", 21, 7L, "ally"), rendered.parameters.map { it.value })
@@ -181,7 +181,7 @@ class WriteQueryTest {
 
         val rendered = renderer.render(query)
 
-        assertEquals("UPDATE \"users\" SET \"nickname\" = ?", rendered.sql)
+        assertEquals("""UPDATE "users" SET "nickname" = ?""", rendered.sql)
         assertEquals(listOf(null), rendered.parameters.map { it.value })
     }
 
@@ -208,8 +208,8 @@ class WriteQueryTest {
         val rendered = renderer.render(query)
 
         assertEquals(
-            "DELETE FROM \"users\" WHERE (\"users\".\"id\" = ? OR " +
-                "(\"users\".\"age\" < ? AND \"users\".\"nickname\" IS NULL))",
+            """DELETE FROM "users" WHERE ("users"."id" = ? OR """ +
+                """("users"."age" < ? AND "users"."nickname" IS NULL))""",
             rendered.sql,
         )
         assertEquals(listOf<Any?>(7L, 18), rendered.parameters.map { it.value })
@@ -248,15 +248,15 @@ class WriteQueryTest {
         }
 
         assertEquals(
-            "WITH \"targets\" AS (SELECT \"users\".\"id\" FROM \"users\" WHERE \"users\".\"name\" = ?) " +
-                "UPDATE \"users\" SET \"name\" = ? WHERE \"users\".\"id\" IN " +
-                "(SELECT \"targets\".\"id\" FROM \"targets\" WHERE \"targets\".\"id\" > ?)",
+            """WITH "targets" AS (SELECT "users"."id" FROM "users" WHERE "users"."name" = ?) """ +
+                """UPDATE "users" SET "name" = ? WHERE "users"."id" IN """ +
+                """(SELECT "targets"."id" FROM "targets" WHERE "targets"."id" > ?)""",
             renderer.render(update).sql,
         )
         assertEquals(listOf<Any>("source", "processed", 10L), renderer.render(update).parameters.map { it.value })
         assertEquals(
-            "WITH \"targets\" AS (SELECT \"users\".\"id\" FROM \"users\" WHERE \"users\".\"name\" = ?) " +
-                "DELETE FROM \"users\" WHERE \"users\".\"id\" IN (SELECT \"targets\".\"id\" FROM \"targets\")",
+            """WITH "targets" AS (SELECT "users"."id" FROM "users" WHERE "users"."name" = ?) """ +
+                """DELETE FROM "users" WHERE "users"."id" IN (SELECT "targets"."id" FROM "targets")""",
             renderer.render(delete).sql,
         )
         assertEquals(listOf<Any>("source"), renderer.render(delete).parameters.map { it.value })
@@ -278,10 +278,10 @@ class WriteQueryTest {
         val rendered = renderer.render(query)
 
         assertEquals(
-            "WITH \"archived\" AS (SELECT \"users\".\"id\", \"users\".\"name\" FROM \"users\" " +
-                "WHERE \"users\".\"name\" = ?) INSERT INTO \"user_archive\" (\"id\", \"name\") " +
-                "SELECT \"archived\".\"id\", \"archived\".\"name\" FROM \"archived\" " +
-                "WHERE \"archived\".\"name\" = ?",
+            """WITH "archived" AS (SELECT "users"."id", "users"."name" FROM "users" """ +
+                """WHERE "users"."name" = ?) INSERT INTO "user_archive" ("id", "name") """ +
+                """SELECT "archived"."id", "archived"."name" FROM "archived" """ +
+                """WHERE "archived"."name" = ?""",
             rendered.sql,
         )
         assertEquals(listOf<Any>("source", "selected"), rendered.parameters.map { it.value })
@@ -367,14 +367,14 @@ class WriteQueryTest {
         )
 
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"name\") VALUES (?, ?) RETURNING \"id\", \"name\"",
+            """INSERT INTO "users" ("id", "name") VALUES (?, ?) RETURNING "id", "name"""",
             insert.sql,
         )
         assertEquals(
-            "UPDATE \"users\" SET \"name\" = ? WHERE \"users\".\"id\" = ? RETURNING \"id\", \"name\"",
+            """UPDATE "users" SET "name" = ? WHERE "users"."id" = ? RETURNING "id", "name"""",
             update.sql,
         )
-        assertEquals("DELETE FROM \"users\" WHERE \"users\".\"id\" = ? RETURNING \"id\"", delete.sql)
+        assertEquals("""DELETE FROM "users" WHERE "users"."id" = ? RETURNING "id"""", delete.sql)
     }
 
     @Test
@@ -399,21 +399,21 @@ class WriteQueryTest {
         )
 
         assertEquals(
-            "WITH \"targets\" AS (SELECT \"users\".\"id\" FROM \"users\" WHERE \"users\".\"name\" = ?) " +
-                "UPDATE \"users\" SET \"name\" = ? WHERE \"users\".\"id\" IN " +
-                "(SELECT \"targets\".\"id\" FROM \"targets\") RETURNING \"id\", \"name\"",
+            """WITH "targets" AS (SELECT "users"."id" FROM "users" WHERE "users"."name" = ?) """ +
+                """UPDATE "users" SET "name" = ? WHERE "users"."id" IN """ +
+                """(SELECT "targets"."id" FROM "targets") RETURNING "id", "name"""",
             returning.sql,
         )
         assertEquals(listOf<Any>("source", "processed"), returning.parameters.map { it.value })
         assertEquals(
-            "WITH \"targets\" AS (SELECT \"users\".\"id\" FROM \"users\" WHERE \"users\".\"name\" = ?) " +
-                "UPDATE \"users\" SET \"name\" = ? OUTPUT AFTER:id WHERE \"users\".\"id\" IN " +
-                "(SELECT \"targets\".\"id\" FROM \"targets\")",
+            """WITH "targets" AS (SELECT "users"."id" FROM "users" WHERE "users"."name" = ?) """ +
+                """UPDATE "users" SET "name" = ? OUTPUT AFTER:id WHERE "users"."id" IN """ +
+                """(SELECT "targets"."id" FROM "targets")""",
             output.sql,
         )
         assertEquals(
-            "WITH \"targets\" AS (SELECT \"users\".\"id\" FROM \"users\" WHERE \"users\".\"name\" = ?) " +
-                "INSERT INTO \"user_archive\" (\"id\") SELECT \"targets\".\"id\" FROM \"targets\" " +
+            """WITH "targets" AS (SELECT "users"."id" FROM "users" WHERE "users"."name" = ?) """ +
+                """INSERT INTO "user_archive" ("id") SELECT "targets"."id" FROM "targets" """ +
                 "RETURNING id INTO :kagiroi_ret_1",
             returningInto.sql,
         )
@@ -427,7 +427,7 @@ class WriteQueryTest {
         val outputRenderer = DmlOutputRenderer(WriteOutputDialect)
 
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"name\") OUTPUT AFTER:id, AFTER:name VALUES (?, ?)",
+            """INSERT INTO "users" ("id", "name") OUTPUT AFTER:id, AFTER:name VALUES (?, ?)""",
             outputRenderer.render(
                 insertInto(WriteUsers).values {
                     set(WriteUsers.id, 7L)
@@ -437,14 +437,14 @@ class WriteQueryTest {
             ).sql,
         )
         assertEquals(
-            "UPDATE \"users\" SET \"name\" = ? OUTPUT AFTER:name, BEFORE:name WHERE \"users\".\"id\" = ?",
+            """UPDATE "users" SET "name" = ? OUTPUT AFTER:name, BEFORE:name WHERE "users"."id" = ?""",
             outputRenderer.render(
                 update(WriteUsers) { set(WriteUsers.name, "Bob") }.where(WriteUsers.id eq 7L),
                 SqlDmlOutput(nonEmptyListOf(insertedName, deletedName)),
             ).sql,
         )
         assertEquals(
-            "DELETE FROM \"users\" OUTPUT BEFORE:name WHERE \"users\".\"id\" = ?",
+            """DELETE FROM "users" OUTPUT BEFORE:name WHERE "users"."id" = ?""",
             outputRenderer.render(
                 deleteFrom(WriteUsers).where(WriteUsers.id eq 7L),
                 SqlDmlOutput(nonEmptyListOf(deletedName)),
@@ -458,7 +458,7 @@ class WriteQueryTest {
         val renderer = DmlReturningIntoRenderer(WriteReturningIntoDialect)
 
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"name\") VALUES (?, ?) RETURNING id, name INTO :kagiroi_ret_1, :kagiroi_ret_2",
+            """INSERT INTO "users" ("id", "name") VALUES (?, ?) RETURNING id, name INTO :kagiroi_ret_1, :kagiroi_ret_2""",
             renderer.render(
                 insertInto(WriteUsers).values {
                     set(WriteUsers.id, 7L)
@@ -494,7 +494,7 @@ class WriteQueryTest {
 
         val rendered = renderer.render(query)
 
-        assertEquals("UPDATE \"mapped_users\" SET \"id\" = ? WHERE \"mapped_users\".\"id\" = ?", rendered.sql)
+        assertEquals("""UPDATE "mapped_users" SET "id" = ? WHERE "mapped_users"."id" = ?""", rendered.sql)
         assertEquals(listOf(unsafeValue, "user-1"), rendered.parameters.map { it.value })
         assertEquals(false, unsafeValue in rendered.sql)
     }

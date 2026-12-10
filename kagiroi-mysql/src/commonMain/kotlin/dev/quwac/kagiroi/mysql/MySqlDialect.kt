@@ -667,7 +667,7 @@ class MySqlCompatibleDdlRenderer(
         }
     }
 
-    private fun stringLiteral(value: String): String = "'${value.replace("\\", "\\\\").replace("'", "''")}'"
+    private fun stringLiteral(value: String): String = """'${value.replace("\\", "\\\\").replace("'", "''")}'"""
 }
 
 private fun renderMySqlCompatibleCreateSequence(

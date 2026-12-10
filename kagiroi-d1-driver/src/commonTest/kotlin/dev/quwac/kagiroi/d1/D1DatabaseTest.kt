@@ -109,9 +109,9 @@ class D1DatabaseTest {
         database.execute(createTable(Users))
 
         assertEquals(
-            "CREATE TABLE \"users\" (\"id\" INTEGER NOT NULL PRIMARY KEY, \"name\" TEXT NOT NULL, " +
-                "\"active\" INTEGER NOT NULL, \"payload\" BLOB NOT NULL, " +
-                "\"external_id\" TEXT NOT NULL, \"nickname\" TEXT)",
+            """CREATE TABLE "users" ("id" INTEGER NOT NULL PRIMARY KEY, "name" TEXT NOT NULL, """ +
+                """"active" INTEGER NOT NULL, "payload" BLOB NOT NULL, """ +
+                """"external_id" TEXT NOT NULL, "nickname" TEXT)""",
             endpoint.executions.single().sql,
         )
     }
@@ -137,7 +137,7 @@ class D1DatabaseTest {
         assertEquals("Application users", CommentedUsers.comment)
         assertEquals("Primary email address", CommentedUsers.email.comment)
         assertEquals(
-            "CREATE TABLE \"commented_users\" (\"email\" TEXT NOT NULL)",
+            """CREATE TABLE "commented_users" ("email" TEXT NOT NULL)""",
             endpoint.executions.single().sql,
         )
     }
@@ -175,9 +175,9 @@ class D1DatabaseTest {
         assertEquals(id, row[Users.externalId])
         assertNull(row[Users.nickname])
         assertEquals(
-            "SELECT \"users\".\"id\", \"users\".\"name\", \"users\".\"active\", " +
-                "\"users\".\"payload\", \"users\".\"external_id\", \"users\".\"nickname\" " +
-                "FROM \"users\" WHERE \"users\".\"external_id\" = ?",
+            """SELECT "users"."id", "users"."name", "users"."active", """ +
+                """"users"."payload", "users"."external_id", "users"."nickname" """ +
+                """FROM "users" WHERE "users"."external_id" = ?""",
             endpoint.queries.single().sql,
         )
         assertEquals(listOf(SqlitePhysicalValue.Text(id.toString())), endpoint.queries.single().parameters)

@@ -43,8 +43,8 @@ class HyperdrivePostgresDatabaseTest {
         database.execute(createTable(Users))
 
         assertEquals(
-            "CREATE TABLE \"users\" (\"id\" UUID NOT NULL, \"active\" BOOLEAN NOT NULL, " +
-                "\"payload\" BYTEA NOT NULL, \"nickname\" TEXT)",
+            """CREATE TABLE "users" ("id" UUID NOT NULL, "active" BOOLEAN NOT NULL, """ +
+                """"payload" BYTEA NOT NULL, "nickname" TEXT)""",
             endpoint.executions.single().sql,
         )
     }
@@ -76,7 +76,7 @@ class HyperdrivePostgresDatabaseTest {
         assertContentEquals(byteArrayOf(0, 1, -1), row[Users.payload])
         assertNull(row[Users.nickname])
         val statement = endpoint.queries.single()
-        assertTrue(statement.sql.endsWith("WHERE \"users\".\"id\" = $1"))
+        assertTrue(statement.sql.endsWith("""WHERE "users"."id" = $1"""))
         assertEquals(listOf(PostgresBinding.UuidValue(id)), statement.parameters)
         assertNotNull(statement.preparedName)
     }

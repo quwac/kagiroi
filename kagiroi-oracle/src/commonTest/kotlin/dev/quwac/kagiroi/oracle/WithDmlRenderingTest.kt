@@ -42,7 +42,7 @@ class WithDmlRenderingTest {
         val insertSql = SqlRenderer(OracleDialect).render(insert).sql
         assertTrue(
             insertSql.startsWith(
-                "INSERT INTO \"with_dml_archive\" (\"id\") WITH \"targets\" AS (SELECT",
+                """INSERT INTO "with_dml_archive" ("id") WITH "targets" AS (SELECT""",
             ),
             insertSql,
         )
@@ -76,7 +76,7 @@ class WithDmlRenderingTest {
         ).sql
 
         assertTrue(
-            sql.startsWith("INSERT INTO \"with_dml_archive\" (\"id\") WITH \"numbers\"(\"n\") AS (SELECT"),
+            sql.startsWith("""INSERT INTO "with_dml_archive" ("id") WITH "numbers"("n") AS (SELECT"""),
             sql,
         )
     }

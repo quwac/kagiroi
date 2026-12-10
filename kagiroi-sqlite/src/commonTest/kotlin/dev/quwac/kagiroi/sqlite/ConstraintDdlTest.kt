@@ -11,16 +11,16 @@ class ConstraintDdlTest {
     @Test
     fun rendersNamedCompositePrimaryUniqueForeignCheckAndReferentialActions() {
         assertEquals(
-            "CREATE TABLE \"constraint_child\" (\"organization_id\" INTEGER NOT NULL, \"user_id\" INTEGER NOT NULL, " +
-                "\"optional_parent_id\" INTEGER, \"quantity\" INTEGER NOT NULL, " +
-                "CONSTRAINT \"pk_constraint_child\" PRIMARY KEY (\"organization_id\", \"user_id\"), " +
-                "CONSTRAINT \"uq_constraint_child\" UNIQUE (\"organization_id\", \"user_id\"), " +
-                "CONSTRAINT \"fk_constraint_parent\" FOREIGN KEY (\"organization_id\", \"user_id\") " +
-                "REFERENCES \"constraint_parent\" (\"organization_id\", \"user_id\") " +
+            """CREATE TABLE "constraint_child" ("organization_id" INTEGER NOT NULL, "user_id" INTEGER NOT NULL, """ +
+                """"optional_parent_id" INTEGER, "quantity" INTEGER NOT NULL, """ +
+                """CONSTRAINT "pk_constraint_child" PRIMARY KEY ("organization_id", "user_id"), """ +
+                """CONSTRAINT "uq_constraint_child" UNIQUE ("organization_id", "user_id"), """ +
+                """CONSTRAINT "fk_constraint_parent" FOREIGN KEY ("organization_id", "user_id") """ +
+                """REFERENCES "constraint_parent" ("organization_id", "user_id") """ +
                 "ON DELETE CASCADE ON UPDATE NO ACTION, " +
-                "CONSTRAINT \"fk_constraint_optional_parent\" FOREIGN KEY (\"optional_parent_id\") " +
-                "REFERENCES \"constraint_parent\" (\"organization_id\") ON DELETE SET NULL, " +
-                "CONSTRAINT \"quantity_positive\" CHECK (\"quantity\" > 0))",
+                """CONSTRAINT "fk_constraint_optional_parent" FOREIGN KEY ("optional_parent_id") """ +
+                """REFERENCES "constraint_parent" ("organization_id") ON DELETE SET NULL, """ +
+                """CONSTRAINT "quantity_positive" CHECK ("quantity" > 0))""",
             SqliteDialect.render(createTable(SqliteConstraintChild)).sql,
         )
     }

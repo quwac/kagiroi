@@ -24,7 +24,7 @@ class RecursiveCteRenderingTest {
         val number = numbers[n]
         val rendered = SqlRenderer(OracleDialect).render(with(numbers) { select(number).from(numbers) })
 
-        assertTrue(rendered.sql.startsWith("WITH \"numbers\"(\"n\") AS (SELECT"))
+        assertTrue(rendered.sql.startsWith("""WITH "numbers"("n") AS (SELECT"""))
         assertTrue(!rendered.sql.startsWith("WITH RECURSIVE"))
         assertTrue(rendered.sql.contains("UNION ALL SELECT"))
         assertEquals(listOf<Any>(1, 1, 10), rendered.parameters.map { it.value })

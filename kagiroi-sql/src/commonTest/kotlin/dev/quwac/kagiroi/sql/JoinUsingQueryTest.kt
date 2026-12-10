@@ -25,8 +25,8 @@ class JoinUsingQueryTest {
         val condition = assertIs<JoinCondition.Using>(query.joins.single().condition)
         assertEquals(listOf("tenant_id", "organization_id"), condition.pairs.map(UsingColumnPair<*>::name))
         assertEquals(
-            "SELECT \"using_users\".\"id\", \"using_organizations\".\"name\" FROM \"using_users\" " +
-                "INNER JOIN \"using_organizations\" USING (\"tenant_id\", \"organization_id\")",
+            """SELECT "using_users"."id", "using_organizations"."name" FROM "using_users" """ +
+                """INNER JOIN "using_organizations" USING ("tenant_id", "organization_id")""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query).sql,
         )
     }
@@ -52,18 +52,18 @@ class JoinUsingQueryTest {
             }
 
         assertEquals(
-            "SELECT \"using_users\".\"id\", \"using_organizations\".\"name\" FROM \"using_users\" " +
-                "LEFT JOIN \"using_organizations\" USING (\"tenant_id\", \"organization_id\")",
+            """SELECT "using_users"."id", "using_organizations"."name" FROM "using_users" """ +
+                """LEFT JOIN "using_organizations" USING ("tenant_id", "organization_id")""",
             renderer.render(left).sql,
         )
         assertEquals(
-            "SELECT \"using_users\".\"id\", \"using_organizations\".\"name\" FROM \"using_users\" " +
-                "RIGHT JOIN \"using_organizations\" USING (\"organization_id\")",
+            """SELECT "using_users"."id", "using_organizations"."name" FROM "using_users" """ +
+                """RIGHT JOIN "using_organizations" USING ("organization_id")""",
             renderer.render(right).sql,
         )
         assertEquals(
-            "SELECT \"using_users\".\"id\", \"using_organizations\".\"name\" FROM \"using_users\" " +
-                "FULL OUTER JOIN \"using_organizations\" USING (\"organization_id\")",
+            """SELECT "using_users"."id", "using_organizations"."name" FROM "using_users" """ +
+                """FULL OUTER JOIN "using_organizations" USING ("organization_id")""",
             renderer.render(full).sql,
         )
     }
@@ -79,9 +79,9 @@ class JoinUsingQueryTest {
                 using(user[UsingUsers.organizationId], organization[UsingOrganizations.organizationId])
             }
         assertEquals(
-            "SELECT \"user_source\".\"id\", \"organization_source\".\"name\" FROM \"using_users\" AS " +
-                "\"user_source\" INNER JOIN \"using_organizations\" AS \"organization_source\" " +
-                "USING (\"tenant_id\", \"organization_id\")",
+            """SELECT "user_source"."id", "organization_source"."name" FROM "using_users" AS """ +
+                """"user_source" INNER JOIN "using_organizations" AS "organization_source" """ +
+                """USING ("tenant_id", "organization_id")""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(aliased).sql,
         )
 
@@ -98,7 +98,7 @@ class JoinUsingQueryTest {
             }
         assertTrue(
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(derivedQuery).sql.contains(
-                "USING (\"tenant_id\", \"organization_id\", \"organization_key\")",
+                """USING ("tenant_id", "organization_id", "organization_key")""",
             ),
         )
 
@@ -120,7 +120,7 @@ class JoinUsingQueryTest {
         assertTrue(
             SqlRenderer(
                 DoubleQuotedQuestionMarkDialect,
-            ).render(cteQuery).sql.contains("USING (\"tenant_id\", \"organization_id\")"),
+            ).render(cteQuery).sql.contains("""USING ("tenant_id", "organization_id")"""),
         )
     }
 
@@ -161,11 +161,11 @@ class JoinUsingQueryTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertEquals(
-            "SELECT \"using_users\".\"id\", \"using_orders\".\"id\" FROM \"using_users\" " +
-                "INNER JOIN \"using_organizations\" USING (\"organization_id\") " +
-                "INNER JOIN \"using_orders\" ON (\"using_organizations\".\"organization_id\" = " +
-                "\"using_orders\".\"organization_id\" AND \"using_orders\".\"region\" = ?) " +
-                "WHERE \"using_users\".\"organization_key\" = ?",
+            """SELECT "using_users"."id", "using_orders"."id" FROM "using_users" """ +
+                """INNER JOIN "using_organizations" USING ("organization_id") """ +
+                """INNER JOIN "using_orders" ON ("using_organizations"."organization_id" = """ +
+                """"using_orders"."organization_id" AND "using_orders"."region" = ?) """ +
+                """WHERE "using_users"."organization_key" = ?""",
             rendered.sql,
         )
         assertEquals(listOf("JP", "account-key"), rendered.parameters.map { it.value })

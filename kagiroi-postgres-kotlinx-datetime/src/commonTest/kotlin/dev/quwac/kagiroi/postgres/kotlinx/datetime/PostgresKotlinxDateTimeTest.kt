@@ -78,9 +78,9 @@ class PostgresKotlinxDateTimeTest {
         val codec = PostgresValueCodec(SqlTypeCodecRegistry(emptyList()))
 
         assertEquals(
-            "CREATE TABLE \"physical_temporal_values\" (\"date_value\" DATE NOT NULL, " +
-                "\"time_value\" TIME(6) WITHOUT TIME ZONE NOT NULL, " +
-                "\"date_time_value\" TIMESTAMP(6) WITHOUT TIME ZONE NOT NULL)",
+            """CREATE TABLE "physical_temporal_values" ("date_value" DATE NOT NULL, """ +
+                """"time_value" TIME(6) WITHOUT TIME ZONE NOT NULL, """ +
+                """"date_time_value" TIMESTAMP(6) WITHOUT TIME ZONE NOT NULL)""",
             PostgresDialect.render(createTable(PhysicalTemporalValues)).sql,
         )
         assertEquals(PostgresBinding.Text("2040-01-02"), codec.binding(date, PhysicalTemporalValues.dateValue))
