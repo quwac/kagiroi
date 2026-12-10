@@ -19,8 +19,9 @@
     "wrangler": "4.170.0"
   },
   "overrides": {
-    "glob": "14.0.2",
-    "minimatch": "11.0.1"
+    "glob": "14.0.6",
+    "minimatch": "11.0.10",
+    "ws": "8.23.1"
   },
   "packageManager": "bun@1.4.3"
 }
