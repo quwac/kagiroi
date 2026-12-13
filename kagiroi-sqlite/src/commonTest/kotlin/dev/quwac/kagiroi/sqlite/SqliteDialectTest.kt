@@ -66,23 +66,23 @@ class SqliteDialectTest {
             .fullOuterJoinUsing(manager) { using(employee[SqliteUsers.id], manager[SqliteUsers.id]) }
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"name\" FROM \"users\" AS \"employee\" " +
-                "INNER JOIN \"users\" AS \"manager\" USING (\"id\")",
+            """SELECT "employee"."id", "manager"."name" FROM "users" AS "employee" """ +
+                """INNER JOIN "users" AS "manager" USING ("id")""",
             renderer.render(inner).sql,
         )
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"name\" FROM \"users\" AS \"employee\" " +
-                "LEFT JOIN \"users\" AS \"manager\" USING (\"id\", \"name\")",
+            """SELECT "employee"."id", "manager"."name" FROM "users" AS "employee" """ +
+                """LEFT JOIN "users" AS "manager" USING ("id", "name")""",
             renderer.render(left).sql,
         )
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"name\" FROM \"users\" AS \"employee\" " +
-                "RIGHT JOIN \"users\" AS \"manager\" USING (\"id\")",
+            """SELECT "employee"."id", "manager"."name" FROM "users" AS "employee" """ +
+                """RIGHT JOIN "users" AS "manager" USING ("id")""",
             renderer.render(right).sql,
         )
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"name\" FROM \"users\" AS \"employee\" " +
-                "FULL OUTER JOIN \"users\" AS \"manager\" USING (\"id\")",
+            """SELECT "employee"."id", "manager"."name" FROM "users" AS "employee" """ +
+                """FULL OUTER JOIN "users" AS "manager" USING ("id")""",
             renderer.render(full).sql,
         )
     }
@@ -96,8 +96,8 @@ class SqliteDialectTest {
             .crossJoin(coworker)
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"coworker\".\"name\" FROM \"users\" AS \"employee\" " +
-                "CROSS JOIN \"users\" AS \"coworker\"",
+            """SELECT "employee"."id", "coworker"."name" FROM "users" AS "employee" """ +
+                """CROSS JOIN "users" AS "coworker"""",
             renderer.render(query).sql,
         )
     }
@@ -116,10 +116,10 @@ class SqliteDialectTest {
             .leftJoin(reviewer, on = employee[SqliteUsers.id] eq reviewer[SqliteUsers.id])
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"name\", \"reviewer\".\"name\" " +
-                "FROM \"users\" AS \"employee\" INNER JOIN \"users\" AS \"manager\" ON " +
-                "\"employee\".\"id\" = \"manager\".\"id\" LEFT JOIN \"users\" AS \"reviewer\" ON " +
-                "\"employee\".\"id\" = \"reviewer\".\"id\"",
+            """SELECT "employee"."id", "manager"."name", "reviewer"."name" """ +
+                """FROM "users" AS "employee" INNER JOIN "users" AS "manager" ON """ +
+                """"employee"."id" = "manager"."id" LEFT JOIN "users" AS "reviewer" ON """ +
+                """"employee"."id" = "reviewer"."id"""",
             renderer.render(query).sql,
         )
 
@@ -128,8 +128,8 @@ class SqliteDialectTest {
             .fullOuterJoin(manager, on = employee[SqliteUsers.id] eq manager[SqliteUsers.id])
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"id\" FROM \"users\" AS \"employee\" " +
-                "FULL OUTER JOIN \"users\" AS \"manager\" ON \"employee\".\"id\" = \"manager\".\"id\"",
+            """SELECT "employee"."id", "manager"."id" FROM "users" AS "employee" """ +
+                """FULL OUTER JOIN "users" AS "manager" ON "employee"."id" = "manager"."id"""",
             renderer.render(full).sql,
         )
     }
@@ -141,9 +141,9 @@ class SqliteDialectTest {
         val rowCount = count().alias("row_count")
 
         assertEquals(
-            "SELECT LOWER(\"users\".\"name\") AS \"normalized_name\", " +
-                "LENGTH(\"users\".\"name\") AS \"name_length\", COUNT(*) AS \"row_count\" FROM \"users\" " +
-                "GROUP BY LOWER(\"users\".\"name\"), LENGTH(\"users\".\"name\")",
+            """SELECT LOWER("users"."name") AS "normalized_name", """ +
+                """LENGTH("users"."name") AS "name_length", COUNT(*) AS "row_count" FROM "users" """ +
+                """GROUP BY LOWER("users"."name"), LENGTH("users"."name")""",
             renderer.render(
                 select(normalized, characterLength, rowCount).from(SqliteUsers).groupBy(normalized, characterLength),
             ).sql,
@@ -161,9 +161,9 @@ class SqliteDialectTest {
         )
 
         assertEquals(
-            "SELECT substr(\"users\".\"name\", ?, ?) AS \"prefix\", " +
-                "(\"users\".\"name\" || \"users\".\"name\") AS \"doubled\", " +
-                "strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AS \"observed_at\" FROM \"users\"",
+            """SELECT substr("users"."name", ?, ?) AS "prefix", """ +
+                """("users"."name" || "users"."name") AS "doubled", """ +
+                """strftime('%Y-%m-%dT%H:%M:%fZ', 'now') AS "observed_at" FROM "users"""",
             rendered.sql,
         )
         assertEquals(listOf(1, 2), rendered.parameters.map { it.value })
@@ -187,8 +187,8 @@ class SqliteDialectTest {
         val rendered = renderer.render(query)
 
         assertEquals(
-            "SELECT \"order\"\"items\".\"select\", \"order\"\"items\".\"say\"\"hello\" " +
-                "FROM \"order\"\"items\"",
+            """SELECT "order""items"."select", "order""items"."say""hello" """ +
+                """FROM "order""items"""",
             rendered.sql,
         )
         assertEquals(emptyList(), rendered.parameters)
@@ -210,10 +210,10 @@ class SqliteDialectTest {
         val rendered = renderer.render(query)
 
         assertEquals(
-            "SELECT \"users\".\"id\", \"users\".\"name\" FROM \"users\" " +
-                "WHERE (\"users\".\"age\" >= ? AND " +
-                "(\"users\".\"name\" = ? OR \"users\".\"nickname\" IS NULL)) " +
-                "ORDER BY \"users\".\"name\" DESC, \"users\".\"id\" ASC LIMIT ? OFFSET ?",
+            """SELECT "users"."id", "users"."name" FROM "users" """ +
+                """WHERE ("users"."age" >= ? AND """ +
+                """("users"."name" = ? OR "users"."nickname" IS NULL)) """ +
+                """ORDER BY "users"."name" DESC, "users"."id" ASC LIMIT ? OFFSET ?""",
             rendered.sql,
         )
         assertEquals(listOf(18, unsafeName, 10, 5), rendered.parameters.map { it.value })
@@ -242,12 +242,12 @@ class SqliteDialectTest {
         val renderedMultipleRows = renderer.render(multipleRows)
 
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"name\", \"nickname\", \"active\") VALUES (?, ?, ?, ?)",
+            """INSERT INTO "users" ("id", "name", "nickname", "active") VALUES (?, ?, ?, ?)""",
             renderedSingleRow.sql,
         )
         assertEquals(listOf(1L, "Alice", null, true), renderedSingleRow.parameters.map { it.value })
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"name\") VALUES (?, ?), (?, ?)",
+            """INSERT INTO "users" ("id", "name") VALUES (?, ?), (?, ?)""",
             renderedMultipleRows.sql,
         )
         assertEquals(listOf(2L, "Bob", 3L, "Carol"), renderedMultipleRows.parameters.map { it.value })
@@ -263,8 +263,8 @@ class SqliteDialectTest {
         val rendered = renderer.render(query)
 
         assertEquals(
-            "UPDATE \"users\" SET \"name\" = ?, \"nickname\" = ? " +
-                "WHERE (\"users\".\"id\" = ? AND \"users\".\"nickname\" IS NOT NULL)",
+            """UPDATE "users" SET "name" = ?, "nickname" = ? """ +
+                """WHERE ("users"."id" = ? AND "users"."nickname" IS NOT NULL)""",
             rendered.sql,
         )
         assertEquals(listOf("Alice", "ally", 7L), rendered.parameters.map { it.value })
@@ -275,7 +275,7 @@ class SqliteDialectTest {
         val qualified = renderer.render(deleteFrom(SqliteUsers).where(SqliteUsers.id eq 7L))
         val allRows = renderer.render(deleteAllFrom(SqliteUsers))
 
-        assertEquals("DELETE FROM \"users\" WHERE \"users\".\"id\" = ?", qualified.sql)
+        assertEquals("""DELETE FROM "users" WHERE "users"."id" = ?""", qualified.sql)
         assertEquals(listOf(7L), qualified.parameters.map { it.value })
         assertEquals("DELETE FROM \"users\"", allRows.sql)
         assertEquals(emptyList(), allRows.parameters)

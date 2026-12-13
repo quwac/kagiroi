@@ -78,7 +78,7 @@ class PostgresRlsTest {
         assertEquals("ALTER TABLE \"documents\" FORCE ROW LEVEL SECURITY", PostgresDialect.render(plan[1]).sql)
         val sql = PostgresDialect.render(plan[2]).sql
         assertEquals(
-            "CREATE POLICY \"tenant\" ON \"documents\" USING (\"tenant_id\" = CAST(current_setting('app.tenant_id') AS UUID)) WITH CHECK (\"tenant_id\" = CAST(current_setting('app.tenant_id') AS UUID))",
+            """CREATE POLICY "tenant" ON "documents" USING ("tenant_id" = CAST(current_setting('app.tenant_id') AS UUID)) WITH CHECK ("tenant_id" = CAST(current_setting('app.tenant_id') AS UUID))""",
             sql,
         )
         val policy = (table.securityDefinitions.single() as PostgresRlsDefinition).policies.single()
@@ -116,7 +116,7 @@ class PostgresRlsTest {
         }
         val sql = PostgresDialect.render(schema(table).createSecurityObjects().last()).sql
         assertTrue(sql.contains(" AS RESTRICTIVE"))
-        listOf("PUBLIC", "CURRENT_USER", "SESSION_USER", "\"a\"\"b\"").forEach { assertTrue(sql.contains(it)) }
+        listOf("PUBLIC", "CURRENT_USER", "SESSION_USER", """"a""b"""").forEach { assertTrue(sql.contains(it)) }
     }
 
     @Test

@@ -27,10 +27,10 @@ class OracleMergeTest {
             }
         }
         assertEquals(
-            "MERGE INTO \"target\" USING \"source\" \"s\" ON (\"target\".\"id\" = \"s\".\"id\") " +
-                "WHEN MATCHED THEN UPDATE SET \"name\" = \"s\".\"name\" WHERE \"target\".\"version\" > :p1 " +
-                "DELETE WHERE \"target\".\"version\" > :p2 " +
-                "WHEN NOT MATCHED THEN INSERT (\"id\", \"name\") VALUES (\"s\".\"id\", \"s\".\"name\")",
+            """MERGE INTO "target" USING "source" "s" ON ("target"."id" = "s"."id") """ +
+                """WHEN MATCHED THEN UPDATE SET "name" = "s"."name" WHERE "target"."version" > :p1 """ +
+                """DELETE WHERE "target"."version" > :p2 """ +
+                """WHEN NOT MATCHED THEN INSERT ("id", "name") VALUES ("s"."id", "s"."name")""",
             SqlRenderer(OracleDialect).render(query).sql,
         )
     }

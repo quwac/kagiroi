@@ -34,8 +34,8 @@ class PostgresQuwacBigNumberTest {
         val codec = PostgresValueCodec(SqlTypeCodecRegistry(emptyList()))
 
         assertEquals(
-            "CREATE TABLE \"exact_big_numbers\" (\"integer_value\" NUMERIC(40,0) NOT NULL, " +
-                "\"decimal_value\" NUMERIC(30,18) NOT NULL)",
+            """CREATE TABLE "exact_big_numbers" ("integer_value" NUMERIC(40,0) NOT NULL, """ +
+                """"decimal_value" NUMERIC(30,18) NOT NULL)""",
             PostgresDialect.render(createTable(ExactBigNumbers)).sql,
         )
         assertEquals(PostgresBinding.Text(integer.toString()), codec.binding(integer, ExactBigNumbers.integerValue))

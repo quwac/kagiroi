@@ -37,9 +37,9 @@ class SqliteInsertConflictTest {
         }.returning(UpsertSqliteUsers.id, UpsertSqliteUsers.name)
 
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"email\", \"name\", \"revision\") VALUES (?, ?, ?, ?) " +
-                "ON CONFLICT (\"email\") DO UPDATE SET \"name\" = excluded.\"name\" " +
-                "WHERE excluded.\"revision\" > \"users\".\"revision\" RETURNING \"id\", \"name\"",
+            """INSERT INTO "users" ("id", "email", "name", "revision") VALUES (?, ?, ?, ?) """ +
+                """ON CONFLICT ("email") DO UPDATE SET "name" = excluded."name" """ +
+                """WHERE excluded."revision" > "users"."revision" RETURNING "id", "name"""",
             renderer.render(query).sql,
         )
     }
@@ -59,13 +59,13 @@ class SqliteInsertConflictTest {
             .onConflict(UpsertSqliteUsers.email) { doNothing() }
 
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"email\") SELECT \"archive\".\"id\", \"archive\".\"email\" " +
-                "FROM \"archive\" WHERE TRUE ON CONFLICT (\"email\") DO NOTHING",
+            """INSERT INTO "users" ("id", "email") SELECT "archive"."id", "archive"."email" """ +
+                """FROM "archive" WHERE TRUE ON CONFLICT ("email") DO NOTHING""",
             renderer.render(noWhere).sql,
         )
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"email\") SELECT \"archive\".\"id\", \"archive\".\"email\" " +
-                "FROM \"archive\" WHERE \"archive\".\"active\" = ? ON CONFLICT (\"email\") DO NOTHING",
+            """INSERT INTO "users" ("id", "email") SELECT "archive"."id", "archive"."email" """ +
+                """FROM "archive" WHERE "archive"."active" = ? ON CONFLICT ("email") DO NOTHING""",
             renderer.render(withWhere).sql,
         )
     }
@@ -92,7 +92,7 @@ class SqliteInsertConflictTest {
             set(UpsertSqliteUsers.email, "one@example.test")
         }
         assertEquals(
-            "REPLACE INTO \"users\" (\"id\", \"email\") VALUES (?, ?)",
+            """REPLACE INTO "users" ("id", "email") VALUES (?, ?)""",
             renderer.render(query).sql,
         )
     }
@@ -102,8 +102,8 @@ class SqliteInsertConflictTest {
         val query = replaceInto(UpsertSqliteUsers, UpsertSqliteUsers.id, UpsertSqliteUsers.email)
             .from(select(UpsertSqliteArchive.id, UpsertSqliteArchive.email).from(UpsertSqliteArchive))
         assertEquals(
-            "REPLACE INTO \"users\" (\"id\", \"email\") " +
-                "SELECT \"archive\".\"id\", \"archive\".\"email\" FROM \"archive\"",
+            """REPLACE INTO "users" ("id", "email") """ +
+                """SELECT "archive"."id", "archive"."email" FROM "archive"""",
             renderer.render(query).sql,
         )
     }
@@ -118,9 +118,9 @@ class SqliteInsertConflictTest {
             .onConflict(UpsertSqliteUsers.email) { doUpdate { set(UpsertSqliteUsers.name, "updated") } }
         val query = targeted.onConflict { doNothing() }
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"email\") VALUES (?, ?) " +
-                "ON CONFLICT (\"id\") DO NOTHING ON CONFLICT (\"email\") " +
-                "DO UPDATE SET \"name\" = ? ON CONFLICT DO NOTHING",
+            """INSERT INTO "users" ("id", "email") VALUES (?, ?) """ +
+                """ON CONFLICT ("id") DO NOTHING ON CONFLICT ("email") """ +
+                """DO UPDATE SET "name" = ? ON CONFLICT DO NOTHING""",
             renderer.render(query).sql,
         )
         assertFailsWith<IllegalArgumentException> {
@@ -141,7 +141,7 @@ class SqliteInsertConflictTest {
         }
 
         assertEquals(
-            "INSERT INTO \"users\" (\"id\", \"email\") VALUES (?, ?), (?, ?) ON CONFLICT DO NOTHING",
+            """INSERT INTO "users" ("id", "email") VALUES (?, ?), (?, ?) ON CONFLICT DO NOTHING""",
             renderer.render(query).sql,
         )
     }

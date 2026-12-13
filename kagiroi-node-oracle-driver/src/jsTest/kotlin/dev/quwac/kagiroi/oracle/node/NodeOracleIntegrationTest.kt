@@ -36,10 +36,10 @@ class NodeOracleIntegrationTest {
         val database = configuredDatabase(settings)
         try {
             database.executeRaw(
-                "CREATE TABLE \"kagiroi_merge_target\" (\"id\" NUMBER PRIMARY KEY, \"name\" VARCHAR2(30))",
+                """CREATE TABLE "kagiroi_merge_target" ("id" NUMBER PRIMARY KEY, "name" VARCHAR2(30))""",
             )
             database.executeRaw(
-                "CREATE TABLE \"kagiroi_merge_source\" (\"id\" NUMBER PRIMARY KEY, \"name\" VARCHAR2(30))",
+                """CREATE TABLE "kagiroi_merge_source" ("id" NUMBER PRIMARY KEY, "name" VARCHAR2(30))""",
             )
             database.executeRaw("INSERT INTO \"kagiroi_merge_target\" VALUES (1, 'old')")
             database.executeRaw("INSERT INTO \"kagiroi_merge_source\" VALUES (1, 'new')")
@@ -58,7 +58,7 @@ class NodeOracleIntegrationTest {
             assertEquals(
                 2L,
                 database.queryRaw(
-                    "SELECT COUNT(*) AS \"value\" FROM \"kagiroi_merge_target\" WHERE \"name\" IN ('new', 'added')",
+                    """SELECT COUNT(*) AS "value" FROM "kagiroi_merge_target" WHERE "name" IN ('new', 'added')""",
                 ).toList().single().long("value"),
             )
         } finally {

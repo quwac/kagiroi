@@ -37,16 +37,16 @@ class NullSafeUpdateFromRenderingTest {
         )
 
         assertEquals(
-            "SELECT \"sqlite_update_users\".\"id\" FROM \"sqlite_update_users\" WHERE " +
-                "(\"sqlite_update_users\".\"nickname\" IS ? AND \"sqlite_update_users\".\"name\" " +
-                "IS NOT \"sqlite_update_users\".\"nickname\")",
+            """SELECT "sqlite_update_users"."id" FROM "sqlite_update_users" WHERE """ +
+                """("sqlite_update_users"."nickname" IS ? AND "sqlite_update_users"."name" """ +
+                """IS NOT "sqlite_update_users"."nickname")""",
             comparison.sql,
         )
         assertEquals(listOf("Ada"), comparison.parameters.map { it.value })
         assertEquals(
-            "UPDATE \"sqlite_update_users\" SET \"name\" = \"sqlite_update_names\".\"name\" " +
-                "FROM \"sqlite_update_names\" WHERE \"sqlite_update_users\".\"id\" = " +
-                "\"sqlite_update_names\".\"user_id\"",
+            """UPDATE "sqlite_update_users" SET "name" = "sqlite_update_names"."name" """ +
+                """FROM "sqlite_update_names" WHERE "sqlite_update_users"."id" = """ +
+                """"sqlite_update_names"."user_id"""",
             update.sql,
         )
     }
@@ -63,9 +63,9 @@ class NullSafeUpdateFromRenderingTest {
         )
 
         assertEquals(
-            "SELECT \"sqlite_update_users\".\"id\" FROM \"sqlite_update_users\" ORDER BY " +
-                "\"sqlite_update_users\".\"nickname\" ASC NULLS LAST, " +
-                "\"sqlite_update_users\".\"name\" DESC NULLS FIRST",
+            """SELECT "sqlite_update_users"."id" FROM "sqlite_update_users" ORDER BY """ +
+                """"sqlite_update_users"."nickname" ASC NULLS LAST, """ +
+                """"sqlite_update_users"."name" DESC NULLS FIRST""",
             rendered.sql,
         )
     }

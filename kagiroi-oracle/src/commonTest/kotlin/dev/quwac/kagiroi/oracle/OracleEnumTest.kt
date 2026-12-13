@@ -34,9 +34,9 @@ class OracleEnumTest {
         val registry = schema(table)
         assertEquals(type.enumDomain.values, registry.oracleEnumDomains.single().values)
         assertTrue(registry.project().encode().contains("\"formatVersion\":1"))
-        assertTrue(registry.project().encode().contains("\"value\":\"clock_in\""))
+        assertTrue(registry.project().encode().contains(""""value":"clock_in""""))
         assertEquals(
-            "CREATE TABLE \"punches\" (\"kind\" \"app\".\"punch_kind\" NOT NULL)",
+            """CREATE TABLE "punches" ("kind" "app"."punch_kind" NOT NULL)""",
             OracleDialect.render(createTable(table)).sql,
         )
         assertFailsWith<UnsupportedCapability> {
@@ -48,11 +48,11 @@ class OracleEnumTest {
     fun rendersNativeDomainDdlAndRejectsInvalidDefinitions() {
         val type = OracleTypes.enumDomain("it's\"type", linkedMapOf("Can't" to "can't", "終" to "終"), "app")
         assertEquals(
-            "CREATE DOMAIN \"app\".\"it's\"\"type\" AS ENUM (\"Can't\" = 'can''t', \"終\" = '終')",
+            """CREATE DOMAIN "app"."it's""type" AS ENUM ("Can't" = 'can''t', "終" = '終')""",
             OracleDialect.render(CreateOracleEnumDomain(type.enumDomain)).sql,
         )
         assertEquals(
-            "DROP DOMAIN \"app\".\"it's\"\"type\"",
+            """DROP DOMAIN "app"."it's""type"""",
             OracleDialect.render(DropOracleEnumDomain(type.enumDomain)).sql,
         )
         assertFailsWith<IllegalArgumentException> { OracleTypes.enumDomain("empty", emptyMap()) }

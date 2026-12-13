@@ -11,8 +11,8 @@ class ColumnOrderDdlTest {
     @Test
     fun rendersInheritedColumnsInTheirConfiguredOrder() {
         assertEquals(
-            "CREATE TABLE \"ordered_records\" (\"id\" INTEGER NOT NULL PRIMARY KEY, " +
-                "\"name\" TEXT NOT NULL, \"created_at\" INTEGER NOT NULL, \"updated_at\" INTEGER NOT NULL)",
+            """CREATE TABLE "ordered_records" ("id" INTEGER NOT NULL PRIMARY KEY, """ +
+                """"name" TEXT NOT NULL, "created_at" INTEGER NOT NULL, "updated_at" INTEGER NOT NULL)""",
             PostgresDialect.render(createTable(OrderedRecords())).sql,
         )
     }

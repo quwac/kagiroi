@@ -43,7 +43,7 @@ enum class ComparisonOperator(val sql: String) {
  * @property operator comparison applied to [column] and [value].
  * @property value non-null value bound to the comparison.
  */
-class ValueComparison<T> constructor(val column: Column<T>, val operator: ComparisonOperator, val value: T) :
+class ValueComparison<T>(val column: Column<T>, val operator: ComparisonOperator, val value: T) :
     BooleanExpression {
     override val referencedColumns: List<Column<*>> = listOf(column)
 
@@ -58,11 +58,8 @@ class ValueComparison<T> constructor(val column: Column<T>, val operator: Compar
  * @property operator comparison applied to [expression] and [value].
  * @property value non-null value bound to the comparison.
  */
-class ExpressionValueComparison<T> constructor(
-    val expression: SqlExpression<T>,
-    val operator: ComparisonOperator,
-    val value: T,
-) : BooleanExpression {
+class ExpressionValueComparison<T>(val expression: SqlExpression<T>, val operator: ComparisonOperator, val value: T) :
+    BooleanExpression {
     override val referencedColumns: List<Column<*>> = expression.referencedColumns
 
     /** Encodes [value] using the expression's storage mapping. */
@@ -75,7 +72,7 @@ class ExpressionValueComparison<T> constructor(
  * @property operator comparison applied to both expressions.
  * @property right right-hand expression.
  */
-class ExpressionComparison<T> constructor(
+class ExpressionComparison<T>(
     val left: SqlExpression<T>,
     val operator: ComparisonOperator,
     val right: SqlExpression<T>,
@@ -107,7 +104,7 @@ enum class LikeOperator(val sql: String) {
  * @property operator pattern-matching operation.
  * @property pattern non-null pattern bound as a SQL parameter.
  */
-class LikeValueComparison<T : String?> constructor(
+class LikeValueComparison<T : String?>(
     val expression: SqlExpression<T>,
     val operator: LikeOperator,
     val pattern: String,
@@ -121,7 +118,7 @@ class LikeValueComparison<T : String?> constructor(
  * @property operator pattern-matching operation.
  * @property pattern typed expression that supplies the pattern.
  */
-class LikeExpressionComparison<T : String?> constructor(
+class LikeExpressionComparison<T : String?>(
     val expression: SqlExpression<T>,
     val operator: LikeOperator,
     val pattern: SqlExpression<String>,
@@ -135,11 +132,8 @@ class LikeExpressionComparison<T : String?> constructor(
  * @property distinct whether to test for distinctness rather than equality.
  * @property right right-hand expression.
  */
-class NullSafeComparison<T> constructor(
-    val left: SqlExpression<T>,
-    val distinct: Boolean,
-    val right: SqlExpression<T>,
-) : BooleanExpression {
+class NullSafeComparison<T>(val left: SqlExpression<T>, val distinct: Boolean, val right: SqlExpression<T>) :
+    BooleanExpression {
     override val referencedColumns: List<Column<*>> = left.referencedColumns + right.referencedColumns
 }
 
@@ -149,11 +143,8 @@ class NullSafeComparison<T> constructor(
  * @property distinct whether to test for distinctness rather than equality.
  * @property value non-null value bound to the comparison.
  */
-class NullSafeValueComparison<T> constructor(
-    val expression: SqlExpression<T>,
-    val distinct: Boolean,
-    val value: T & Any,
-) : BooleanExpression {
+class NullSafeValueComparison<T>(val expression: SqlExpression<T>, val distinct: Boolean, val value: T & Any) :
+    BooleanExpression {
     override val referencedColumns: List<Column<*>> = expression.referencedColumns
 
     /** Encodes [value] using the expression's storage mapping. */
@@ -177,7 +168,7 @@ enum class NullOperator(val sql: String) {
  * @property column column whose nullness is tested.
  * @property operator null test applied to the column.
  */
-class NullComparison constructor(val column: Column<*>, val operator: NullOperator) : BooleanExpression {
+class NullComparison(val column: Column<*>, val operator: NullOperator) : BooleanExpression {
     override val referencedColumns: List<Column<*>> = listOf(column)
 }
 
@@ -186,8 +177,7 @@ class NullComparison constructor(val column: Column<*>, val operator: NullOperat
  * @property expression expression whose nullness is tested.
  * @property operator null test applied to the expression.
  */
-class ExpressionNullComparison constructor(val expression: SqlExpression<*>, val operator: NullOperator) :
-    BooleanExpression {
+class ExpressionNullComparison(val expression: SqlExpression<*>, val operator: NullOperator) : BooleanExpression {
     override val referencedColumns: List<Column<*>> = expression.referencedColumns
 }
 
@@ -209,11 +199,8 @@ enum class LogicalOperator(val sql: String) {
  * @property operator logical operation applied to the expressions.
  * @property right second Boolean expression.
  */
-class LogicalPredicate constructor(
-    val left: BooleanExpression,
-    val operator: LogicalOperator,
-    val right: BooleanExpression,
-) : BooleanExpression {
+class LogicalPredicate(val left: BooleanExpression, val operator: LogicalOperator, val right: BooleanExpression) :
+    BooleanExpression {
     override val referencedColumns: List<Column<*>> = left.referencedColumns + right.referencedColumns
 }
 

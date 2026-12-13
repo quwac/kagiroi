@@ -23,17 +23,17 @@ class LateralRenderingTest {
         val latestId = latest[PostgresLateralOrders.id]
 
         assertEquals(
-            "SELECT \"lateral_users\".\"id\", \"latest\".\"id\" FROM \"lateral_users\" " +
-                "CROSS JOIN LATERAL (SELECT \"lateral_orders\".\"id\" FROM \"lateral_orders\" " +
-                "WHERE \"lateral_orders\".\"user_id\" = \"lateral_users\".\"id\") AS \"latest\"",
+            """SELECT "lateral_users"."id", "latest"."id" FROM "lateral_users" """ +
+                """CROSS JOIN LATERAL (SELECT "lateral_orders"."id" FROM "lateral_orders" """ +
+                """WHERE "lateral_orders"."user_id" = "lateral_users"."id") AS "latest"""",
             SqlRenderer(PostgresDialect).render(
                 select(PostgresLateralUsers.id, latestId).from(PostgresLateralUsers).crossJoinLateral(latest),
             ).sql,
         )
         assertEquals(
-            "SELECT \"lateral_users\".\"id\", \"latest\".\"id\" FROM \"lateral_users\" " +
-                "LEFT JOIN LATERAL (SELECT \"lateral_orders\".\"id\" FROM \"lateral_orders\" " +
-                "WHERE \"lateral_orders\".\"user_id\" = \"lateral_users\".\"id\") AS \"latest\" ON TRUE",
+            """SELECT "lateral_users"."id", "latest"."id" FROM "lateral_users" """ +
+                """LEFT JOIN LATERAL (SELECT "lateral_orders"."id" FROM "lateral_orders" """ +
+                """WHERE "lateral_orders"."user_id" = "lateral_users"."id") AS "latest" ON TRUE""",
             SqlRenderer(PostgresDialect).render(
                 select(PostgresLateralUsers.id, latestId.optional)
                     .from(PostgresLateralUsers)

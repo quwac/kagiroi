@@ -26,8 +26,8 @@ class CastDistinctCaseRenderingTest {
         )
 
         assertEquals(
-            "SELECT DISTINCT CAST(\"cast_values\".\"id\" AS TEXT), " +
-                "CASE WHEN \"cast_values\".\"active\" = \$1 THEN \$2 ELSE \$3 END FROM \"cast_values\"",
+            """SELECT DISTINCT CAST("cast_values"."id" AS TEXT), """ +
+                """CASE WHEN "cast_values"."active" = $1 THEN $2 ELSE $3 END FROM "cast_values"""",
             rendered.sql,
         )
         assertEquals(listOf(true, "yes", "no"), rendered.parameters.map { it.value })

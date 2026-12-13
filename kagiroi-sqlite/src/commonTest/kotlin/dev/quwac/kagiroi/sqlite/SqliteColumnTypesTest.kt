@@ -14,8 +14,8 @@ class SqliteColumnTypesTest {
     @Test
     fun rendersExplicitStorageClassDeclarationsWithoutChangingScalarCodecs() {
         assertEquals(
-            "CREATE TABLE \"physical_values\" (\"integer_value\" INTEGER NOT NULL, " +
-                "\"real_value\" REAL NOT NULL, \"text_value\" TEXT NOT NULL, \"blob_value\" BLOB NOT NULL)",
+            """CREATE TABLE "physical_values" ("integer_value" INTEGER NOT NULL, """ +
+                """"real_value" REAL NOT NULL, "text_value" TEXT NOT NULL, "blob_value" BLOB NOT NULL)""",
             SqliteDialect.render(createTable(PhysicalValues)).sql,
         )
 
@@ -43,8 +43,8 @@ class SqliteColumnTypesTest {
     @Test
     fun rendersNamedTypesWithoutAcceptingRawTypeSyntax() {
         assertEquals(
-            "CREATE TABLE \"sqlite_named_values\" (\"label\" \"VARCHAR\"(40) NOT NULL, " +
-                "\"quantity\" \"DECIMAL\"(20,6) NOT NULL)",
+            """CREATE TABLE "sqlite_named_values" ("label" "VARCHAR"(40) NOT NULL, """ +
+                """"quantity" "DECIMAL"(20,6) NOT NULL)""",
             SqliteDialect.render(createTable(SqliteNamedValues)).sql,
         )
         assertFailsWith<IllegalArgumentException> {

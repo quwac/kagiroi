@@ -53,23 +53,23 @@ class PostgresDialectTest {
             .fullOuterJoinUsing(manager) { using(employee[QuotedUsers.id], manager[QuotedUsers.id]) }
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"na\"\"me\" FROM \"app\".\"user\" AS " +
-                "\"employee\" INNER JOIN \"app\".\"user\" AS \"manager\" USING (\"id\")",
+            """SELECT "employee"."id", "manager"."na""me" FROM "app"."user" AS """ +
+                """"employee" INNER JOIN "app"."user" AS "manager" USING ("id")""",
             renderer.render(inner).sql,
         )
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"na\"\"me\" FROM \"app\".\"user\" AS " +
-                "\"employee\" LEFT JOIN \"app\".\"user\" AS \"manager\" USING (\"id\", \"na\"\"me\")",
+            """SELECT "employee"."id", "manager"."na""me" FROM "app"."user" AS """ +
+                """"employee" LEFT JOIN "app"."user" AS "manager" USING ("id", "na""me")""",
             renderer.render(left).sql,
         )
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"na\"\"me\" FROM \"app\".\"user\" AS " +
-                "\"employee\" RIGHT JOIN \"app\".\"user\" AS \"manager\" USING (\"id\")",
+            """SELECT "employee"."id", "manager"."na""me" FROM "app"."user" AS """ +
+                """"employee" RIGHT JOIN "app"."user" AS "manager" USING ("id")""",
             renderer.render(right).sql,
         )
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"na\"\"me\" FROM \"app\".\"user\" AS " +
-                "\"employee\" FULL OUTER JOIN \"app\".\"user\" AS \"manager\" USING (\"id\")",
+            """SELECT "employee"."id", "manager"."na""me" FROM "app"."user" AS """ +
+                """"employee" FULL OUTER JOIN "app"."user" AS "manager" USING ("id")""",
             renderer.render(full).sql,
         )
     }
@@ -83,8 +83,8 @@ class PostgresDialectTest {
             .crossJoin(coworker)
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"coworker\".\"na\"\"me\" FROM \"app\".\"user\" AS \"employee\" " +
-                "CROSS JOIN \"app\".\"user\" AS \"coworker\"",
+            """SELECT "employee"."id", "coworker"."na""me" FROM "app"."user" AS "employee" """ +
+                """CROSS JOIN "app"."user" AS "coworker"""",
             SqlRenderer(PostgresDialect).render(query).sql,
         )
     }
@@ -103,10 +103,10 @@ class PostgresDialectTest {
             .leftJoin(reviewer, on = employee[QuotedUsers.id] eq reviewer[QuotedUsers.id])
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"na\"\"me\", \"reviewer\".\"na\"\"me\" " +
-                "FROM \"app\".\"user\" AS \"employee\" INNER JOIN \"app\".\"user\" AS \"manager\" ON " +
-                "\"employee\".\"id\" = \"manager\".\"id\" LEFT JOIN \"app\".\"user\" AS \"reviewer\" ON " +
-                "\"employee\".\"id\" = \"reviewer\".\"id\"",
+            """SELECT "employee"."id", "manager"."na""me", "reviewer"."na""me" """ +
+                """FROM "app"."user" AS "employee" INNER JOIN "app"."user" AS "manager" ON """ +
+                """"employee"."id" = "manager"."id" LEFT JOIN "app"."user" AS "reviewer" ON """ +
+                """"employee"."id" = "reviewer"."id"""",
             SqlRenderer(PostgresDialect).render(query).sql,
         )
 
@@ -115,8 +115,8 @@ class PostgresDialectTest {
             .fullOuterJoin(manager, on = employee[QuotedUsers.id] eq manager[QuotedUsers.id])
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"id\" FROM \"app\".\"user\" AS \"employee\" " +
-                "FULL OUTER JOIN \"app\".\"user\" AS \"manager\" ON \"employee\".\"id\" = \"manager\".\"id\"",
+            """SELECT "employee"."id", "manager"."id" FROM "app"."user" AS "employee" """ +
+                """FULL OUTER JOIN "app"."user" AS "manager" ON "employee"."id" = "manager"."id"""",
             SqlRenderer(PostgresDialect).render(full).sql,
         )
     }
@@ -128,10 +128,10 @@ class PostgresDialectTest {
         val rowCount = count().alias("row_count")
 
         assertEquals(
-            "SELECT LOWER(\"app\".\"user\".\"na\"\"me\") AS \"normalized_name\", " +
-                "LENGTH(\"app\".\"user\".\"na\"\"me\") AS \"name_length\", COUNT(*) AS \"row_count\" " +
-                "FROM \"app\".\"user\" GROUP BY LOWER(\"app\".\"user\".\"na\"\"me\"), " +
-                "LENGTH(\"app\".\"user\".\"na\"\"me\")",
+            """SELECT LOWER("app"."user"."na""me") AS "normalized_name", """ +
+                """LENGTH("app"."user"."na""me") AS "name_length", COUNT(*) AS "row_count" """ +
+                """FROM "app"."user" GROUP BY LOWER("app"."user"."na""me"), """ +
+                """LENGTH("app"."user"."na""me")""",
             SqlRenderer(PostgresDialect).render(
                 select(normalized, characterLength, rowCount).from(QuotedUsers).groupBy(normalized, characterLength),
             ).sql,
@@ -149,9 +149,9 @@ class PostgresDialectTest {
         )
 
         assertEquals(
-            "SELECT SUBSTRING(\"app\".\"user\".\"na\"\"me\" FROM ($1)::integer FOR ($2)::integer) AS \"prefix\", " +
-                "(\"app\".\"user\".\"na\"\"me\" || \"app\".\"user\".\"na\"\"me\") AS \"doubled\", " +
-                "CURRENT_TIMESTAMP AS \"observed_at\" FROM \"app\".\"user\"",
+            """SELECT SUBSTRING("app"."user"."na""me" FROM ($1)::integer FOR ($2)::integer) AS "prefix", """ +
+                """("app"."user"."na""me" || "app"."user"."na""me") AS "doubled", """ +
+                """CURRENT_TIMESTAMP AS "observed_at" FROM "app"."user"""",
             rendered.sql,
         )
         assertEquals(listOf("1", "2"), rendered.parameters.map { it.value.toString() })
@@ -164,8 +164,8 @@ class PostgresDialectTest {
         )
 
         assertEquals(
-            "SELECT ROUND((\"app\".\"user\".\"id\")::numeric, ($1)::integer) AS \"rounded\" " +
-                "FROM \"app\".\"user\"",
+            """SELECT ROUND(("app"."user"."id")::numeric, ($1)::integer) AS "rounded" """ +
+                """FROM "app"."user"""",
             rendered.sql,
         )
         assertEquals(listOf("2"), rendered.parameters.map { it.value.toString() })
@@ -189,8 +189,8 @@ class PostgresDialectTest {
         )
 
         assertEquals(
-            "SELECT \"app\".\"user\".\"id\", \"app\".\"user\".\"na\"\"me\" " +
-                "FROM \"app\".\"user\" WHERE \"app\".\"user\".\"id\" = $1 LIMIT $2 OFFSET $3",
+            """SELECT "app"."user"."id", "app"."user"."na""me" """ +
+                """FROM "app"."user" WHERE "app"."user"."id" = $1 LIMIT $2 OFFSET $3""",
             rendered.sql,
         )
         assertEquals(listOf("42", "10", "5"), rendered.parameters.map { it.value.toString() })
@@ -199,7 +199,7 @@ class PostgresDialectTest {
     @Test
     fun quotesReservedAndEmbeddedQuoteIdentifiers() {
         assertEquals("\"select\"", PostgresDialect.quoteIdentifier("select"))
-        assertEquals("\"a\"\"b\"", PostgresDialect.quoteIdentifier("a\"b"))
+        assertEquals(""""a""b"""", PostgresDialect.quoteIdentifier("a\"b"))
     }
 }
 

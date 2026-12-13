@@ -31,11 +31,11 @@ class GroupingQueryTest {
         assertEquals(listOf(GroupingOrders.organizationId), query.groupBy)
         assertSame(minimumTotal, query.having)
         assertEquals(
-            "SELECT \"grouping_orders\".\"organization_id\", COUNT(*) AS \"order_count\", " +
-                "SUM(\"grouping_orders\".\"amount\") AS \"total_amount\" FROM \"grouping_orders\" " +
-                "WHERE \"grouping_orders\".\"active\" = ? GROUP BY \"grouping_orders\".\"organization_id\" " +
-                "HAVING SUM(\"grouping_orders\".\"amount\") > ? " +
-                "ORDER BY SUM(\"grouping_orders\".\"amount\") DESC",
+            """SELECT "grouping_orders"."organization_id", COUNT(*) AS "order_count", """ +
+                """SUM("grouping_orders"."amount") AS "total_amount" FROM "grouping_orders" """ +
+                """WHERE "grouping_orders"."active" = ? GROUP BY "grouping_orders"."organization_id" """ +
+                """HAVING SUM("grouping_orders"."amount") > ? """ +
+                """ORDER BY SUM("grouping_orders"."amount") DESC""",
             rendered.sql,
         )
         assertEquals(listOf(true, 20L), rendered.parameters.map { it.value })
@@ -53,14 +53,14 @@ class GroupingQueryTest {
             .groupBy(GroupingOrders.organizationId)
 
         assertEquals(
-            "SELECT LOWER(\"grouping_orders\".\"email\"), COUNT(*) FROM \"grouping_orders\" " +
-                "GROUP BY LOWER(\"grouping_orders\".\"email\")",
+            """SELECT LOWER("grouping_orders"."email"), COUNT(*) FROM "grouping_orders" """ +
+                """GROUP BY LOWER("grouping_orders"."email")""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(byEmail).sql,
         )
         assertEquals(
-            "SELECT \"grouping_orders\".\"organization_id\", " +
-                "UPPER(MAX(\"grouping_orders\".\"name\")) AS \"highest_name\" FROM \"grouping_orders\" " +
-                "GROUP BY \"grouping_orders\".\"organization_id\"",
+            """SELECT "grouping_orders"."organization_id", """ +
+                """UPPER(MAX("grouping_orders"."name")) AS "highest_name" FROM "grouping_orders" """ +
+                """GROUP BY "grouping_orders"."organization_id"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(nestedAggregate).sql,
         )
     }
@@ -83,16 +83,16 @@ class GroupingQueryTest {
             .having(average gt minimumAverage)
 
         assertEquals(
-            "SELECT \"source\".\"organization_id\", SUM(\"source\".\"amount\") AS \"total\" FROM " +
-                "(SELECT \"grouping_orders\".\"organization_id\", \"grouping_orders\".\"amount\" " +
-                "FROM \"grouping_orders\") AS \"source\" GROUP BY \"source\".\"organization_id\"",
+            """SELECT "source"."organization_id", SUM("source"."amount") AS "total" FROM """ +
+                """(SELECT "grouping_orders"."organization_id", "grouping_orders"."amount" """ +
+                """FROM "grouping_orders") AS "source" GROUP BY "source"."organization_id"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(derivedQuery).sql,
         )
         assertEquals(
-            "SELECT \"grouping_orders\".\"organization_id\", AVG(\"grouping_orders\".\"amount\") AS \"average\" " +
-                "FROM \"grouping_orders\" GROUP BY \"grouping_orders\".\"organization_id\" " +
-                "HAVING AVG(\"grouping_orders\".\"amount\") > " +
-                "(SELECT AVG(\"grouping_limits\".\"amount\") FROM \"grouping_limits\")",
+            """SELECT "grouping_orders"."organization_id", AVG("grouping_orders"."amount") AS "average" """ +
+                """FROM "grouping_orders" GROUP BY "grouping_orders"."organization_id" """ +
+                """HAVING AVG("grouping_orders"."amount") > """ +
+                """(SELECT AVG("grouping_limits"."amount") FROM "grouping_limits")""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(havingSubquery).sql,
         )
         val row = sqlRow(listOf(organizationId, total), listOf<Any?>(7, 30L))
@@ -108,8 +108,8 @@ class GroupingQueryTest {
         val aggregateOnly = select(count()).from(GroupingOrders).having(count() gt 1L)
 
         assertEquals(
-            "SELECT \"grouping_orders\".\"organization_id\" FROM \"grouping_orders\" " +
-                "GROUP BY \"grouping_orders\".\"organization_id\"",
+            """SELECT "grouping_orders"."organization_id" FROM "grouping_orders" """ +
+                """GROUP BY "grouping_orders"."organization_id"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(groupOnly).sql,
         )
         assertEquals(

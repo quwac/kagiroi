@@ -20,27 +20,27 @@ class SetOperationRenderingTest {
         val renderer = SqlRenderer(OracleDialect)
 
         assertEquals(
-            "SELECT \"oracle_set_left\".\"id\" FROM \"oracle_set_left\" UNION SELECT \"oracle_set_right\".\"id\" FROM \"oracle_set_right\"",
+            """SELECT "oracle_set_left"."id" FROM "oracle_set_left" UNION SELECT "oracle_set_right"."id" FROM "oracle_set_right"""",
             renderer.render(left.union(right)).sql,
         )
         assertEquals(
-            "SELECT \"oracle_set_left\".\"id\" FROM \"oracle_set_left\" UNION ALL SELECT \"oracle_set_right\".\"id\" FROM \"oracle_set_right\"",
+            """SELECT "oracle_set_left"."id" FROM "oracle_set_left" UNION ALL SELECT "oracle_set_right"."id" FROM "oracle_set_right"""",
             renderer.render(left.unionAll(right)).sql,
         )
         assertEquals(
-            "SELECT \"oracle_set_left\".\"id\" FROM \"oracle_set_left\" INTERSECT SELECT \"oracle_set_right\".\"id\" FROM \"oracle_set_right\"",
+            """SELECT "oracle_set_left"."id" FROM "oracle_set_left" INTERSECT SELECT "oracle_set_right"."id" FROM "oracle_set_right"""",
             renderer.render(left.intersect(right)).sql,
         )
         assertEquals(
-            "SELECT \"oracle_set_left\".\"id\" FROM \"oracle_set_left\" INTERSECT ALL SELECT \"oracle_set_right\".\"id\" FROM \"oracle_set_right\"",
+            """SELECT "oracle_set_left"."id" FROM "oracle_set_left" INTERSECT ALL SELECT "oracle_set_right"."id" FROM "oracle_set_right"""",
             renderer.render(left.intersectAll(right)).sql,
         )
         assertEquals(
-            "SELECT \"oracle_set_left\".\"id\" FROM \"oracle_set_left\" MINUS SELECT \"oracle_set_right\".\"id\" FROM \"oracle_set_right\"",
+            """SELECT "oracle_set_left"."id" FROM "oracle_set_left" MINUS SELECT "oracle_set_right"."id" FROM "oracle_set_right"""",
             renderer.render(left.except(right)).sql,
         )
         assertEquals(
-            "SELECT \"oracle_set_left\".\"id\" FROM \"oracle_set_left\" MINUS ALL SELECT \"oracle_set_right\".\"id\" FROM \"oracle_set_right\"",
+            """SELECT "oracle_set_left"."id" FROM "oracle_set_left" MINUS ALL SELECT "oracle_set_right"."id" FROM "oracle_set_right"""",
             renderer.render(left.exceptAll(right)).sql,
         )
     }

@@ -22,13 +22,13 @@ class DefaultSequenceDdlTest {
     @Test
     fun rendersLiteralDefaultsAndSequences() {
         assertEquals(
-            "CREATE TABLE \"default_child\" (\"parent_id\" NUMBER(19,0) DEFAULT 0 NOT NULL)",
+            """CREATE TABLE "default_child" ("parent_id" NUMBER(19,0) DEFAULT 0 NOT NULL)""",
             OracleDialect.render(createTable(OracleDefaultChild)).sql,
         )
         assertEquals("CREATE SEQUENCE \"default_numbers\"", OracleDialect.render(createSequence(OracleNumbers)).sql)
         assertEquals("DROP SEQUENCE \"default_numbers\"", OracleDialect.render(dropSequence(OracleNumbers)).sql)
         assertEquals(
-            "CREATE TABLE \"sequence_default_rows\" (\"id\" NUMBER(19,0) DEFAULT (\"default_numbers\".NEXTVAL + 10) NOT NULL)",
+            """CREATE TABLE "sequence_default_rows" ("id" NUMBER(19,0) DEFAULT ("default_numbers".NEXTVAL + 10) NOT NULL)""",
             OracleDialect.render(createTable(OracleSequenceDefaultRows)).sql,
         )
         assertEquals(
@@ -36,11 +36,11 @@ class DefaultSequenceDdlTest {
             OracleDialect.renderNextValue(OracleNumbers).sql,
         )
         assertEquals(
-            "CREATE TABLE \"current_instant_rows\" (\"created_at\" TIMESTAMP(9) WITH TIME ZONE DEFAULT (SYSTIMESTAMP) NOT NULL)",
+            """CREATE TABLE "current_instant_rows" ("created_at" TIMESTAMP(9) WITH TIME ZONE DEFAULT (SYSTIMESTAMP) NOT NULL)""",
             OracleDialect.render(createTable(OracleCurrentInstantRows)).sql,
         )
         assertEquals(
-            "CREATE TABLE \"function_default_rows\" (\"normalized\" VARCHAR2(4000 CHAR) DEFAULT LOWER('DEFAULT') NOT NULL)",
+            """CREATE TABLE "function_default_rows" ("normalized" VARCHAR2(4000 CHAR) DEFAULT LOWER('DEFAULT') NOT NULL)""",
             OracleDialect.render(createTable(OracleFunctionDefaultRows)).sql,
         )
     }

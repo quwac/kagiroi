@@ -41,13 +41,13 @@ class SqliteDdlTest {
     @Test
     fun rendersCreateAndDropTableWithSqliteStorageClasses() {
         assertEquals(
-            "CREATE TABLE IF NOT EXISTS \"main\".\"user\" (" +
-                "\"id\" TEXT NOT NULL PRIMARY KEY, \"active\" INTEGER NOT NULL, " +
-                "\"payload\" BLOB NOT NULL, \"email\" TEXT UNIQUE, \"nickname\" TEXT)",
+            """CREATE TABLE IF NOT EXISTS "main"."user" (""" +
+                """"id" TEXT NOT NULL PRIMARY KEY, "active" INTEGER NOT NULL, """ +
+                """"payload" BLOB NOT NULL, "email" TEXT UNIQUE, "nickname" TEXT)""",
             SqliteDialect.render(createTable(SqliteDdlUsers, ifNotExists = true)).sql,
         )
         assertEquals(
-            "DROP TABLE IF EXISTS \"main\".\"user\"",
+            """DROP TABLE IF EXISTS "main"."user"""",
             SqliteDialect.render(dropTable(SqliteDdlUsers, ifExists = true)).sql,
         )
     }
@@ -58,31 +58,31 @@ class SqliteDdlTest {
             SqliteDialect.render(alterTable(SqliteDdlUsers) { addColumn(SqliteDdlUsers.email) })
         }
         assertEquals(
-            "ALTER TABLE \"main\".\"user\" ADD COLUMN \"nickname\" TEXT",
+            """ALTER TABLE "main"."user" ADD COLUMN "nickname" TEXT""",
             SqliteDialect.render(alterTable(SqliteDdlUsers) { addColumn(SqliteDdlUsers.nickname) }).sql,
         )
         assertFailsWith<UnsupportedDdlOperation> {
             SqliteDialect.render(alterTable(SqliteDdlUsers) { addColumn(SqliteDdlUsers.active) })
         }
         assertEquals(
-            "ALTER TABLE \"main\".\"user\" DROP COLUMN \"nickname\"",
+            """ALTER TABLE "main"."user" DROP COLUMN "nickname"""",
             SqliteDialect.render(alterTable(SqliteDdlUsers) { dropColumn(SqliteDdlUsers.nickname) }).sql,
         )
         assertEquals(
-            "ALTER TABLE \"main\".\"user\" RENAME COLUMN \"nickname\" TO \"display_name\"",
+            """ALTER TABLE "main"."user" RENAME COLUMN "nickname" TO "display_name"""",
             SqliteDialect.render(
                 alterTable(SqliteDdlUsers) { renameColumn(SqliteDdlUsers.nickname, "display_name") },
             ).sql,
         )
         assertEquals(
-            "ALTER TABLE \"main\".\"user\" RENAME TO \"people\"",
+            """ALTER TABLE "main"."user" RENAME TO "people"""",
             SqliteDialect.render(alterTable(SqliteDdlUsers) { renameTable("people") }).sql,
         )
 
         assertEquals(
             listOf(
-                "ALTER TABLE \"main\".\"user\" ADD COLUMN \"nickname\" TEXT",
-                "ALTER TABLE \"main\".\"user\" RENAME TO \"people\"",
+                """ALTER TABLE "main"."user" ADD COLUMN "nickname" TEXT""",
+                """ALTER TABLE "main"."user" RENAME TO "people"""",
             ),
             SqliteDialect.renderDdl(
                 alterTable(SqliteDdlUsers) {
@@ -104,13 +104,13 @@ class SqliteDdlTest {
     @Test
     fun rendersSingleCompositeUniqueAndDropIndexSyntax() {
         assertEquals(
-            "CREATE INDEX \"main\".\"users_email_idx\" ON \"user\" (\"email\")",
+            """CREATE INDEX "main"."users_email_idx" ON "user" ("email")""",
             SqliteDialect.render(
                 createIndex("users_email_idx", SqliteDdlUsers) { on(SqliteDdlUsers.email) },
             ).sql,
         )
         assertEquals(
-            "CREATE UNIQUE INDEX \"main\".\"users_active_email_idx\" ON \"user\" (\"active\", \"email\")",
+            """CREATE UNIQUE INDEX "main"."users_active_email_idx" ON "user" ("active", "email")""",
             SqliteDialect.render(
                 createIndex("users_active_email_idx", SqliteDdlUsers, unique = true) {
                     on(SqliteDdlUsers.active, SqliteDdlUsers.email)
@@ -118,7 +118,7 @@ class SqliteDdlTest {
             ).sql,
         )
         assertEquals(
-            "DROP INDEX \"main\".\"users_email_idx\"",
+            """DROP INDEX "main"."users_email_idx"""",
             SqliteDialect.render(dropIndex("users_email_idx", SqliteDdlUsers)).sql,
         )
     }
@@ -126,8 +126,8 @@ class SqliteDdlTest {
     @Test
     fun rendersExpressionPartialAndOrderedIndexes() {
         assertEquals(
-            "CREATE INDEX \"main\".\"active_users_email_idx\" ON \"user\" " +
-                "(LOWER(\"email\") DESC, \"active\" ASC) WHERE \"active\" = 1",
+            """CREATE INDEX "main"."active_users_email_idx" ON "user" """ +
+                """(LOWER("email") DESC, "active" ASC) WHERE "active" = 1""",
             SqliteDialect.render(
                 createIndex("active_users_email_idx", SqliteDdlUsers) {
                     on(lower(SqliteDdlUsers.email).desc(), SqliteDdlUsers.active.asc())
@@ -152,7 +152,7 @@ class SqliteDdlTest {
         assertEquals("Application users", SqliteCommentedUsers.comment)
         assertEquals("Primary user's email", SqliteCommentedUsers.email.comment)
         assertEquals(
-            listOf("CREATE TABLE \"commented_users\" (\"email\" TEXT NOT NULL)"),
+            listOf("""CREATE TABLE "commented_users" ("email" TEXT NOT NULL)"""),
             rendered.statements.map { it.sql },
         )
     }
@@ -162,13 +162,13 @@ class SqliteDdlTest {
         assertEquals("Email must be unique", SqliteCommentedConstraints.uniqueConstraints.single().comment)
         assertEquals(
             listOf(
-                "CREATE TABLE \"commented_constraints\" (\"email\" TEXT NOT NULL, " +
-                    "CONSTRAINT \"uq_commented_constraints_email\" UNIQUE (\"email\"))",
+                """CREATE TABLE "commented_constraints" ("email" TEXT NOT NULL, """ +
+                    """CONSTRAINT "uq_commented_constraints_email" UNIQUE ("email"))""",
             ),
             SqliteDialect.renderDdl(createTable(SqliteCommentedConstraints)).statements.map { it.sql },
         )
         assertEquals(
-            listOf("CREATE INDEX \"commented_email_idx\" ON \"commented_constraints\" (\"email\")"),
+            listOf("""CREATE INDEX "commented_email_idx" ON "commented_constraints" ("email")"""),
             SqliteDialect.renderDdl(
                 createIndex("commented_email_idx", SqliteCommentedConstraints, comment = "Email lookup") {
                     on(SqliteCommentedConstraints.email)
@@ -180,15 +180,15 @@ class SqliteDdlTest {
     @Test
     fun rendersRowIdIdentityAndBothGeneratedStorageModes() {
         assertEquals(
-            "CREATE TABLE \"generated_orders\" (" +
-                "\"id\" INTEGER PRIMARY KEY, \"price\" INTEGER NOT NULL, \"quantity\" INTEGER NOT NULL, " +
-                "\"virtual_total\" INTEGER GENERATED ALWAYS AS (\"price\" * \"quantity\") VIRTUAL NOT NULL, " +
-                "\"stored_total\" INTEGER GENERATED ALWAYS AS (\"price\" * \"quantity\") STORED NOT NULL)",
+            """CREATE TABLE "generated_orders" (""" +
+                """"id" INTEGER PRIMARY KEY, "price" INTEGER NOT NULL, "quantity" INTEGER NOT NULL, """ +
+                """"virtual_total" INTEGER GENERATED ALWAYS AS ("price" * "quantity") VIRTUAL NOT NULL, """ +
+                """"stored_total" INTEGER GENERATED ALWAYS AS ("price" * "quantity") STORED NOT NULL)""",
             SqliteDialect.render(createTable(SqliteGeneratedOrders)).sql,
         )
         assertEquals(
-            "ALTER TABLE \"generated_orders\" ADD COLUMN \"virtual_total\" INTEGER " +
-                "GENERATED ALWAYS AS (\"price\" * \"quantity\") VIRTUAL NOT NULL",
+            """ALTER TABLE "generated_orders" ADD COLUMN "virtual_total" INTEGER """ +
+                """GENERATED ALWAYS AS ("price" * "quantity") VIRTUAL NOT NULL""",
             SqliteDialect.render(
                 alterTable(SqliteGeneratedOrders) { addColumn(SqliteGeneratedOrders.virtualTotal) },
             ).sql,
@@ -204,7 +204,7 @@ class SqliteDdlTest {
     @Test
     fun preservesDefaultRowIdIdentityAndRejectsConfiguredIdentityOptions() {
         assertEquals(
-            "CREATE TABLE \"identity_default\" (\"id\" INTEGER PRIMARY KEY)",
+            """CREATE TABLE "identity_default" ("id" INTEGER PRIMARY KEY)""",
             SqliteDialect.render(createTable(sqliteIdentityTable("identity_default"))).sql,
         )
         assertFailsWith<UnsupportedDdlOperation> {
