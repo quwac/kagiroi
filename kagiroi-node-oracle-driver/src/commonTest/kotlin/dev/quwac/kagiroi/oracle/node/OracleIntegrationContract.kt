@@ -89,8 +89,8 @@ internal suspend fun oracleIntegrationContract(database: NodeOracleDatabase) {
         verifyGeneratedValues(database)
         verifySchemaComments(database)
         database.executeRaw(
-            "CREATE TABLE \"kagiroi_oracle_child\" (\"id\" NUMBER(19,0) PRIMARY KEY, " +
-                "\"parent_id\" NUMBER(19,0) REFERENCES \"kagiroi_oracle_contract\" (\"id\"))",
+            """CREATE TABLE "kagiroi_oracle_child" ("id" NUMBER(19,0) PRIMARY KEY, """ +
+                """"parent_id" NUMBER(19,0) REFERENCES "kagiroi_oracle_contract" ("id"))""",
         )
 
         assertFailsWith<InvalidBinding> {
@@ -203,14 +203,14 @@ internal suspend fun oracleIntegrationContract(database: NodeOracleDatabase) {
         }.also { assertEquals(ConstraintKind.UNIQUE, it.kind) }
         assertFailsWith<ConstraintViolation> {
             database.executeRaw(
-                "INSERT INTO \"kagiroi_oracle_child\" (\"id\", \"parent_id\") VALUES (:p1, :p2)",
+                """INSERT INTO "kagiroi_oracle_child" ("id", "parent_id") VALUES (:p1, :p2)""",
                 listOf(1L, 99L),
             )
         }.also { assertEquals(ConstraintKind.FOREIGN_KEY, it.kind) }
 
         database.transaction {
             executeRaw(
-                "INSERT INTO \"kagiroi_oracle_child\" (\"id\", \"parent_id\") VALUES (:p1, :p2)",
+                """INSERT INTO "kagiroi_oracle_child" ("id", "parent_id") VALUES (:p1, :p2)""",
                 listOf(2L, 1L),
             )
         }
@@ -218,7 +218,7 @@ internal suspend fun oracleIntegrationContract(database: NodeOracleDatabase) {
         assertFailsWith<IllegalStateException> {
             database.transaction {
                 executeRaw(
-                    "INSERT INTO \"kagiroi_oracle_child\" (\"id\", \"parent_id\") VALUES (:p1, :p2)",
+                    """INSERT INTO "kagiroi_oracle_child" ("id", "parent_id") VALUES (:p1, :p2)""",
                     listOf(3L, 1L),
                 )
                 error("rollback")
@@ -251,7 +251,7 @@ internal suspend fun oracleIntegrationContract(database: NodeOracleDatabase) {
 }
 
 private suspend fun rawCount(database: NodeOracleDatabase, table: String): Long =
-    requireNotNull(database.queryRaw("SELECT COUNT(*) AS \"count\" FROM \"$table\"").toList().single().long("count"))
+    requireNotNull(database.queryRaw("""SELECT COUNT(*) AS "count" FROM "$table"""").toList().single().long("count"))
 
 private suspend fun dropOracleTables(database: NodeOracleDatabase) {
     try {

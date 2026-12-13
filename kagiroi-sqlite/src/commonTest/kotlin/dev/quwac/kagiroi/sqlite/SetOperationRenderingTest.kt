@@ -22,19 +22,19 @@ class SetOperationRenderingTest {
         val renderer = SqlRenderer(SqliteDialect)
 
         assertEquals(
-            "SELECT \"sqlite_set_left\".\"id\" FROM \"sqlite_set_left\" UNION SELECT \"sqlite_set_right\".\"id\" FROM \"sqlite_set_right\"",
+            """SELECT "sqlite_set_left"."id" FROM "sqlite_set_left" UNION SELECT "sqlite_set_right"."id" FROM "sqlite_set_right"""",
             renderer.render(left.union(right)).sql,
         )
         assertEquals(
-            "SELECT \"sqlite_set_left\".\"id\" FROM \"sqlite_set_left\" UNION ALL SELECT \"sqlite_set_right\".\"id\" FROM \"sqlite_set_right\"",
+            """SELECT "sqlite_set_left"."id" FROM "sqlite_set_left" UNION ALL SELECT "sqlite_set_right"."id" FROM "sqlite_set_right"""",
             renderer.render(left.unionAll(right)).sql,
         )
         assertEquals(
-            "SELECT \"sqlite_set_left\".\"id\" FROM \"sqlite_set_left\" INTERSECT SELECT \"sqlite_set_right\".\"id\" FROM \"sqlite_set_right\"",
+            """SELECT "sqlite_set_left"."id" FROM "sqlite_set_left" INTERSECT SELECT "sqlite_set_right"."id" FROM "sqlite_set_right"""",
             renderer.render(left.intersect(right)).sql,
         )
         assertEquals(
-            "SELECT \"sqlite_set_left\".\"id\" FROM \"sqlite_set_left\" EXCEPT SELECT \"sqlite_set_right\".\"id\" FROM \"sqlite_set_right\"",
+            """SELECT "sqlite_set_left"."id" FROM "sqlite_set_left" EXCEPT SELECT "sqlite_set_right"."id" FROM "sqlite_set_right"""",
             renderer.render(left.except(right)).sql,
         )
         assertEquals(

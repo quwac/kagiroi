@@ -346,7 +346,7 @@ class OracleTypeRegistry(extensions: Iterable<OracleExtension> = emptyList()) {
         is OracleEnumColumnType -> listOfNotNull(
             type.enumDomain.schemaName,
             type.enumDomain.name,
-        ).joinToString(".") { "\"${it.replace("\"", "\"\"")}\"" }
+        ).joinToString(".") { """"${it.replace("\"", "\"\"")}"""" }
 
         is OracleColumnType<*, *> -> type.sqlDeclaration
 

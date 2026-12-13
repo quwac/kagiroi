@@ -33,15 +33,15 @@ class AdvancedAnalyticalRenderingTest {
 
         assertContains(
             aggregateRendered.sql,
-            "PERCENTILE_CONT(:p1) WITHIN GROUP (ORDER BY \"oracle_analytical_rows\".\"score\" ASC)",
+            """PERCENTILE_CONT(:p1) WITHIN GROUP (ORDER BY "oracle_analytical_rows"."score" ASC)""",
         )
         assertContains(aggregateRendered.sql, "PERCENTILE_DISC(:p2) WITHIN GROUP")
         assertContains(aggregateRendered.sql, "RANK(:p3) WITHIN GROUP")
         assertContains(aggregateRendered.sql, "DENSE_RANK(:p4) WITHIN GROUP")
         assertContains(aggregateRendered.sql, "PERCENT_RANK(:p5) WITHIN GROUP")
         assertContains(aggregateRendered.sql, "CUME_DIST(:p6) WITHIN GROUP")
-        assertContains(windowRendered.sql, "FIRST_VALUE(\"oracle_analytical_rows\".\"score\") IGNORE NULLS OVER")
-        assertContains(windowRendered.sql, "FIRST_VALUE(\"oracle_analytical_rows\".\"score\") RESPECT NULLS OVER")
+        assertContains(windowRendered.sql, """FIRST_VALUE("oracle_analytical_rows"."score") IGNORE NULLS OVER""")
+        assertContains(windowRendered.sql, """FIRST_VALUE("oracle_analytical_rows"."score") RESPECT NULLS OVER""")
     }
 }
 

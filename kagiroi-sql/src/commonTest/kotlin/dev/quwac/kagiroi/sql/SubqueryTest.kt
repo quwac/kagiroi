@@ -30,10 +30,10 @@ class SubqueryTest {
 
         assertTrue(latestAmount.isNullable)
         assertEquals(
-            "SELECT \"subquery_users\".\"id\", (SELECT \"subquery_orders\".\"amount\" " +
-                "FROM \"subquery_orders\" WHERE \"subquery_orders\".\"user_id\" = \"subquery_users\".\"id\" " +
-                "ORDER BY \"subquery_orders\".\"created_at\" DESC LIMIT ?) AS \"latest_amount\" " +
-                "FROM \"subquery_users\" WHERE \"subquery_users\".\"active\" = ?",
+            """SELECT "subquery_users"."id", (SELECT "subquery_orders"."amount" """ +
+                """FROM "subquery_orders" WHERE "subquery_orders"."user_id" = "subquery_users"."id" """ +
+                """ORDER BY "subquery_orders"."created_at" DESC LIMIT ?) AS "latest_amount" """ +
+                """FROM "subquery_users" WHERE "subquery_users"."active" = ?""",
             rendered.sql,
         )
         assertEquals(listOf(1, true), rendered.parameters.map { it.value })
@@ -52,9 +52,9 @@ class SubqueryTest {
         val rendered = SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query)
 
         assertEquals(
-            "SELECT \"subquery_users\".\"id\" FROM \"subquery_users\" WHERE \"subquery_users\".\"score\" > " +
-                "(SELECT \"subquery_orders\".\"amount\" FROM \"subquery_orders\" WHERE " +
-                "\"subquery_orders\".\"user_id\" = \"subquery_users\".\"id\")",
+            """SELECT "subquery_users"."id" FROM "subquery_users" WHERE "subquery_users"."score" > """ +
+                """(SELECT "subquery_orders"."amount" FROM "subquery_orders" WHERE """ +
+                """"subquery_orders"."user_id" = "subquery_users"."id")""",
             rendered.sql,
         )
         assertTrue(rendered.parameters.isEmpty())
@@ -111,15 +111,15 @@ class SubqueryTest {
             .where(exists(hasPaidOrder) and notExists(hasNoBlockedOrder))
 
         assertEquals(
-            "SELECT \"subquery_users\".\"id\" FROM \"subquery_users\" WHERE " +
-                "(EXISTS (SELECT \"subquery_orders\".\"id\" FROM \"subquery_orders\" WHERE " +
-                "(\"subquery_orders\".\"user_id\" = \"subquery_users\".\"id\" AND EXISTS " +
-                "(SELECT \"subquery_payments\".\"id\" FROM \"subquery_payments\" WHERE " +
-                "(\"subquery_payments\".\"order_id\" = \"subquery_orders\".\"id\" AND " +
-                "\"subquery_payments\".\"user_id\" = \"subquery_users\".\"id\")))) AND " +
-                "NOT EXISTS (SELECT \"subquery_orders\".\"id\" FROM \"subquery_orders\" WHERE " +
-                "(\"subquery_orders\".\"user_id\" = \"subquery_users\".\"id\" AND " +
-                "\"subquery_orders\".\"blocked\" = ?)))",
+            """SELECT "subquery_users"."id" FROM "subquery_users" WHERE """ +
+                """(EXISTS (SELECT "subquery_orders"."id" FROM "subquery_orders" WHERE """ +
+                """("subquery_orders"."user_id" = "subquery_users"."id" AND EXISTS """ +
+                """(SELECT "subquery_payments"."id" FROM "subquery_payments" WHERE """ +
+                """("subquery_payments"."order_id" = "subquery_orders"."id" AND """ +
+                """"subquery_payments"."user_id" = "subquery_users"."id")))) AND """ +
+                """NOT EXISTS (SELECT "subquery_orders"."id" FROM "subquery_orders" WHERE """ +
+                """("subquery_orders"."user_id" = "subquery_users"."id" AND """ +
+                """"subquery_orders"."blocked" = ?)))""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query).sql,
         )
     }
@@ -145,12 +145,12 @@ class SubqueryTest {
         assertEquals(false, typedActiveUserId.isNullable)
         assertEquals(false, typedActiveUserName.isNullable)
         assertEquals(
-            "SELECT \"subquery_orders\".\"id\", \"active_users\".\"normalized_name\" FROM " +
-                "\"subquery_orders\" LEFT JOIN (SELECT \"subquery_users\".\"id\", " +
-                "LOWER(\"subquery_users\".\"name\") AS \"normalized_name\" FROM \"subquery_users\" " +
-                "WHERE \"subquery_users\".\"active\" = ?) AS \"active_users\" ON " +
-                "\"subquery_orders\".\"user_id\" = \"active_users\".\"id\" WHERE " +
-                "\"active_users\".\"normalized_name\" = ?",
+            """SELECT "subquery_orders"."id", "active_users"."normalized_name" FROM """ +
+                """"subquery_orders" LEFT JOIN (SELECT "subquery_users"."id", """ +
+                """LOWER("subquery_users"."name") AS "normalized_name" FROM "subquery_users" """ +
+                """WHERE "subquery_users"."active" = ?) AS "active_users" ON """ +
+                """"subquery_orders"."user_id" = "active_users"."id" WHERE """ +
+                """"active_users"."normalized_name" = ?""",
             rendered.sql,
         )
         assertEquals(listOf(true, "ada"), rendered.parameters.map { it.value })
@@ -169,10 +169,10 @@ class SubqueryTest {
             .where(activeUserId gt 10L)
 
         assertEquals(
-            "SELECT \"subquery_orders\".\"id\", \"active_users\".\"id\" FROM \"subquery_orders\" " +
-                "CROSS JOIN (SELECT \"subquery_users\".\"id\" FROM \"subquery_users\" " +
-                "WHERE \"subquery_users\".\"active\" = ?) AS \"active_users\" " +
-                "WHERE \"active_users\".\"id\" > ?",
+            """SELECT "subquery_orders"."id", "active_users"."id" FROM "subquery_orders" """ +
+                """CROSS JOIN (SELECT "subquery_users"."id" FROM "subquery_users" """ +
+                """WHERE "subquery_users"."active" = ?) AS "active_users" """ +
+                """WHERE "active_users"."id" > ?""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query).sql,
         )
     }

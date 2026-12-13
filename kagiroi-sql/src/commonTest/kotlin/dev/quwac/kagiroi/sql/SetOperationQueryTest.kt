@@ -32,9 +32,9 @@ class SetOperationQueryTest {
         assertIs<SetOperationQuery<Long, MultipleProjections>>(query)
         assertSame(userId, query.columns.first())
         assertEquals(
-            "SELECT \"set_users\".\"id\" AS \"user_id\", \"set_users\".\"name\" FROM \"set_users\" " +
-                "WHERE \"set_users\".\"id\" > ? UNION SELECT \"set_invitations\".\"user_id\", " +
-                "\"set_invitations\".\"name\" FROM \"set_invitations\" WHERE \"set_invitations\".\"accepted\" = ?",
+            """SELECT "set_users"."id" AS "user_id", "set_users"."name" FROM "set_users" """ +
+                """WHERE "set_users"."id" > ? UNION SELECT "set_invitations"."user_id", """ +
+                """"set_invitations"."name" FROM "set_invitations" WHERE "set_invitations"."accepted" = ?""",
             rendered.sql,
         )
         assertEquals(listOf<Any>(10L, true), rendered.parameters.map { it.value })
@@ -56,9 +56,9 @@ class SetOperationQueryTest {
 
         assertEquals(true, union.sql.contains(" UNION "))
         assertEquals(
-            "SELECT \"set_users\".\"id\" AS \"user_id\", \"set_users\".\"name\" FROM \"set_users\" " +
-                "WHERE \"set_users\".\"active\" = ? UNION ALL SELECT \"set_invitations\".\"user_id\", " +
-                "\"set_invitations\".\"name\" FROM \"set_invitations\" ORDER BY \"user_id\" DESC LIMIT ? OFFSET ?",
+            """SELECT "set_users"."id" AS "user_id", "set_users"."name" FROM "set_users" """ +
+                """WHERE "set_users"."active" = ? UNION ALL SELECT "set_invitations"."user_id", """ +
+                """"set_invitations"."name" FROM "set_invitations" ORDER BY "user_id" DESC LIMIT ? OFFSET ?""",
             all.sql,
         )
         assertEquals(listOf<Any>(true, 100, 20), all.parameters.map { it.value })
@@ -71,35 +71,35 @@ class SetOperationQueryTest {
         val third = select(SetArchivedUsers.id).from(SetArchivedUsers)
 
         assertEquals(
-            "SELECT \"set_users\".\"id\" FROM \"set_users\" INTERSECT SELECT \"set_invitations\".\"user_id\" " +
-                "FROM \"set_invitations\"",
+            """SELECT "set_users"."id" FROM "set_users" INTERSECT SELECT "set_invitations"."user_id" """ +
+                """FROM "set_invitations"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(first.intersect(second)).sql,
         )
         assertEquals(
-            "SELECT \"set_users\".\"id\" FROM \"set_users\" EXCEPT SELECT \"set_invitations\".\"user_id\" " +
-                "FROM \"set_invitations\"",
+            """SELECT "set_users"."id" FROM "set_users" EXCEPT SELECT "set_invitations"."user_id" """ +
+                """FROM "set_invitations"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(first.except(second)).sql,
         )
         assertEquals(
-            "SELECT * FROM (SELECT \"set_users\".\"id\" FROM \"set_users\" UNION " +
-                "SELECT \"set_invitations\".\"user_id\" FROM \"set_invitations\") " +
-                "AS \"kagiroi_set_operand\" INTERSECT ALL " +
-                "SELECT \"set_archived_users\".\"id\" FROM \"set_archived_users\"",
+            """SELECT * FROM (SELECT "set_users"."id" FROM "set_users" UNION """ +
+                """SELECT "set_invitations"."user_id" FROM "set_invitations") """ +
+                """AS "kagiroi_set_operand" INTERSECT ALL """ +
+                """SELECT "set_archived_users"."id" FROM "set_archived_users"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(first.union(second).intersectAll(third)).sql,
         )
         assertEquals(
-            "SELECT \"set_users\".\"id\" FROM \"set_users\" UNION SELECT * FROM " +
-                "(SELECT \"set_invitations\".\"user_id\" FROM \"set_invitations\" INTERSECT ALL " +
-                "SELECT \"set_archived_users\".\"id\" FROM \"set_archived_users\") " +
-                "AS \"kagiroi_set_operand\"",
+            """SELECT "set_users"."id" FROM "set_users" UNION SELECT * FROM """ +
+                """(SELECT "set_invitations"."user_id" FROM "set_invitations" INTERSECT ALL """ +
+                """SELECT "set_archived_users"."id" FROM "set_archived_users") """ +
+                """AS "kagiroi_set_operand"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(first.union(second.intersectAll(third))).sql,
         )
         assertEquals(
-            "SELECT * FROM (SELECT * FROM (SELECT \"set_users\".\"id\" FROM \"set_users\" UNION ALL " +
-                "SELECT \"set_invitations\".\"user_id\" FROM \"set_invitations\") " +
-                "AS \"kagiroi_set_operand\" INTERSECT SELECT \"set_archived_users\".\"id\" " +
-                "FROM \"set_archived_users\") AS \"kagiroi_set_operand\" EXCEPT ALL " +
-                "SELECT \"set_invitations\".\"user_id\" FROM \"set_invitations\"",
+            """SELECT * FROM (SELECT * FROM (SELECT "set_users"."id" FROM "set_users" UNION ALL """ +
+                """SELECT "set_invitations"."user_id" FROM "set_invitations") """ +
+                """AS "kagiroi_set_operand" INTERSECT SELECT "set_archived_users"."id" """ +
+                """FROM "set_archived_users") AS "kagiroi_set_operand" EXCEPT ALL """ +
+                """SELECT "set_invitations"."user_id" FROM "set_invitations"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(
                 first.unionAll(second).intersect(third).exceptAll(second),
             ).sql,
@@ -141,30 +141,30 @@ class SetOperationQueryTest {
         val outer = with(cte) { select(cteId).from(cte).where(exists(combined)) }
 
         assertEquals(
-            "SELECT \"combined_users\".\"user_id\" FROM (SELECT \"set_users\".\"id\" AS \"user_id\", " +
-                "\"set_users\".\"name\" FROM \"set_users\" UNION ALL SELECT \"set_invitations\".\"user_id\", " +
-                "\"set_invitations\".\"name\" FROM \"set_invitations\") AS \"combined_users\" " +
-                "WHERE \"combined_users\".\"user_id\" > ?",
+            """SELECT "combined_users"."user_id" FROM (SELECT "set_users"."id" AS "user_id", """ +
+                """"set_users"."name" FROM "set_users" UNION ALL SELECT "set_invitations"."user_id", """ +
+                """"set_invitations"."name" FROM "set_invitations") AS "combined_users" """ +
+                """WHERE "combined_users"."user_id" > ?""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(
                 select(derivedId).from(derived).where(derivedId gt 10L),
             ).sql,
         )
         assertEquals(
-            "SELECT \"set_archived_users\".\"id\" FROM \"set_archived_users\" WHERE \"set_archived_users\".\"id\" " +
-                "IN (SELECT \"set_users\".\"id\" FROM \"set_users\" UNION SELECT \"set_invitations\".\"user_id\" " +
-                "FROM \"set_invitations\")",
+            """SELECT "set_archived_users"."id" FROM "set_archived_users" WHERE "set_archived_users"."id" """ +
+                """IN (SELECT "set_users"."id" FROM "set_users" UNION SELECT "set_invitations"."user_id" """ +
+                """FROM "set_invitations")""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(
                 select(SetArchivedUsers.id).from(SetArchivedUsers).where(membership),
             ).sql,
         )
         assertEquals(true, scalar.isNullable)
         assertEquals(
-            "WITH \"combined_users\" AS (SELECT \"set_users\".\"id\" AS \"user_id\", \"set_users\".\"name\" " +
-                "FROM \"set_users\" UNION ALL SELECT \"set_invitations\".\"user_id\", " +
-                "\"set_invitations\".\"name\" FROM \"set_invitations\") SELECT \"combined_users\".\"user_id\" " +
-                "FROM \"combined_users\" WHERE EXISTS " +
-                "(SELECT \"set_users\".\"id\" AS \"user_id\", \"set_users\".\"name\" FROM \"set_users\" UNION ALL " +
-                "SELECT \"set_invitations\".\"user_id\", \"set_invitations\".\"name\" FROM \"set_invitations\")",
+            """WITH "combined_users" AS (SELECT "set_users"."id" AS "user_id", "set_users"."name" """ +
+                """FROM "set_users" UNION ALL SELECT "set_invitations"."user_id", """ +
+                """"set_invitations"."name" FROM "set_invitations") SELECT "combined_users"."user_id" """ +
+                """FROM "combined_users" WHERE EXISTS """ +
+                """(SELECT "set_users"."id" AS "user_id", "set_users"."name" FROM "set_users" UNION ALL """ +
+                """SELECT "set_invitations"."user_id", "set_invitations"."name" FROM "set_invitations")""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(outer).sql,
         )
 
@@ -186,11 +186,11 @@ class SetOperationQueryTest {
 
         assertEquals(true, scalar.isNullable)
         assertEquals(
-            "SELECT \"set_archived_users\".\"id\" FROM \"set_archived_users\" WHERE " +
-                "(\"set_archived_users\".\"id\" IN (SELECT \"set_users\".\"id\" AS \"user_id\" FROM \"set_users\" " +
-                "INTERSECT ALL SELECT \"set_invitations\".\"user_id\" FROM \"set_invitations\") AND EXISTS " +
-                "(SELECT \"set_users\".\"id\" AS \"user_id\" FROM \"set_users\" INTERSECT ALL " +
-                "SELECT \"set_invitations\".\"user_id\" FROM \"set_invitations\"))",
+            """SELECT "set_archived_users"."id" FROM "set_archived_users" WHERE """ +
+                """("set_archived_users"."id" IN (SELECT "set_users"."id" AS "user_id" FROM "set_users" """ +
+                """INTERSECT ALL SELECT "set_invitations"."user_id" FROM "set_invitations") AND EXISTS """ +
+                """(SELECT "set_users"."id" AS "user_id" FROM "set_users" INTERSECT ALL """ +
+                """SELECT "set_invitations"."user_id" FROM "set_invitations"))""",
             rendered.sql,
         )
     }
@@ -208,9 +208,9 @@ class SetOperationQueryTest {
 
         assertEquals(true, SqlRenderer(DoubleQuotedQuestionMarkDialect).render(grouped).sql.contains("GROUP BY"))
         assertEquals(
-            "SELECT * FROM (SELECT \"set_users\".\"id\" FROM \"set_users\" ORDER BY " +
-                "\"set_users\".\"id\" ASC LIMIT ?) AS \"kagiroi_set_operand\" UNION " +
-                "SELECT \"set_invitations\".\"user_id\" FROM \"set_invitations\"",
+            """SELECT * FROM (SELECT "set_users"."id" FROM "set_users" ORDER BY """ +
+                """"set_users"."id" ASC LIMIT ?) AS "kagiroi_set_operand" UNION """ +
+                """SELECT "set_invitations"."user_id" FROM "set_invitations"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(bounded).sql,
         )
     }
@@ -225,9 +225,9 @@ class SetOperationQueryTest {
         )
 
         assertEquals(
-            "SELECT \"set_users\".\"id\" FROM \"set_users\" WHERE \"set_users\".\"id\" > ? " +
-                "INTERSECT ALL SELECT \"set_invitations\".\"user_id\" FROM \"set_invitations\" " +
-                "WHERE \"set_invitations\".\"user_id\" > ? ORDER BY \"id\" ASC LIMIT ? OFFSET ?",
+            """SELECT "set_users"."id" FROM "set_users" WHERE "set_users"."id" > ? """ +
+                """INTERSECT ALL SELECT "set_invitations"."user_id" FROM "set_invitations" """ +
+                """WHERE "set_invitations"."user_id" > ? ORDER BY "id" ASC LIMIT ? OFFSET ?""",
             rendered.sql,
         )
         assertEquals(listOf<Any>(10L, 20L, 3, 1), rendered.parameters.map { it.value })

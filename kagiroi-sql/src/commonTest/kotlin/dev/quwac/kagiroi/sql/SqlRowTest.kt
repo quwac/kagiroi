@@ -63,7 +63,7 @@ class SqlRowTest {
         val query = select(RowAccounts.id).from(RowAccounts)
 
         assertEquals(
-            "SELECT \"row_accounts\".\"id\" FROM \"row_accounts\"",
+            """SELECT "row_accounts"."id" FROM "row_accounts"""",
             SqlRenderer(DoubleQuotedQuestionMarkDialect).render(query).sql,
         )
     }

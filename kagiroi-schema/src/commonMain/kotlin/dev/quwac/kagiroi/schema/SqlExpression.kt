@@ -401,7 +401,7 @@ enum class WindowNullTreatment(val sql: String) {
  *
  * @property function function kind represented by the node.
  */
-open class SqlFunctionExpression<T> constructor(
+open class SqlFunctionExpression<T>(
     val function: SqlFunction,
     arguments: List<SqlExpression<*>>,
     private val result: SqlExpression<T>,

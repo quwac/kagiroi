@@ -15,6 +15,6 @@ class PostgresEnumColumnType internal constructor(val definition: PostgresEnumDe
         sqlDeclaration = listOfNotNull(
             definition.schemaName,
             definition.name,
-        ).joinToString(".") { "\"${it.replace("\"", "\"\"")}\"" },
+        ).joinToString(".") { """"${it.replace("\"", "\"\"")}"""" },
         enumDefinition = definition,
     )

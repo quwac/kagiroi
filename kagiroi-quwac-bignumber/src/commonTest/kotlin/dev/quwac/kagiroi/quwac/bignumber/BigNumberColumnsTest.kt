@@ -44,8 +44,8 @@ class BigNumberColumnsTest {
         assertTrue(sequence.isNullable)
         assertTrue(total.isComputed)
         assertEquals(
-            "SELECT \"ledger\".\"amount\", \"ledger\".\"sequence\", \"ledger\".\"total\" " +
-                "FROM \"ledger\" WHERE \"ledger\".\"amount\" >= ?",
+            """SELECT "ledger"."amount", "ledger"."sequence", "ledger"."total" """ +
+                """FROM "ledger" WHERE "ledger"."amount" >= ?""",
             rendered.sql,
         )
         assertSame(minimum, rendered.parameters.single().value)

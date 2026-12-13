@@ -31,7 +31,7 @@ class ColumnTypeConversionTest {
         )
         assertTrue(converted.contains("\"formatVersion\":1"))
         assertTrue(converted.contains("\"typeConversions\""))
-        assertTrue(converted.contains("\"from\":{\"id\":\"kagiroi.int32\""))
+        assertTrue(converted.contains(""""from":{"id":"kagiroi.int32""""))
     }
 
     @Test

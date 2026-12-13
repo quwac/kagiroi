@@ -36,12 +36,12 @@ class PostgresInsertConflictTest {
         }
 
         assertEquals(
-            "INSERT INTO \"app\".\"users\" (\"email\") VALUES ($1) ON CONFLICT DO NOTHING",
+            """INSERT INTO "app"."users" ("email") VALUES ($1) ON CONFLICT DO NOTHING""",
             renderer.render(targetless).sql,
         )
         assertEquals(
-            "INSERT INTO \"app\".\"users\" (\"organization_id\", \"email\") VALUES ($1, $2) " +
-                "ON CONFLICT (\"organization_id\", \"email\") DO NOTHING",
+            """INSERT INTO "app"."users" ("organization_id", "email") VALUES ($1, $2) """ +
+                """ON CONFLICT ("organization_id", "email") DO NOTHING""",
             renderer.render(targeted).sql,
         )
     }
@@ -64,11 +64,11 @@ class PostgresInsertConflictTest {
         val rendered = renderer.render(query)
 
         assertEquals(
-            "INSERT INTO \"app\".\"users\" (\"id\", \"email\", \"name\", \"revision\") " +
-                "VALUES ($1, $2, $3, $4) ON CONFLICT ON CONSTRAINT \"uq_users_email\" DO UPDATE SET " +
-                "\"name\" = excluded.\"name\", \"revision\" = (\"app\".\"users\".\"revision\" + " +
-                "excluded.\"revision\") WHERE excluded.\"revision\" > \"app\".\"users\".\"revision\" " +
-                "RETURNING \"id\", \"name\"",
+            """INSERT INTO "app"."users" ("id", "email", "name", "revision") """ +
+                """VALUES ($1, $2, $3, $4) ON CONFLICT ON CONSTRAINT "uq_users_email" DO UPDATE SET """ +
+                """"name" = excluded."name", "revision" = ("app"."users"."revision" + """ +
+                """excluded."revision") WHERE excluded."revision" > "app"."users"."revision" """ +
+                """RETURNING "id", "name"""",
             rendered.sql,
         )
         assertEquals(listOf(1L, "ada@example.test", "Ada", 3L), rendered.parameters.map { it.value })
@@ -97,8 +97,8 @@ class PostgresInsertConflictTest {
 
         val multi = renderer.render(multiRow)
         assertEquals(
-            "INSERT INTO \"app\".\"users\" (\"id\", \"email\") VALUES ($1, $2), ($3, $4) " +
-                "ON CONFLICT (\"email\") WHERE \"app\".\"users\".\"active\" = $5 DO UPDATE SET \"name\" = $6",
+            """INSERT INTO "app"."users" ("id", "email") VALUES ($1, $2), ($3, $4) """ +
+                """ON CONFLICT ("email") WHERE "app"."users"."active" = $5 DO UPDATE SET "name" = $6""",
             multi.sql,
         )
         assertEquals(
@@ -106,10 +106,10 @@ class PostgresInsertConflictTest {
             multi.parameters.map { it.value },
         )
         assertEquals(
-            "WITH \"archive_users\" AS (SELECT \"app\".\"archive\".\"id\", \"app\".\"archive\".\"email\" " +
-                "FROM \"app\".\"archive\") INSERT INTO \"app\".\"users\" (\"id\", \"email\") " +
-                "SELECT \"archive_users\".\"id\", \"archive_users\".\"email\" FROM \"archive_users\" " +
-                "ON CONFLICT (\"email\") DO NOTHING",
+            """WITH "archive_users" AS (SELECT "app"."archive"."id", "app"."archive"."email" """ +
+                """FROM "app"."archive") INSERT INTO "app"."users" ("id", "email") """ +
+                """SELECT "archive_users"."id", "archive_users"."email" FROM "archive_users" """ +
+                """ON CONFLICT ("email") DO NOTHING""",
             renderer.render(withInsert).sql,
         )
     }

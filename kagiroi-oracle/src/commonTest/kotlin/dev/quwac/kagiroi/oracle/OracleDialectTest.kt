@@ -83,23 +83,23 @@ class OracleDialectTest {
             .fullOuterJoinUsing(manager) { using(employee[OracleUsers.id], manager[OracleUsers.id]) }
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"name\" FROM \"app\".\"user\"\"name\" \"employee\" " +
-                "INNER JOIN \"app\".\"user\"\"name\" \"manager\" USING (\"id\")",
+            """SELECT "employee"."id", "manager"."name" FROM "app"."user""name" "employee" """ +
+                """INNER JOIN "app"."user""name" "manager" USING ("id")""",
             renderer.render(inner).sql,
         )
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"name\" FROM \"app\".\"user\"\"name\" \"employee\" " +
-                "LEFT JOIN \"app\".\"user\"\"name\" \"manager\" USING (\"id\", \"name\")",
+            """SELECT "employee"."id", "manager"."name" FROM "app"."user""name" "employee" """ +
+                """LEFT JOIN "app"."user""name" "manager" USING ("id", "name")""",
             renderer.render(left).sql,
         )
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"name\" FROM \"app\".\"user\"\"name\" \"employee\" " +
-                "RIGHT JOIN \"app\".\"user\"\"name\" \"manager\" USING (\"id\")",
+            """SELECT "employee"."id", "manager"."name" FROM "app"."user""name" "employee" """ +
+                """RIGHT JOIN "app"."user""name" "manager" USING ("id")""",
             renderer.render(right).sql,
         )
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"name\" FROM \"app\".\"user\"\"name\" \"employee\" " +
-                "FULL OUTER JOIN \"app\".\"user\"\"name\" \"manager\" USING (\"id\")",
+            """SELECT "employee"."id", "manager"."name" FROM "app"."user""name" "employee" """ +
+                """FULL OUTER JOIN "app"."user""name" "manager" USING ("id")""",
             renderer.render(full).sql,
         )
     }
@@ -113,8 +113,8 @@ class OracleDialectTest {
             .crossJoin(coworker)
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"coworker\".\"name\" FROM \"app\".\"user\"\"name\" \"employee\" " +
-                "CROSS JOIN \"app\".\"user\"\"name\" \"coworker\"",
+            """SELECT "employee"."id", "coworker"."name" FROM "app"."user""name" "employee" """ +
+                """CROSS JOIN "app"."user""name" "coworker"""",
             renderer.render(query).sql,
         )
     }
@@ -133,10 +133,10 @@ class OracleDialectTest {
             .leftJoin(reviewer, on = employee[OracleUsers.id] eq reviewer[OracleUsers.id])
 
         assertEquals(
-            "SELECT \"employee\".\"name\", \"manager\".\"name\", \"reviewer\".\"name\" " +
-                "FROM \"app\".\"user\"\"name\" \"employee\" INNER JOIN \"app\".\"user\"\"name\" \"manager\" " +
-                "ON \"employee\".\"id\" = \"manager\".\"id\" LEFT JOIN \"app\".\"user\"\"name\" \"reviewer\" " +
-                "ON \"employee\".\"id\" = \"reviewer\".\"id\"",
+            """SELECT "employee"."name", "manager"."name", "reviewer"."name" """ +
+                """FROM "app"."user""name" "employee" INNER JOIN "app"."user""name" "manager" """ +
+                """ON "employee"."id" = "manager"."id" LEFT JOIN "app"."user""name" "reviewer" """ +
+                """ON "employee"."id" = "reviewer"."id"""",
             renderer.render(query).sql,
         )
 
@@ -145,8 +145,8 @@ class OracleDialectTest {
             .fullOuterJoin(manager, on = employee[OracleUsers.id] eq manager[OracleUsers.id])
 
         assertEquals(
-            "SELECT \"employee\".\"id\", \"manager\".\"id\" FROM \"app\".\"user\"\"name\" \"employee\" " +
-                "FULL OUTER JOIN \"app\".\"user\"\"name\" \"manager\" ON \"employee\".\"id\" = \"manager\".\"id\"",
+            """SELECT "employee"."id", "manager"."id" FROM "app"."user""name" "employee" """ +
+                """FULL OUTER JOIN "app"."user""name" "manager" ON "employee"."id" = "manager"."id"""",
             renderer.render(full).sql,
         )
     }
@@ -158,10 +158,10 @@ class OracleDialectTest {
         val rowCount = count().alias("row_count")
 
         assertEquals(
-            "SELECT LOWER(\"app\".\"user\"\"name\".\"name\") AS \"normalized_name\", " +
-                "LENGTH(\"app\".\"user\"\"name\".\"name\") AS \"name_length\", COUNT(*) AS \"row_count\" " +
-                "FROM \"app\".\"user\"\"name\" GROUP BY LOWER(\"app\".\"user\"\"name\".\"name\"), " +
-                "LENGTH(\"app\".\"user\"\"name\".\"name\")",
+            """SELECT LOWER("app"."user""name"."name") AS "normalized_name", """ +
+                """LENGTH("app"."user""name"."name") AS "name_length", COUNT(*) AS "row_count" """ +
+                """FROM "app"."user""name" GROUP BY LOWER("app"."user""name"."name"), """ +
+                """LENGTH("app"."user""name"."name")""",
             renderer.render(
                 select(normalized, characterLength, rowCount).from(OracleUsers).groupBy(normalized, characterLength),
             ).sql,
@@ -179,10 +179,10 @@ class OracleDialectTest {
         )
 
         assertEquals(
-            "SELECT SUBSTR(\"app\".\"user\"\"name\".\"name\", :p1, :p2) AS \"prefix\", " +
-                "(\"app\".\"user\"\"name\".\"name\" || \"app\".\"user\"\"name\".\"name\") AS \"doubled\", " +
-                "TO_CHAR(SYS_EXTRACT_UTC(SYSTIMESTAMP), 'YYYY-MM-DD\"T\"HH24:MI:SS.FF9') || 'Z' " +
-                "AS \"observed_at\" FROM \"app\".\"user\"\"name\"",
+            """SELECT SUBSTR("app"."user""name"."name", :p1, :p2) AS "prefix", """ +
+                """("app"."user""name"."name" || "app"."user""name"."name") AS "doubled", """ +
+                """TO_CHAR(SYS_EXTRACT_UTC(SYSTIMESTAMP), 'YYYY-MM-DD"T"HH24:MI:SS.FF9') || 'Z' """ +
+                """AS "observed_at" FROM "app"."user""name"""",
             rendered.sql,
         )
         assertEquals(listOf("1", "2"), rendered.parameters.map { it.value.toString() })
@@ -215,9 +215,9 @@ class OracleDialectTest {
         )
 
         assertEquals(
-            "SELECT \"app\".\"user\"\"name\".\"name\" FROM \"app\".\"user\"\"name\" " +
-                "WHERE (\"app\".\"user\"\"name\".\"id\" = :p1 AND \"app\".\"user\"\"name\".\"nickname\" IS NOT NULL) " +
-                "ORDER BY \"app\".\"user\"\"name\".\"id\" ASC OFFSET :p2 ROWS FETCH NEXT :p3 ROWS ONLY",
+            """SELECT "app"."user""name"."name" FROM "app"."user""name" """ +
+                """WHERE ("app"."user""name"."id" = :p1 AND "app"."user""name"."nickname" IS NOT NULL) """ +
+                """ORDER BY "app"."user""name"."id" ASC OFFSET :p2 ROWS FETCH NEXT :p3 ROWS ONLY""",
             rendered.sql,
         )
         assertEquals(listOf("7", "10", "5"), rendered.parameters.map { it.value.toString() })
@@ -233,9 +233,9 @@ class OracleDialectTest {
         )
 
         assertEquals(
-            "SELECT \"app\".\"user\"\"name\".\"id\" FROM \"app\".\"user\"\"name\" ORDER BY " +
-                "\"app\".\"user\"\"name\".\"nickname\" ASC NULLS LAST, " +
-                "\"app\".\"user\"\"name\".\"name\" DESC NULLS FIRST",
+            """SELECT "app"."user""name"."id" FROM "app"."user""name" ORDER BY """ +
+                """"app"."user""name"."nickname" ASC NULLS LAST, """ +
+                """"app"."user""name"."name" DESC NULLS FIRST""",
             rendered.sql,
         )
     }
@@ -244,7 +244,7 @@ class OracleDialectTest {
     @Suppress("LongMethod") // Keeps the complete Oracle DDL contract together for comparison.
     fun rendersTypedCrudAndDdlWithoutOracleSyntaxInTheGenericAst() {
         assertEquals(
-            "INSERT INTO \"app\".\"user\"\"name\" (\"id\", \"name\") VALUES (:p1, :p2)",
+            """INSERT INTO "app"."user""name" ("id", "name") VALUES (:p1, :p2)""",
             renderer.render(
                 insertInto(OracleUsers).values {
                 set(OracleUsers.id, 9L)
@@ -253,43 +253,43 @@ class OracleDialectTest {
             ).sql,
         )
         assertEquals(
-            "UPDATE \"app\".\"user\"\"name\" SET \"name\" = :p1 WHERE \"app\".\"user\"\"name\".\"id\" = :p2",
+            """UPDATE "app"."user""name" SET "name" = :p1 WHERE "app"."user""name"."id" = :p2""",
             renderer.render(update(OracleUsers) { set(OracleUsers.name, "Grace") }.where(OracleUsers.id eq 9L)).sql,
         )
         assertEquals(
-            "DELETE FROM \"app\".\"user\"\"name\" WHERE \"app\".\"user\"\"name\".\"id\" = :p1",
+            """DELETE FROM "app"."user""name" WHERE "app"."user""name"."id" = :p1""",
             renderer.render(deleteFrom(OracleUsers).where(OracleUsers.id eq 9L)).sql,
         )
         assertEquals(
-            "CREATE TABLE IF NOT EXISTS \"app\".\"user\"\"name\" (\"id\" NUMBER(19,0) NOT NULL PRIMARY KEY, " +
-                "\"name\" VARCHAR2(4000 CHAR) NOT NULL, \"email\" VARCHAR2(128 CHAR) NOT NULL UNIQUE, " +
-                "\"active\" BOOLEAN NOT NULL, \"identifier\" RAW(16) NOT NULL, \"nickname\" VARCHAR2(4000 CHAR), " +
-                "\"payload\" RAW(2000) NOT NULL)",
+            """CREATE TABLE IF NOT EXISTS "app"."user""name" ("id" NUMBER(19,0) NOT NULL PRIMARY KEY, """ +
+                """"name" VARCHAR2(4000 CHAR) NOT NULL, "email" VARCHAR2(128 CHAR) NOT NULL UNIQUE, """ +
+                """"active" BOOLEAN NOT NULL, "identifier" RAW(16) NOT NULL, "nickname" VARCHAR2(4000 CHAR), """ +
+                """"payload" RAW(2000) NOT NULL)""",
             OracleDialect.render(createTable(OracleUsers, ifNotExists = true)).sql,
         )
         assertEquals(
-            "CREATE UNIQUE INDEX \"app\".\"users_name_idx\" ON \"app\".\"user\"\"name\" (\"email\")",
+            """CREATE UNIQUE INDEX "app"."users_name_idx" ON "app"."user""name" ("email")""",
             OracleDialect.render(
                 createIndex("users_name_idx", OracleUsers, unique = true) { on(OracleUsers.email) },
             ).sql,
         )
         assertEquals(
-            "DROP INDEX \"app\".\"users_name_idx\"",
+            """DROP INDEX "app"."users_name_idx"""",
             OracleDialect.render(dropIndex("users_name_idx", OracleUsers)).sql,
         )
         assertEquals(
-            "ALTER TABLE \"app\".\"user\"\"name\" ADD \"nickname\" VARCHAR2(4000 CHAR)",
+            """ALTER TABLE "app"."user""name" ADD "nickname" VARCHAR2(4000 CHAR)""",
             OracleDialect.render(alterTable(OracleUsers) { addColumn(OracleUsers.nickname) }).sql,
         )
         assertEquals(
-            "ALTER TABLE \"app\".\"user\"\"name\" RENAME COLUMN \"nickname\" TO \"alias\"",
+            """ALTER TABLE "app"."user""name" RENAME COLUMN "nickname" TO "alias"""",
             OracleDialect.render(alterTable(OracleUsers) { renameColumn(OracleUsers.nickname, "alias") }).sql,
         )
         assertEquals(
             listOf(
-                "ALTER TABLE \"app\".\"user\"\"name\" ADD CONSTRAINT \"ck_user_active\" CHECK (\"active\" = TRUE)",
-                "ALTER TABLE \"app\".\"user\"\"name\" MODIFY (\"active\" DEFAULT TRUE)",
-                "ALTER TABLE \"app\".\"user\"\"name\" MODIFY (\"active\" DEFAULT NULL)",
+                """ALTER TABLE "app"."user""name" ADD CONSTRAINT "ck_user_active" CHECK ("active" = TRUE)""",
+                """ALTER TABLE "app"."user""name" MODIFY ("active" DEFAULT TRUE)""",
+                """ALTER TABLE "app"."user""name" MODIFY ("active" DEFAULT NULL)""",
             ),
             OracleDialect.renderDdl(
                 alterTable(OracleUsers) {
@@ -300,7 +300,7 @@ class OracleDialectTest {
             ).statements.map { it.sql },
         )
         assertEquals(
-            "DROP TABLE IF EXISTS \"app\".\"user\"\"name\"",
+            """DROP TABLE IF EXISTS "app"."user""name"""",
             OracleDialect.render(dropTable(OracleUsers, true)).sql,
         )
     }
@@ -308,7 +308,7 @@ class OracleDialectTest {
     @Test
     fun rendersReturningIntoWithPrivateOutputBindNames() {
         assertEquals(
-            "RETURNING \"id\", \"name\" INTO :kagiroi_ret_1, :kagiroi_ret_2",
+            """RETURNING "id", "name" INTO :kagiroi_ret_1, :kagiroi_ret_2""",
             OracleDialect.renderDmlReturningInto(
                 SqlDmlReturningInto(nonEmptyListOf(OracleUsers.id, OracleUsers.name)),
             ),
@@ -329,8 +329,8 @@ class OracleDialectTest {
     @Test
     fun rendersFunctionBasedOrderedIndexesAndRejectsPartialAndIncludeClauses() {
         assertEquals(
-            "CREATE INDEX \"app\".\"users_email_lower_idx\" ON \"app\".\"user\"\"name\" " +
-                "(LOWER(\"email\") DESC)",
+            """CREATE INDEX "app"."users_email_lower_idx" ON "app"."user""name" """ +
+                """(LOWER("email") DESC)""",
             OracleDialect.render(
                 createIndex("users_email_lower_idx", OracleUsers) {
                     on(lower(OracleUsers.email).desc())
@@ -359,13 +359,14 @@ class OracleDialectTest {
     fun rendersCreateCommentsAsOrderedOracleMetadataStatements() {
         assertEquals(
             listOf(
-                "CREATE TABLE \"app\".\"commented_users\" (\"id\" NUMBER(19,0) NOT NULL PRIMARY KEY, " +
-                    "\"email\" VARCHAR2(4000 CHAR) NOT NULL, \"display_name\" VARCHAR2(4000 CHAR) NOT NULL)",
-                "COMMENT ON TABLE \"app\".\"commented_users\" IS 'Application users'",
-                "COMMENT ON COLUMN \"app\".\"commented_users\".\"id\" IS 'User identifier'",
-                "COMMENT ON COLUMN \"app\".\"commented_users\".\"email\" IS " +
-                    "'Primary user''s email\nユーザーの主要メールアドレス'",
-                "COMMENT ON COLUMN \"app\".\"commented_users\".\"display_name\" IS " +
+                """CREATE TABLE "app"."commented_users" ("id" NUMBER(19,0) NOT NULL PRIMARY KEY, """ +
+                    """"email" VARCHAR2(4000 CHAR) NOT NULL, "display_name" VARCHAR2(4000 CHAR) NOT NULL)""",
+                """COMMENT ON TABLE "app"."commented_users" IS 'Application users'""",
+                """COMMENT ON COLUMN "app"."commented_users"."id" IS 'User identifier'""",
+                """COMMENT ON COLUMN "app"."commented_users"."email" IS """ +
+                    """'Primary user''s email
+ユーザーの主要メールアドレス'""",
+                """COMMENT ON COLUMN "app"."commented_users"."display_name" IS """ +
                     "'''; DROP TABLE users; --'",
             ),
             OracleDialect.renderDdl(createTable(OracleCommentedUsers)).statements.map { it.sql },
@@ -377,13 +378,13 @@ class OracleDialectTest {
         assertEquals("Email must be unique", OracleCommentedConstraints.uniqueConstraints.single().comment)
         assertEquals(
             listOf(
-                "CREATE TABLE \"commented_constraints\" (\"email\" VARCHAR2(128 CHAR) NOT NULL, " +
-                    "CONSTRAINT \"uq_commented_constraints_email\" UNIQUE (\"email\"))",
+                """CREATE TABLE "commented_constraints" ("email" VARCHAR2(128 CHAR) NOT NULL, """ +
+                    """CONSTRAINT "uq_commented_constraints_email" UNIQUE ("email"))""",
             ),
             OracleDialect.renderDdl(createTable(OracleCommentedConstraints)).statements.map { it.sql },
         )
         assertEquals(
-            listOf("CREATE INDEX \"commented_email_idx\" ON \"commented_constraints\" (\"email\")"),
+            listOf("""CREATE INDEX "commented_email_idx" ON "commented_constraints" ("email")"""),
             OracleDialect.renderDdl(
                 createIndex("commented_email_idx", OracleCommentedConstraints, comment = "Email lookup") {
                     on(OracleCommentedConstraints.email)
@@ -395,16 +396,16 @@ class OracleDialectTest {
     @Test
     fun rendersIdentityAndVirtualOrMaterializedExpressionColumns() {
         assertEquals(
-            "CREATE TABLE \"generated_orders\" (" +
-                "\"id\" NUMBER(19,0) GENERATED BY DEFAULT AS IDENTITY NOT NULL PRIMARY KEY, " +
-                "\"price\" NUMBER(10,0) NOT NULL, \"quantity\" NUMBER(10,0) NOT NULL, " +
-                "\"virtual_total\" NUMBER(10,0) GENERATED ALWAYS AS (\"price\" * \"quantity\") VIRTUAL NOT NULL, " +
-                "\"stored_total\" NUMBER(10,0) GENERATED ALWAYS AS (\"price\" * \"quantity\") MATERIALIZED NOT NULL)",
+            """CREATE TABLE "generated_orders" (""" +
+                """"id" NUMBER(19,0) GENERATED BY DEFAULT AS IDENTITY NOT NULL PRIMARY KEY, """ +
+                """"price" NUMBER(10,0) NOT NULL, "quantity" NUMBER(10,0) NOT NULL, """ +
+                """"virtual_total" NUMBER(10,0) GENERATED ALWAYS AS ("price" * "quantity") VIRTUAL NOT NULL, """ +
+                """"stored_total" NUMBER(10,0) GENERATED ALWAYS AS ("price" * "quantity") MATERIALIZED NOT NULL)""",
             OracleDialect.render(createTable(OracleGeneratedOrders)).sql,
         )
         assertEquals(
-            "ALTER TABLE \"generated_orders\" ADD \"virtual_total\" NUMBER(10,0) " +
-                "GENERATED ALWAYS AS (\"price\" * \"quantity\") VIRTUAL NOT NULL",
+            """ALTER TABLE "generated_orders" ADD "virtual_total" NUMBER(10,0) """ +
+                """GENERATED ALWAYS AS ("price" * "quantity") VIRTUAL NOT NULL""",
             OracleDialect.render(
                 alterTable(OracleGeneratedOrders) { addColumn(OracleGeneratedOrders.virtualTotal) }
             ).sql,
@@ -417,21 +418,21 @@ class OracleDialectTest {
     @Test
     fun rendersIdentityStartAndIncrementOptionsWithoutChangingDefaultIdentitySql() {
         assertEquals(
-            "CREATE TABLE \"identity_default\" (\"id\" NUMBER(19,0) GENERATED BY DEFAULT AS IDENTITY NOT NULL PRIMARY KEY)",
+            """CREATE TABLE "identity_default" ("id" NUMBER(19,0) GENERATED BY DEFAULT AS IDENTITY NOT NULL PRIMARY KEY)""",
             OracleDialect.render(createTable(oracleIdentityTable("identity_default"))).sql,
         )
         assertEquals(
-            "CREATE TABLE \"identity_start\" (\"id\" NUMBER(19,0) GENERATED BY DEFAULT AS IDENTITY " +
+            """CREATE TABLE "identity_start" ("id" NUMBER(19,0) GENERATED BY DEFAULT AS IDENTITY """ +
                 "(START WITH 1000) NOT NULL PRIMARY KEY)",
             OracleDialect.render(createTable(oracleIdentityTable("identity_start", startWith = 1000L))).sql,
         )
         assertEquals(
-            "CREATE TABLE \"identity_increment\" (\"id\" NUMBER(19,0) GENERATED BY DEFAULT AS IDENTITY " +
+            """CREATE TABLE "identity_increment" ("id" NUMBER(19,0) GENERATED BY DEFAULT AS IDENTITY """ +
                 "(INCREMENT BY -10) NOT NULL PRIMARY KEY)",
             OracleDialect.render(createTable(oracleIdentityTable("identity_increment", incrementBy = -10L))).sql,
         )
         assertEquals(
-            "CREATE TABLE \"identity_start_increment\" (\"id\" NUMBER(19,0) GENERATED BY DEFAULT AS IDENTITY " +
+            """CREATE TABLE "identity_start_increment" ("id" NUMBER(19,0) GENERATED BY DEFAULT AS IDENTITY """ +
                 "(START WITH 1000 INCREMENT BY 10) NOT NULL PRIMARY KEY)",
             OracleDialect.render(
                 createTable(oracleIdentityTable("identity_start_increment", startWith = 1000L, incrementBy = 10L)),

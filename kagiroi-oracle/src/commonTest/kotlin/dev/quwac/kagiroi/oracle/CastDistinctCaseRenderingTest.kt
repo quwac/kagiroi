@@ -26,8 +26,8 @@ class CastDistinctCaseRenderingTest {
         )
 
         assertEquals(
-            "SELECT DISTINCT CAST(\"cast_values\".\"id\" AS VARCHAR2(4000 CHAR)), " +
-                "CASE WHEN \"cast_values\".\"active\" = :p1 THEN :p2 ELSE :p3 END FROM \"cast_values\"",
+            """SELECT DISTINCT CAST("cast_values"."id" AS VARCHAR2(4000 CHAR)), """ +
+                """CASE WHEN "cast_values"."active" = :p1 THEN :p2 ELSE :p3 END FROM "cast_values"""",
             rendered.sql,
         )
         assertEquals(listOf(true, "yes", "no"), rendered.parameters.map { it.value })

@@ -492,7 +492,7 @@ interface SqlDmlReturningIntoDialect : SqlDialect {
 
 /** Double-quoted identifiers and question-mark parameters, without a database compatibility claim. */
 object DoubleQuotedQuestionMarkDialect : SqlDialect {
-    override fun quoteIdentifier(identifier: String): String = "\"${identifier.replace("\"", "\"\"")}\""
+    override fun quoteIdentifier(identifier: String): String = """"${identifier.replace("\"", "\"\"")}""""
 
     override fun parameterMarker(position: Int): String = "?"
 

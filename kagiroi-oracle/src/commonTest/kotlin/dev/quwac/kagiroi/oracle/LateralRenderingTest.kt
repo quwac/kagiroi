@@ -23,17 +23,17 @@ class LateralRenderingTest {
         val latestId = latest[OracleLateralOrders.id]
 
         assertEquals(
-            "SELECT \"lateral_users\".\"id\", \"latest\".\"id\" FROM \"lateral_users\" CROSS APPLY " +
-                "(SELECT \"lateral_orders\".\"id\" FROM \"lateral_orders\" WHERE \"lateral_orders\".\"user_id\" = " +
-                "\"lateral_users\".\"id\") \"latest\"",
+            """SELECT "lateral_users"."id", "latest"."id" FROM "lateral_users" CROSS APPLY """ +
+                """(SELECT "lateral_orders"."id" FROM "lateral_orders" WHERE "lateral_orders"."user_id" = """ +
+                """"lateral_users"."id") "latest"""",
             SqlRenderer(OracleDialect).render(
                 select(OracleLateralUsers.id, latestId).from(OracleLateralUsers).crossJoinLateral(latest),
             ).sql,
         )
         assertEquals(
-            "SELECT \"lateral_users\".\"id\", \"latest\".\"id\" FROM \"lateral_users\" OUTER APPLY " +
-                "(SELECT \"lateral_orders\".\"id\" FROM \"lateral_orders\" WHERE \"lateral_orders\".\"user_id\" = " +
-                "\"lateral_users\".\"id\") \"latest\"",
+            """SELECT "lateral_users"."id", "latest"."id" FROM "lateral_users" OUTER APPLY """ +
+                """(SELECT "lateral_orders"."id" FROM "lateral_orders" WHERE "lateral_orders"."user_id" = """ +
+                """"lateral_users"."id") "latest"""",
             SqlRenderer(OracleDialect).render(
                 select(OracleLateralUsers.id, latestId.optional)
                     .from(OracleLateralUsers)

@@ -32,7 +32,7 @@ class AdvancedAnalyticalRenderingTest {
 
         assertContains(
             rendered.sql,
-            "PERCENTILE_CONT($1) WITHIN GROUP (ORDER BY \"postgres_analytical_rows\".\"score\" ASC NULLS LAST)",
+            """PERCENTILE_CONT($1) WITHIN GROUP (ORDER BY "postgres_analytical_rows"."score" ASC NULLS LAST)""",
         )
         assertContains(rendered.sql, "PERCENTILE_DISC($2) WITHIN GROUP")
         assertContains(rendered.sql, "MODE() WITHIN GROUP")

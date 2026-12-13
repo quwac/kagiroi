@@ -31,9 +31,9 @@ class RecursiveCommonTableExpressionTest {
         assertSame(n.storageType, typedNumber.storageType)
         assertTrue(!typedNumber.isNullable)
         assertEquals(
-            "WITH RECURSIVE \"numbers\"(\"n\") AS (SELECT ? AS \"n\" UNION ALL " +
-                "SELECT (\"numbers\".\"n\" + ?) FROM \"numbers\" WHERE \"numbers\".\"n\" < ?) " +
-                "SELECT \"numbers\".\"n\" FROM \"numbers\" ORDER BY \"numbers\".\"n\" ASC",
+            """WITH RECURSIVE "numbers"("n") AS (SELECT ? AS "n" UNION ALL """ +
+                """SELECT ("numbers"."n" + ?) FROM "numbers" WHERE "numbers"."n" < ?) """ +
+                """SELECT "numbers"."n" FROM "numbers" ORDER BY "numbers"."n" ASC""",
             rendered.sql,
         )
         assertEquals(listOf<Any>(1, 1, 10), rendered.parameters.map { it.value })
@@ -68,7 +68,7 @@ class RecursiveCommonTableExpressionTest {
 
         assertTrue(
             rendered.sql.contains(
-                "INNER JOIN \"tree\" ON \"recursive_nodes\".\"parent_id\" = \"tree\".\"id\"",
+                """INNER JOIN "tree" ON "recursive_nodes"."parent_id" = "tree"."id"""",
             ),
         )
         assertEquals(listOf<Any>(0, 1, 1, 3), rendered.parameters.map { it.value })
@@ -112,7 +112,7 @@ class RecursiveCommonTableExpressionTest {
         )
 
         assertTrue(rendered.sql.startsWith("WITH RECURSIVE \"base\" AS"))
-        assertTrue(rendered.sql.contains(", \"numbers\"(\"n\") AS"))
+        assertTrue(rendered.sql.contains(""", "numbers"("n") AS"""))
         assertTrue(rendered.sql.contains(", \"later\" AS"))
         assertEquals(listOf<Any>(0, 1, 1, 2), rendered.parameters.map { it.value })
     }

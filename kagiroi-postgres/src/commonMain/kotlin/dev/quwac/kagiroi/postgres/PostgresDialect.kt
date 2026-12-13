@@ -53,7 +53,7 @@ object PostgresDialect :
     private val ddlRenderer = PostgresDdlRenderer(PostgresTypeRegistry())
     private val types = PostgresTypeRegistry()
 
-    override fun quoteIdentifier(identifier: String): String = "\"${identifier.replace("\"", "\"\"")}\""
+    override fun quoteIdentifier(identifier: String): String = """"${identifier.replace("\"", "\"\"")}""""
 
     override fun parameterMarker(position: Int): String = "$$position"
 
