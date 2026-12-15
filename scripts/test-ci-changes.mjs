@@ -35,4 +35,15 @@ assert.deepEqual(ciTaskPlan(["scripts/test-database-containers.mjs"]), {
   connectionTargets: CONNECTION_TARGETS,
 });
 
+for (const file of [
+  "scripts/test-images/oracle/Dockerfile",
+  "scripts/prepare-oracle-test-image.mjs",
+]) {
+  assert.deepEqual(ciTaskPlan([file]), {
+    library: false,
+    compile: false,
+    connectionTargets: ["oracle-direct"],
+  });
+}
+
 console.log("CI change routing passed");

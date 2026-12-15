@@ -23,6 +23,7 @@ import { OracleDbContainer } from "@testcontainers/oraclefree";
 import { PostgreSqlContainer } from "@testcontainers/postgresql";
 
 import { localDatabaseTestEnvironment } from "./test-database-environment.mjs";
+import { oracleTestImage, oracleTestPlatform } from "./prepare-oracle-test-image.mjs";
 
 const CONNECTION_TARGETS = [
   "postgres-direct",
@@ -172,7 +173,7 @@ async function testMySqlHyperdrive() {
 
 function startMariaDbContainer() {
   return new MariaDbContainer(
-    "mariadb:11.4.13@sha256:a8992b5e5404d11e03c54a31d0c1bdea3fd116d283aa6d1a627551f29045309b",
+    "mariadb:11.4.14@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
   )
     .withDatabase(TEST_DATABASE)
     .withUsername(TEST_USER)
@@ -227,9 +228,8 @@ async function testOracleDirect() {
   await withContainer(
     "Oracle Database Free, direct",
     () =>
-      new OracleDbContainer(
-        "gvenzl/oracle-free:23.26.4-slim@sha256:48a3d9db7fa7c2a2fdbdf5fff7502c93e807349a2d625718fe61668cc3daa844",
-      )
+      new OracleDbContainer(oracleTestImage())
+        .withPlatform(oracleTestPlatform())
         .withDatabase(ORACLE_DATABASE)
         .withUsername(TEST_USER)
         .withPassword(TEST_PASSWORD)
