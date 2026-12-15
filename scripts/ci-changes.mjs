@@ -116,6 +116,8 @@ const CONNECTION_TARGET_GROUPS = [
   {
     prefixes: [
       "kagiroi-node-oracle-driver/",
+      "scripts/test-images/oracle/",
+      "scripts/prepare-oracle-test-image.mjs",
       "kagiroi-oracle/",
       "kagiroi-oracle-kotlinx-datetime/",
       "kagiroi-oracle-quwac-bignumber/",
