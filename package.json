@@ -14,7 +14,7 @@
     "@testcontainers/oraclefree": "12.2.2",
     "@testcontainers/postgresql": "12.2.2",
     "knip": "6.48.0",
-    "oxfmt": "0.79.0",
+    "oxfmt": "0.82.0",
     "oxlint": "1.96.0",
     "wrangler": "4.172.1"
   },
