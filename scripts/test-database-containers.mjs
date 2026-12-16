@@ -24,6 +24,7 @@ import { PostgreSqlContainer } from "@testcontainers/postgresql";
 
 import { localDatabaseTestEnvironment } from "./test-database-environment.mjs";
 import { oracleTestImage, oracleTestPlatform } from "./prepare-oracle-test-image.mjs";
+import { testImage, testPlatform } from "./prepare-test-image.mjs";
 
 const CONNECTION_TARGETS = [
   "postgres-direct",
@@ -39,8 +40,6 @@ const TEST_DATABASE = "kagiroi";
 const TEST_USER = "kagiroi";
 const TEST_PASSWORD = ["Kagiroi", "!", "Passw0rd"].join("");
 const ORACLE_DATABASE = "FREEPDB1";
-const SQLSERVER_IMAGE =
-  "mcr.microsoft.com/mssql/server:2022-CU28-GDR1-ubuntu-22.04@sha256:aa8b3d8c1fcfbc2613c30c9f47df4cdb83cca7d1af3793809be23d9268dc8aff";
 const selections = process.argv.slice(2);
 const requestedTargets = selections.length === 0 ? CONNECTION_TARGETS : selections;
 
@@ -121,9 +120,8 @@ async function withContainer(name, start, run) {
 }
 
 function startPostgresContainer() {
-  return new PostgreSqlContainer(
-    "postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
-  )
+  return new PostgreSqlContainer(testImage("postgres"))
+    .withPlatform(testPlatform("postgres"))
     .withDatabase(TEST_DATABASE)
     .withUsername(TEST_USER)
     .withPassword(TEST_PASSWORD)
@@ -146,9 +144,8 @@ async function testPostgresHyperdrive() {
 }
 
 function startMySqlContainer() {
-  return new MySqlContainer(
-    "mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00",
-  )
+  return new MySqlContainer(testImage("mysql"))
+    .withPlatform(testPlatform("mysql"))
     .withDatabase(TEST_DATABASE)
     .withUsername(TEST_USER)
     .withUserPassword(TEST_PASSWORD)
@@ -172,9 +169,8 @@ async function testMySqlHyperdrive() {
 }
 
 function startMariaDbContainer() {
-  return new MariaDbContainer(
-    "mariadb:11.4.14@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
-  )
+  return new MariaDbContainer(testImage("mariadb"))
+    .withPlatform(testPlatform("mariadb"))
     .withDatabase(TEST_DATABASE)
     .withUsername(TEST_USER)
     .withUserPassword(TEST_PASSWORD)
@@ -201,10 +197,10 @@ async function testSqlServerDirect() {
   await withContainer(
     "SQL Server, direct",
     () =>
-      new MSSQLServerContainer(SQLSERVER_IMAGE)
+      new MSSQLServerContainer(testImage("sqlserver"))
         .acceptLicense()
         .withPassword(TEST_PASSWORD)
-        .withPlatform("linux/amd64")
+        .withPlatform(testPlatform("sqlserver"))
         .withStartupTimeout(5 * 60 * 1000)
         .start(),
     (container) =>
