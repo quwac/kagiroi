@@ -6,3 +6,7 @@ RUN --mount=type=tmpfs,target=/tmp --mount=type=tmpfs,target=/var/lib/apt/lists 
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --only-upgrade --no-install-recommends \
         libc-bin=2.39-0ubuntu8.13 \
         libc6=2.39-0ubuntu8.13
+
+# Disposable volumes belong to the database user, so the entrypoint never switches users.
+RUN rm /usr/local/bin/gosu
+USER mysql

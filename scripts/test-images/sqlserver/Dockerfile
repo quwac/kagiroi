@@ -9,4 +9,6 @@ RUN --mount=type=tmpfs,target=/tmp --mount=type=tmpfs,target=/var/lib/apt/lists 
         libc6=2.35-0ubuntu3.19 \
         libc6-dbg=2.35-0ubuntu3.19 \
         locales=2.35-0ubuntu3.19
+# The database contracts do not run external scripts through SQL Server Launchpad.
+RUN rm /opt/mssql-extensibility/bin/launchpad /opt/mssql/bin/launchpadd /opt/mssql/bin/setnetbr
 USER mssql

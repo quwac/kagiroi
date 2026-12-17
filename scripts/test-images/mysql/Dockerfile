@@ -9,3 +9,7 @@ RUN rpm -e mysql-shell \
         sqlite-libs-3.34.1-12.el9_9 \
         zstd-1.5.5-1.el9_9.1 \
     && microdnf clean all
+
+# Disposable volumes belong to the database user, so the entrypoint never switches users.
+RUN rm /usr/local/bin/gosu
+USER mysql
