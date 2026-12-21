@@ -35,6 +35,23 @@ assert.deepEqual(ciTaskPlan(["scripts/test-database-containers.mjs"]), {
   connectionTargets: CONNECTION_TARGETS,
 });
 
+assert.deepEqual(
+  ciTaskPlan(["scripts/prepare-test-image.mjs"]).connectionTargets,
+  CONNECTION_TARGETS,
+);
+for (const [database, targets] of [
+  ["postgres", ["postgres-direct", "postgres-hyperdrive"]],
+  ["mysql", ["mysql-direct", "mysql-hyperdrive"]],
+  ["mariadb", ["mariadb-direct", "mariadb-hyperdrive"]],
+  ["sqlserver", ["sqlserver-direct"]],
+]) {
+  assert.deepEqual(ciTaskPlan([`scripts/test-images/${database}/Dockerfile`]), {
+    library: false,
+    compile: false,
+    connectionTargets: targets,
+  });
+}
+
 for (const file of [
   "scripts/test-images/oracle/Dockerfile",
   "scripts/prepare-oracle-test-image.mjs",
