@@ -35,20 +35,23 @@ It removes external database connection variables before running tests.
 `mise run test:containers` starts disposable database containers through Testcontainers
 and requires a working container runtime.
 
-Oracle tests use `scripts/test-images/oracle/Dockerfile` to apply pinned Oracle Linux
-security packages to the digest-pinned vendor image. RPM signature checks stay enabled.
-The runner builds the image locally if needed; it does not publish or pull a derived
+PostgreSQL, MySQL, MariaDB, SQL Server, and Oracle tests use Dockerfiles under
+`scripts/test-images/` to apply pinned security packages to digest-pinned vendor
+images. Package signature checks stay enabled.
+The runner builds the image locally when needed. It never publishes or pulls a derived
 image from a registry. Local image tags include a hash of the worktree, Dockerfile,
 and platform, so different worktrees do not overwrite each other's images.
 
-Prepare the Oracle image before acquiring a local environment slot:
+Prepare the relevant image before acquiring a local environment slot.
+Use `postgres`, `mysql`, `mariadb`, `sqlserver`, or `oracle` as the argument.
 
 ```sh
-mise exec -- node scripts/prepare-oracle-test-image.mjs
+mise exec -- node scripts/prepare-test-image.mjs oracle
 ```
 
-The platform defaults to the host's Linux architecture. To prepare and test another
-supported architecture, set `DOCKER_DEFAULT_PLATFORM=linux/amd64` or `linux/arm64`
+SQL Server uses `linux/amd64`. Other images default to the host's Linux architecture.
+To select a supported architecture, set
+`DOCKER_DEFAULT_PLATFORM=linux/amd64` or `linux/arm64`
 for both preparation and the test command. Refresh the pinned OS packages only
 after reviewing their release dates against the three-day cooldown. Remove the
 overlay when the pinned vendor base includes those fixes.
