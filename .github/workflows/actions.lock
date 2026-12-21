@@ -5,11 +5,11 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'gradle/actions@8da46b539cd8fe6ab27ca75128919a18d757604c'
+        - 'gradle/actions@e8fca55a592a1b6a1217db26eec54c8faaf5aceb'
         - 'jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01'
     '.github/workflows/publish.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'gradle/actions@8da46b539cd8fe6ab27ca75128919a18d757604c'
+        - 'gradle/actions@e8fca55a592a1b6a1217db26eec54c8faaf5aceb'
         - 'jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01'
 dependencies:
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
@@ -17,9 +17,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'gradle/actions@8da46b539cd8fe6ab27ca75128919a18d757604c':
-        ref: 'v6.4.1'
-        commit: 'sha1-8da46b539cd8fe6ab27ca75128919a18d757604c'
+    'gradle/actions@e8fca55a592a1b6a1217db26eec54c8faaf5aceb':
+        ref: 'v6.5.0'
+        commit: 'sha1-e8fca55a592a1b6a1217db26eec54c8faaf5aceb'
         owner_id: 124156
         repo_id: 743626948
     'jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01':
