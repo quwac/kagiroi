@@ -11,7 +11,7 @@
     "@testcontainers/mariadb": "12.2.2",
     "@testcontainers/mssqlserver": "12.2.3",
     "@testcontainers/mysql": "12.2.2",
-    "@testcontainers/oraclefree": "12.2.2",
+    "@testcontainers/oraclefree": "12.2.3",
     "@testcontainers/postgresql": "12.2.3",
     "knip": "6.48.0",
     "oxfmt": "0.82.0",
