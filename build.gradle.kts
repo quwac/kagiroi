@@ -21,6 +21,7 @@ NpmExtension[rootProject].apply {
     override("minimatch", "11.0.10")
     override("serialize-javascript", "7.1.4")
     override("undici", "7.30.1")
+    override("ws", "8.23.2")
 }
 
 gradle.projectsEvaluated {
@@ -28,6 +29,7 @@ gradle.projectsEvaluated {
         override("@azure/msal-node", "7.1.0")
         override("diff", "8.0.3")
         override("undici", "7.30.1")
+        override("ws", "8.23.2")
     }
 }
 
