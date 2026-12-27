@@ -16,7 +16,7 @@
     "knip": "6.55.0",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
-    "wrangler": "4.172.1"
+    "wrangler": "4.177.0"
   },
   "overrides": {
     "glob": "14.0.6",
