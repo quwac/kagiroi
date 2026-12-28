@@ -5,10 +5,10 @@ RUN --mount=type=tmpfs,target=/tmp --mount=type=tmpfs,target=/var/lib/apt/lists 
     --mount=type=tmpfs,target=/var/cache/apt/archives \
     apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --only-upgrade --no-install-recommends \
-        libc-bin=2.35-0ubuntu3.19 \
-        libc6=2.35-0ubuntu3.19 \
-        libc6-dbg=2.35-0ubuntu3.19 \
-        locales=2.35-0ubuntu3.19
+        libc-bin=2.35-0ubuntu3.20 \
+        libc6=2.35-0ubuntu3.20 \
+        libc6-dbg=2.35-0ubuntu3.20 \
+        locales=2.35-0ubuntu3.20
 # The database contracts do not run external scripts through SQL Server Launchpad.
 RUN rm /opt/mssql-extensibility/bin/launchpad /opt/mssql/bin/launchpadd /opt/mssql/bin/setnetbr
 USER mssql
