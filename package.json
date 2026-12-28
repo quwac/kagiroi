@@ -20,7 +20,9 @@
   },
   "overrides": {
     "glob": "14.0.6",
-    "minimatch": "11.0.10"
+    "minimatch": "11.0.10",
+    "semver": "7.8.6",
+    "ws": "8.23.2"
   },
   "packageManager": "bun@1.4.3"
 }

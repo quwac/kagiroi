@@ -4,7 +4,7 @@
   "main": "kotlin/kagiroi-kagiroi-sqlserver-node-driver.js",
   "dependencies": {
     "mssql": "12.7.1",
-    "tedious": "20.3.8"
+    "tedious": "20.4.4"
   },
   "devDependencies": {},
   "peerDependencies": {},

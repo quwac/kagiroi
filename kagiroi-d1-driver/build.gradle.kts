@@ -34,10 +34,10 @@ kotlin {
             }
         }
         wasmJsTest.dependencies {
-            implementation(npm("miniflare", "5.20261012.0-beta"))
+            implementation(npm("miniflare", "5.20261207.1"))
         }
         jsTest.dependencies {
-            implementation(npm("miniflare", "5.20261012.0-beta"))
+            implementation(npm("miniflare", "5.20261207.1"))
         }
     }
 }
