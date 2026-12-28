@@ -48,6 +48,7 @@ const GLOBAL_CI_FILES = new Set([
   "mise.toml",
   "package.json",
   "scripts/ci-changes.mjs",
+  "scripts/prepare-test-image.mjs",
   "scripts/test-ci-changes.mjs",
   "scripts/test-connection-target.mjs",
   "scripts/test-database-containers.mjs",
@@ -56,6 +57,13 @@ const GLOBAL_CI_FILES = new Set([
 ]);
 
 const CONNECTION_TARGET_GROUPS = [
+  { prefixes: ["scripts/test-images/mysql/"], targets: ["mysql-direct", "mysql-hyperdrive"] },
+  {
+    prefixes: ["scripts/test-images/postgres/"],
+    targets: ["postgres-direct", "postgres-hyperdrive"],
+  },
+  { prefixes: ["scripts/test-images/mariadb/"], targets: ["mariadb-direct", "mariadb-hyperdrive"] },
+  { prefixes: ["scripts/test-images/sqlserver/"], targets: ["sqlserver-direct"] },
   {
     prefixes: [
       "kagiroi-sqlite/",
