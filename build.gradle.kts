@@ -7,7 +7,7 @@ buildscript {
         classpath("com.google.guava:guava:33.8.0-jre")
         classpath("org.bouncycastle:bcpkix-jdk18on:1.87")
         classpath("org.bouncycastle:bcprov-jdk18on:1.87")
-        classpath("io.opentelemetry:opentelemetry-api:1.68.0")
+        classpath("io.opentelemetry:opentelemetry-api:1.69.0")
         classpath("org.bitbucket.b_c:jose4j:0.9.7")
         classpath("org.jdom:jdom2:2.0.6.1")
         classpath("org.apache.commons:commons-lang3:3.22.0")
@@ -39,7 +39,7 @@ plugins {
     kotlin("plugin.serialization") version "2.5.0" apply false
     id("com.android.kotlin.multiplatform.library") version "9.5.3" apply false
     id("com.vanniktech.maven.publish") version "0.37.0" apply false
-    id("dev.detekt") version "2.0.0-alpha.7"
+    id("dev.detekt") version "2.0.0-alpha.8"
 }
 
 val publishedProjects = setOf(
@@ -153,12 +153,21 @@ subprojects {
     }
 }
 
+listOf("detekt", "detektPlugins").forEach { name ->
+    configurations.named(name) {
+        resolutionStrategy.dependencySubstitution {
+            substitute(module("org.lz4:lz4-java")).using(module("at.yawk.lz4:lz4-java:1.16.0"))
+        }
+        resolutionStrategy.force("com.google.guava:guava:33.8.0-jre")
+    }
+}
+
 dependencies {
-    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.7")
+    detektPlugins("dev.detekt:detekt-rules-ktlint-wrapper:2.0.0-alpha.8")
 }
 
 detekt {
-    toolVersion = "2.0.0-alpha.7"
+    toolVersion = "2.0.0-alpha.8"
     source.setFrom(
         files("build.gradle.kts", "settings.gradle.kts"),
         subprojects.filter { it.path != ":compile-tests" }.map {

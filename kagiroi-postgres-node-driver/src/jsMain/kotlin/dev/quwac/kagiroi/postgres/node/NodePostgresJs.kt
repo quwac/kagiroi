@@ -198,8 +198,8 @@ internal suspend fun <T> Promise<T>.awaitCompletion(): T = suspendCoroutine { co
 
 private fun textResultTypes(): dynamic = js("({ getTypeParser: () => (value => value) })")
 
-@Suppress("UnusedParameter")
 // pg removes a failed idle client before emitting; the hidden pool still needs a listener to avoid an unhandled event.
+@Suppress("UnusedParameter")
 private fun createPool(constructor: dynamic, config: dynamic): NativePostgresPool =
     createNativePool(constructor, config).also(::installIdleErrorListener)
 

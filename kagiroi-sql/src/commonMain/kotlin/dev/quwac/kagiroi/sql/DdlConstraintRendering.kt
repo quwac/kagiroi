@@ -319,8 +319,8 @@ private fun renderCheckLiteral(
     else -> stringLiteral(value.toString())
 }
 
-@Suppress("CyclomaticComplexMethod", "ThrowsCount")
 // Exhaustive closed catalog; unsupported functions must fail explicitly.
+@Suppress("CyclomaticComplexMethod", "ThrowsCount")
 private fun defaultFunction(function: SqlFunction, arguments: List<String>): String {
     val name = when (function) {
         SqlFunction.PostgresAnyEquals -> throw UnsupportedDdlOperation("array ANY", "requires PostgreSQL")
