@@ -1,15 +1,16 @@
 package dev.quwac.kagiroi.mysql.hyperdrive
 
 @Suppress("UnusedParameter")
-internal fun connectionConfig(binding: CloudflareHyperdriveBinding): dynamic = js(
-    "({ host: binding.host, user: binding.user, password: binding.password, database: binding.database, " +
+internal fun connectionConfig(binding: CloudflareHyperdriveBinding, serverPublicKey: String?): dynamic = js(
+    "Object.assign({ host: binding.host, user: binding.user, password: binding.password, database: binding.database, " +
         "port: binding.port, disableEval: true, rowsAsArray: true, supportBigNumbers: true, " +
         "bigNumberStrings: true, jsonStrings: true, dateStrings: true, timezone: 'Z', " +
-        "typeCast: (field, next) => field.type === 'GEOMETRY' ? field.buffer() : next() })",
+        "typeCast: (field, next) => field.type === 'GEOMETRY' ? field.buffer() : next() }, " +
+        "serverPublicKey == null ? {} : { serverPublicKey: serverPublicKey })",
 )
 
-internal fun connectionStringConfig(connectionString: String): dynamic =
-    connectionConfig(connectionBinding(connectionString))
+internal fun connectionStringConfig(connectionString: String, serverPublicKey: String? = null): dynamic =
+    connectionConfig(connectionBinding(connectionString), serverPublicKey)
 
 @Suppress("UnusedParameter")
 private fun connectionBinding(connectionString: String): CloudflareHyperdriveBinding = js(

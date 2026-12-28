@@ -1506,7 +1506,18 @@ val mysql = HyperdriveMySqlDatabase(mysqlConnectionString)
 
 The MySQL driver reads host, port, user, password, and database from the binding URI.
 URI query options are not forwarded to mysql2; the driver retains its required Workers and value-conversion options.
-Configure origin TLS and pooling in Hyperdrive, as in the
+For a local binding that connects directly to MySQL without TLS, full password authentication
+may require the server's RSA public key. Obtain the PEM from a trusted source, such as the
+database administrator. Both the URI and binding factories accept the optional key.
+
+```kotlin
+val localMySql = HyperdriveMySqlDatabase(mysqlConnectionString) {
+    serverPublicKey = trustedServerPublicKeyPem
+}
+```
+
+The key protects the password exchange only. It does not encrypt queries or results.
+For deployed Workers, configure origin TLS and pooling in Hyperdrive, as in the
 [Cloudflare mysql2 example](https://developers.cloudflare.com/hyperdrive/examples/connect-to-mysql/#mysql2).
 
 For MariaDB, use `HyperdriveMySqlDatabase(connectionString) { dialect(MariaDbDialect) }`

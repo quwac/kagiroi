@@ -64,7 +64,10 @@ fun HyperdriveMySqlDatabase(
     configure: HyperdriveMySqlDatabaseConfiguration.() -> Unit = {},
 ): HyperdriveMySqlDatabase {
     require(connectionString.isNotBlank()) { "Hyperdrive connection string must not be blank" }
-    return HyperdriveMySqlDatabase.create({ createHyperdriveMySqlEndpoint(connectionString) }, configure)
+    return HyperdriveMySqlDatabase.create(
+        { serverPublicKey -> createHyperdriveMySqlEndpoint(connectionString, serverPublicKey) },
+        configure,
+    )
 }
 
 /** Kagiroi MySQL database backed by a Cloudflare Hyperdrive binding. */
@@ -291,13 +294,13 @@ class HyperdriveMySqlDatabase private constructor(
 
     internal companion object {
         fun create(
-            createEndpoint: () -> MySqlEndpoint,
+            createEndpoint: (String?) -> MySqlEndpoint,
             configure: HyperdriveMySqlDatabaseConfiguration.() -> Unit = {},
         ): HyperdriveMySqlDatabase {
             val configuration = HyperdriveMySqlDatabaseConfiguration().apply(configure)
             val codecs = SqlTypeCodecRegistry(configuration.typeCodecs())
             val dialect = configuration.dialect()
-            return HyperdriveMySqlDatabase(createEndpoint(), codecs, dialect)
+            return HyperdriveMySqlDatabase(createEndpoint(configuration.serverPublicKey), codecs, dialect)
         }
     }
 }
@@ -306,6 +309,9 @@ class HyperdriveMySqlDatabase private constructor(
 class HyperdriveMySqlDatabaseConfiguration internal constructor() {
     private val extensions = mutableListOf<MySqlExtension>()
     private var configuredDialect: SqlDialect? = null
+
+    /** Trusted PEM-encoded RSA public key for MySQL password authentication. */
+    var serverPublicKey: String? = null
 
     /** Provides the install result. */
     fun install(extension: MySqlExtension) {

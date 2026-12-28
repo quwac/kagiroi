@@ -45,12 +45,12 @@ fun HyperdriveMySqlDatabase(
     binding: CloudflareHyperdriveBinding,
     configure: HyperdriveMySqlDatabaseConfiguration.() -> Unit = {},
 ): HyperdriveMySqlDatabase = HyperdriveMySqlDatabase.create(
-    { WasmMySqlEndpoint(MySqlModule.createConnection(connectionConfig(binding))) },
+    { WasmMySqlEndpoint(MySqlModule.createConnection(connectionConfig(binding, it))) },
     configure,
 )
 
-internal actual fun createHyperdriveMySqlEndpoint(connectionString: String): MySqlEndpoint =
-    WasmMySqlEndpoint(MySqlModule.createConnection(connectionStringConfig(connectionString)))
+internal actual fun createHyperdriveMySqlEndpoint(connectionString: String, serverPublicKey: String?): MySqlEndpoint =
+    WasmMySqlEndpoint(MySqlModule.createConnection(connectionStringConfig(connectionString, serverPublicKey)))
 
 @JsModule("mysql2/promise")
 private external object MySqlModule : JsAny {

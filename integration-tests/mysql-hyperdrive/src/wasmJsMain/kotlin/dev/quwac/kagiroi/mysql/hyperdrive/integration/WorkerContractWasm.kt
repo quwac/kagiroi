@@ -22,10 +22,7 @@ import kotlin.js.toJsString
 fun runHyperdriveMySqlContract(binding: JsAny): Promise<JsString> = Promise { resolve, reject ->
     val operation: suspend () -> JsString = {
         mySqlDriverContract(
-            HyperdriveMySqlDatabase(connectionString(binding)) {
-                install(MySqlKotlinxDateTime)
-                install(MySqlQuwacBigNumber)
-            },
+            configuredDatabase(binding),
             ::println,
         )
         "ok".toJsString()
@@ -72,6 +69,7 @@ fun runHyperdriveMariaDbSmoke(binding: JsAny): Promise<JsString> = Promise { res
 private fun configuredDatabase(binding: JsAny) = HyperdriveMySqlDatabase(
     connectionString(binding),
 ) {
+    serverPublicKey = trustedServerPublicKey(binding)
     install(MySqlKotlinxDateTime)
     install(MySqlQuwacBigNumber)
 }
@@ -100,3 +98,5 @@ private fun jsError(message: String): JsAny = js("new Error(message)")
 
 @Suppress("UnusedParameter")
 private fun connectionString(binding: JsAny): String = js("binding.connectionString")
+
+private fun trustedServerPublicKey(binding: JsAny): String? = js("binding.serverPublicKey")

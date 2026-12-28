@@ -3,7 +3,7 @@
   "version": "0.1.0-SNAPSHOT",
   "main": "kotlin/kagiroi-kagiroi-mysql-node-driver.js",
   "dependencies": {
-    "mysql2": "3.23.1"
+    "mysql2": "3.27.0"
   },
   "devDependencies": {},
   "peerDependencies": {},
