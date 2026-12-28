@@ -36,10 +36,10 @@ kotlin {
             }
         }
         jsMain.dependencies {
-            implementation(npm("mysql2", "3.23.1"))
+            implementation(npm("mysql2", "3.27.0"))
         }
         wasmJsMain.dependencies {
-            implementation(npm("mysql2", "3.23.1"))
+            implementation(npm("mysql2", "3.27.0"))
         }
     }
 }
