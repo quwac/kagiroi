@@ -4,7 +4,7 @@
   "main": "kotlin/kagiroi-kagiroi-pglite-driver-test.js",
   "dependencies": {
     "@electric-sql/pglite": "0.5.8",
-    "@js-joda/core": "3.2.0",
+    "@js-joda/core": ">= 3.2.0 < 7.0.0",
     "@js-joda/timezone": "2.22.0"
   },
   "devDependencies": {
