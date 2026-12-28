@@ -5,11 +5,12 @@ package dev.quwac.kagiroi.mysql.hyperdrive
 
 import kotlin.js.JsAny
 
-internal fun connectionConfig(binding: CloudflareHyperdriveBinding): JsAny = js(
-    "({ host: binding.host, user: binding.user, password: binding.password, database: binding.database, " +
+internal fun connectionConfig(binding: CloudflareHyperdriveBinding, serverPublicKey: String?): JsAny = js(
+    "Object.assign({ host: binding.host, user: binding.user, password: binding.password, database: binding.database, " +
         "port: binding.port, disableEval: true, rowsAsArray: true, supportBigNumbers: true, " +
         "bigNumberStrings: true, jsonStrings: true, dateStrings: true, timezone: 'Z', " +
-        "typeCast: (field, next) => field.type === 'GEOMETRY' ? field.buffer() : next() })",
+        "typeCast: (field, next) => field.type === 'GEOMETRY' ? field.buffer() : next() }, " +
+        "serverPublicKey == null ? {} : { serverPublicKey: serverPublicKey })",
 )
 
 internal fun jsType(value: JsAny): String = js("typeof value")
@@ -26,8 +27,8 @@ internal fun numberString(value: JsAny): String = js("String(value)")
 
 internal fun booleanValue(value: JsAny): Boolean = js("value === true")
 
-internal fun connectionStringConfig(connectionString: String): JsAny =
-    connectionConfig(connectionBinding(connectionString))
+internal fun connectionStringConfig(connectionString: String, serverPublicKey: String? = null): JsAny =
+    connectionConfig(connectionBinding(connectionString), serverPublicKey)
 
 @Suppress("UnusedParameter")
 private fun connectionBinding(connectionString: String): CloudflareHyperdriveBinding = js(

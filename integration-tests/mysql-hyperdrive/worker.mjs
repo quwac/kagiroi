@@ -23,7 +23,15 @@ export default {
           ? runHyperdriveMySqlSmoke
           : runHyperdriveMySqlContract;
       console.log(`Starting local Hyperdrive ${database} ${smoke ? "smoke" : "contract"}`);
-      const result = await operation(environment.HYPERDRIVE);
+      const binding = environment.HYPERDRIVE;
+      const result = await operation(
+        mariaDb
+          ? binding
+          : {
+              connectionString: binding.connectionString,
+              serverPublicKey: environment.KAGIROI_MYSQL_TEST_SERVER_PUBLIC_KEY ?? null,
+            },
+      );
       console.log(`Finished local Hyperdrive ${database} ${smoke ? "smoke" : "contract"}`);
       return Response.json({ ok: result === "ok" });
     } catch (error) {

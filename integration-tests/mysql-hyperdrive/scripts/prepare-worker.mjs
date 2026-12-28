@@ -58,6 +58,13 @@ await writeFile(
       main: "worker.mjs",
       compatibility_date: "2026-10-19",
       compatibility_flags: ["nodejs_compat"],
+      vars:
+        database === "mysql"
+          ? {
+              KAGIROI_MYSQL_TEST_SERVER_PUBLIC_KEY:
+                process.env.KAGIROI_MYSQL_TEST_SERVER_PUBLIC_KEY,
+            }
+          : {},
       alias: {
         "mysql2/promise": path.relative(
           target,

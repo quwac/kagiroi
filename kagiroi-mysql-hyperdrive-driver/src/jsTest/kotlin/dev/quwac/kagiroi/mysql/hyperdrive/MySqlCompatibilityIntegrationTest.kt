@@ -13,6 +13,7 @@ class MySqlCompatibilityIntegrationTest {
         val connectionString = mySqlTestConnectionString() ?: return@runTest
         mySqlDriverContract(
             HyperdriveMySqlDatabase(testBinding(connectionString)) {
+                serverPublicKey = environmentVariable("KAGIROI_MYSQL_TEST_SERVER_PUBLIC_KEY")
                 install(MySqlKotlinxDateTime)
                 install(MySqlQuwacBigNumber)
             },
@@ -20,8 +21,10 @@ class MySqlCompatibilityIntegrationTest {
     }
 }
 
-private fun mySqlTestConnectionString(): String? =
-    js("typeof process !== 'undefined' ? process.env.KAGIROI_MYSQL_TEST_URL : undefined") as? String
+private fun mySqlTestConnectionString(): String? = environmentVariable("KAGIROI_MYSQL_TEST_URL")
+
+private fun environmentVariable(name: String): String? =
+    if (js("typeof process !== 'undefined'") as Boolean) js("process.env")[name] as? String else null
 
 @Suppress("UnusedParameter")
 private fun testBinding(connectionString: String): CloudflareHyperdriveBinding = js(

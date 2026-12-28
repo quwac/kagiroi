@@ -153,18 +153,39 @@ function startMySqlContainer() {
     .start();
 }
 
+async function mySqlServerPublicKey(container) {
+  const { exitCode, output } = await container.exec([
+    "openssl",
+    "pkey",
+    "-pubin",
+    "-in",
+    "/var/lib/mysql/public_key.pem",
+    "-pubout",
+  ]);
+  if (exitCode !== 0 || !output.startsWith("-----BEGIN PUBLIC KEY-----")) {
+    throw new Error("Could not read the MySQL test container's public key");
+  }
+  return output;
+}
+
 async function testMySqlDirect() {
-  await withContainer("MySQL, direct", startMySqlContainer, (container) =>
-    runGradle(
+  await withContainer("MySQL, direct", startMySqlContainer, async (container) => {
+    const url = new URL(container.getConnectionUri());
+    url.searchParams.set("serverPublicKey", await mySqlServerPublicKey(container));
+    await runGradle(
       [":kagiroi-mysql-node-driver:jsNodeTest", ":kagiroi-mysql-node-driver:wasmJsNodeTest"],
-      { KAGIROI_MYSQL_TEST_URL: container.getConnectionUri() },
-    ),
-  );
+      { KAGIROI_MYSQL_TEST_URL: url.href },
+    );
+  });
 }
 
 async function testMySqlHyperdrive() {
-  await withContainer("MySQL through local Hyperdrive", startMySqlContainer, (container) =>
-    runMySqlHyperdriveContracts(container.getConnectionUri(), "mysql"),
+  await withContainer("MySQL through local Hyperdrive", startMySqlContainer, async (container) =>
+    runMySqlHyperdriveContracts(
+      container.getConnectionUri(),
+      "mysql",
+      await mySqlServerPublicKey(container),
+    ),
   );
 }
 
@@ -272,8 +293,11 @@ async function runPostgresHyperdriveContracts(connectionString) {
   }
 }
 
-async function runMySqlHyperdriveContracts(connectionString, database) {
+async function runMySqlHyperdriveContracts(connectionString, database, serverPublicKey) {
   const environment = localHyperdriveEnvironment(connectionString);
+  if (database === "mysql") {
+    environment.KAGIROI_MYSQL_TEST_SERVER_PUBLIC_KEY = serverPublicKey;
+  }
   const fixture = "integration-tests/mysql-hyperdrive";
   await runGradle(
     [
@@ -282,7 +306,10 @@ async function runMySqlHyperdriveContracts(connectionString, database) {
     ],
     database === "mariadb"
       ? { KAGIROI_MARIADB_TEST_URL: connectionString }
-      : { KAGIROI_MYSQL_TEST_URL: connectionString },
+      : {
+          KAGIROI_MYSQL_TEST_URL: connectionString,
+          KAGIROI_MYSQL_TEST_SERVER_PUBLIC_KEY: serverPublicKey,
+        },
   );
   await runGradle(
     [

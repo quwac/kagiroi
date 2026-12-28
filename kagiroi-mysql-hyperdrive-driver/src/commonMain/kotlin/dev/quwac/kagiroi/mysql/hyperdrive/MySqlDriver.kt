@@ -33,4 +33,4 @@ internal interface MySqlEndpoint {
     suspend fun close()
 }
 
-internal expect fun createHyperdriveMySqlEndpoint(connectionString: String): MySqlEndpoint
+internal expect fun createHyperdriveMySqlEndpoint(connectionString: String, serverPublicKey: String?): MySqlEndpoint

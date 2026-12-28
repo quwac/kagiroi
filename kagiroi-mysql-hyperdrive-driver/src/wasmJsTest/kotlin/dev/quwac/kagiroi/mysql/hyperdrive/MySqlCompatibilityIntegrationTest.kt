@@ -18,6 +18,7 @@ class MySqlCompatibilityIntegrationTest {
         val connectionString = mySqlTestConnectionString() ?: return@runTest
         mySqlDriverContract(
             HyperdriveMySqlDatabase(testBinding(connectionString)) {
+                serverPublicKey = environmentVariable("KAGIROI_MYSQL_TEST_SERVER_PUBLIC_KEY")?.toString()
                 install(MySqlKotlinxDateTime)
                 install(MySqlQuwacBigNumber)
             },

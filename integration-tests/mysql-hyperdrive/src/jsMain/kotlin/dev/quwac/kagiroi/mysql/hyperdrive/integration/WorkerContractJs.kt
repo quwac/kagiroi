@@ -20,10 +20,7 @@ import kotlin.js.Promise
 fun runHyperdriveMySqlContract(binding: dynamic): Promise<String> = Promise { resolve, reject ->
     val operation: suspend () -> String = {
         mySqlDriverContract(
-            HyperdriveMySqlDatabase(connectionString(binding)) {
-                install(MySqlKotlinxDateTime)
-                install(MySqlQuwacBigNumber)
-            },
+            configuredDatabase(binding),
             ::println,
         )
         "ok"
@@ -68,6 +65,7 @@ fun runHyperdriveMariaDbSmoke(binding: dynamic): Promise<String> = Promise { res
 }
 
 private fun configuredDatabase(binding: dynamic) = HyperdriveMySqlDatabase(connectionString(binding)) {
+    serverPublicKey = binding.serverPublicKey as? String
     install(MySqlKotlinxDateTime)
     install(MySqlQuwacBigNumber)
 }
